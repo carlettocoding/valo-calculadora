@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Valo v1.8.0 - Conversor de Divisas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Valo v1.8.1 - Conversor de Divisas</title>
 
   <!-- Icono y PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,6 +47,16 @@
   </script>
 
   <style>
+    
+    /* Bloqueo de zoom por gestos táctiles y doble tap */
+    html, body {
+      touch-action: pan-x pan-y;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, select, input[type="button"], input[type="submit"], .glass-card, .glass-segment {
+      touch-action: manipulation;
+    }
+
     body {
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
       background-color: #020617;
@@ -60,17 +70,31 @@
     }
 
     /* Fallback de contraste para modo oscuro ante falta de CDN */
-    .dark .text-slate-100 { color: #f8fafc !important; }
-    .dark .text-slate-200 { color: #e2e8f0 !important; }
-    .dark .text-slate-300 { color: #cbd5e1 !important; }
-    .dark .text-slate-400 { color: #94a3b8 !important; }
-    .dark .text-slate-500 { color: #64748b !important; }
+    .dark .text-slate-100 {
+      color: #f8fafc !important;
+    }
+
+    .dark .text-slate-200 {
+      color: #e2e8f0 !important;
+    }
+
+    .dark .text-slate-300 {
+      color: #cbd5e1 !important;
+    }
+
+    .dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
+    .dark .text-slate-500 {
+      color: #64748b !important;
+    }
 
     :root {
       --accent-r: 96;
       --accent-g: 165;
       --accent-b: 250;
-      
+
       --accent-r-used: var(--accent-r);
       --accent-g-used: var(--accent-g);
       --accent-b-used: var(--accent-b);
@@ -80,27 +104,36 @@
     html.light[data-accent="blue"] {
       --accent-r-light: 0;
       --accent-g-light: 122;
-      --accent-b-light: 255; /* iOS Blue */
+      --accent-b-light: 255;
+      /* iOS Blue */
     }
+
     html.light[data-accent="emerald"] {
       --accent-r-light: 52;
       --accent-g-light: 199;
-      --accent-b-light: 89; /* iOS Green */
+      --accent-b-light: 89;
+      /* iOS Green */
     }
+
     html.light[data-accent="amber"] {
       --accent-r-light: 255;
       --accent-g-light: 149;
-      --accent-b-light: 0; /* iOS Orange */
+      --accent-b-light: 0;
+      /* iOS Orange */
     }
+
     html.light[data-accent="purple"] {
       --accent-r-light: 175;
       --accent-g-light: 82;
-      --accent-b-light: 222; /* iOS Purple */
+      --accent-b-light: 222;
+      /* iOS Purple */
     }
+
     html.light[data-accent="rose"] {
       --accent-r-light: 255;
       --accent-g-light: 45;
-      --accent-b-light: 85; /* iOS Pink */
+      --accent-b-light: 85;
+      /* iOS Pink */
     }
 
     html.light {
@@ -312,6 +345,42 @@
     }
 
     /* Botón flotante de refresco en modo claro */
+    
+    /* Modo claro: Historial de cálculos */
+    html.light #sectionHistorialCalculos {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light #calcHistoryList .calc-history-item,
+    html.light .calc-history-item {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    html.light .calc-history-item:hover {
+      background-color: #f1f5f9 !important;
+    }
+    html.light .calc-history-item .text-slate-100,
+    html.light .calc-history-item .text-slate-200 {
+      color: #0f172a !important;
+    }
+    html.light .calc-history-item .text-slate-300,
+    html.light .calc-history-item .text-slate-400 {
+      color: #334155 !important;
+    }
+    html.light .calc-history-item .text-slate-500 {
+      color: #64748b !important;
+    }
+    html.light .calc-history-item .glass-input {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    html.light .calc-history-item .glass-input:hover {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
     html.light #refreshRatesBtn {
       background-color: #ffffff !important;
       border-color: #cbd5e1 !important;
@@ -369,10 +438,13 @@
     }
 
     @keyframes pulseAmberGlow {
-      0%, 100% {
+
+      0%,
+      100% {
         background-color: rgba(245, 158, 11, 0.08);
         border-color: rgba(245, 158, 11, 0.25);
       }
+
       50% {
         background-color: rgba(245, 158, 11, 0.20);
         border-color: rgba(245, 158, 11, 0.50);
@@ -384,10 +456,13 @@
     }
 
     @keyframes pulseAmberGlowLight {
-      0%, 100% {
+
+      0%,
+      100% {
         background-color: rgba(245, 158, 11, 0.10);
         border-color: rgba(217, 119, 6, 0.25);
       }
+
       50% {
         background-color: rgba(245, 158, 11, 0.24);
         border-color: rgba(217, 119, 6, 0.50);
@@ -437,15 +512,19 @@
     html.light #nuevaTasaToggleRow .text-slate-400 {
       color: #475569 !important;
     }
+
     html.light #nuevaTasaToggleRow .hover\:text-slate-200:hover {
       color: #0f172a !important;
     }
+
     html.light .text-amber-300 {
       color: #b45309 !important;
     }
+
     html.light .bg-amber-500\/20 {
       background-color: rgba(245, 158, 11, 0.25) !important;
     }
+
     html.light .border-amber-500\/40 {
       border-color: rgba(217, 119, 6, 0.50) !important;
     }
@@ -498,7 +577,7 @@
           class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight cursor-pointer hover:text-blue-300 transition-colors inline-flex items-center justify-center gap-1.5 py-1 text-slate-100 truncate max-w-full">
           Valo
           <span
-            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.8.0</span>
+            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.8.1</span>
           <span id="offlineTestBadge"
             class="hidden text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40 items-center gap-1 shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>⚡ Offline
@@ -717,8 +796,11 @@
             Tasas Oficiales y de Mercado
           </span>
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="heroRateModeBadge" class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">✨ Tasa Nueva</span>
-            <span id="heroRateLiveText" class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">En tiempo real</span>
+            <span id="heroRateModeBadge"
+              class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">✨
+              Tasa Nueva</span>
+            <span id="heroRateLiveText" class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">En tiempo
+              real</span>
           </div>
         </div>
 
@@ -767,10 +849,12 @@
           <div id="cardSpreadDolarUsdt"
             class="px-2.5 py-2 sm:px-3 sm:py-2.5 bg-blue-500/10 border border-blue-500/30 rounded-xl flex items-center justify-between gap-1.5 sm:gap-2 text-xs select-none transition-all duration-200 whitespace-nowrap overflow-hidden">
             <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-              <span class="w-5 h-5 rounded-md bg-blue-500/25 text-blue-300 border border-blue-400/40 flex items-center justify-center font-black text-[11px] shrink-0 shadow-sm">$</span>
+              <span
+                class="w-5 h-5 rounded-md bg-blue-500/25 text-blue-300 border border-blue-400/40 flex items-center justify-center font-black text-[11px] shrink-0 shadow-sm">$</span>
               <span class="text-[11px] sm:text-xs text-slate-200 font-bold whitespace-nowrap">USD BCV vs USDT:</span>
             </div>
-            <div id="convPermanentSpread" class="font-extrabold text-blue-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end">
+            <div id="convPermanentSpread"
+              class="font-extrabold text-blue-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end">
               Cargando...
             </div>
           </div>
@@ -778,10 +862,12 @@
           <div id="cardSpreadEuroUsdt"
             class="px-2.5 py-2 sm:px-3 sm:py-2.5 bg-purple-500/10 border border-purple-500/30 rounded-xl flex items-center justify-between gap-1.5 sm:gap-2 text-xs select-none transition-all duration-200 whitespace-nowrap overflow-hidden">
             <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-              <span class="w-5 h-5 rounded-md bg-purple-500/25 text-purple-300 border border-purple-400/40 flex items-center justify-center font-black text-[11px] shrink-0 shadow-sm">€</span>
+              <span
+                class="w-5 h-5 rounded-md bg-purple-500/25 text-purple-300 border border-purple-400/40 flex items-center justify-center font-black text-[11px] shrink-0 shadow-sm">€</span>
               <span class="text-[11px] sm:text-xs text-slate-200 font-bold whitespace-nowrap">EUR BCV vs USDT:</span>
             </div>
-            <div id="convEurSpread" class="font-extrabold text-purple-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end">
+            <div id="convEurSpread"
+              class="font-extrabold text-purple-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end">
               Cargando...
             </div>
           </div>
@@ -791,18 +877,21 @@
         <div id="nuevaTasaContainer" class="hidden mt-3 space-y-2 select-none">
           <!-- Selector de Tasa Activa (Día Actual vs Próximo Día) -->
           <div id="nuevaTasaToggleRow" class="p-1.5 glass-segment rounded-2xl flex gap-1.5 border border-white/10">
-            <button id="toggleTasaHoyBtn" type="button" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-sm active:scale-95">
+            <button id="toggleTasaHoyBtn" type="button"
+              class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-sm active:scale-95">
               <span>📅 Tasa Hoy</span>
               <span id="toggleTasaHoyMonto" class="text-[10px] font-normal opacity-85"></span>
             </button>
-            <button id="toggleTasaNuevaBtn" type="button" class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent active:scale-95">
+            <button id="toggleTasaNuevaBtn" type="button"
+              class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent active:scale-95">
               <span>✨ Tasa Nueva</span>
               <span id="toggleTasaNuevaMonto" class="text-[10px] font-normal opacity-85"></span>
             </button>
           </div>
 
           <!-- Mensaje Informativo con Toda la Data de la Tasa Emitida -->
-          <div id="nuevaTasaInfoBanner" class="p-3 rounded-2xl flex items-center justify-between gap-2 text-xs shadow-lg border-2 pulse-amber-glow">
+          <div id="nuevaTasaInfoBanner"
+            class="p-3 rounded-2xl flex items-center justify-between gap-2 text-xs shadow-lg border-2 pulse-amber-glow">
             <div class="flex items-center gap-2 text-slate-100 min-w-0">
               <span class="text-base shrink-0">✨</span>
               <div class="min-w-0">
@@ -813,7 +902,8 @@
                 </div>
               </div>
             </div>
-            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            <span
+              class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
               Disponible
             </span>
           </div>
@@ -878,8 +968,10 @@
                 </button>
               </div>
               <!-- Nota USDT -->
-              <div id="usdtHistoricoNota" class="hidden p-2.5 bg-yellow-500/5 border border-yellow-500/35 text-[10px] text-yellow-400/90 rounded-xl leading-relaxed">
-                ℹ️ <strong>Nota sobre USDT:</strong> Binance P2P no posee registro histórico diario en la API. Se consulta la tasa del Dólar Paralelo como referencia histórica de mercado.
+              <div id="usdtHistoricoNota"
+                class="hidden p-2.5 bg-yellow-500/5 border border-yellow-500/35 text-[10px] text-yellow-400/90 rounded-xl leading-relaxed">
+                ℹ️ <strong>Nota sobre USDT:</strong> Binance P2P no posee registro histórico diario en la API. Se
+                consulta la tasa del Dólar Paralelo como referencia histórica de mercado.
               </div>
               <p id="historicoConvEstado" class="text-[10px] text-slate-500 min-h-[14px]"></p>
             </div>
@@ -913,14 +1005,30 @@
 
             <!-- Barra de Operadores Rápidos de Calculadora (+, -, *, /, (, ), =, C) -->
             <div class="flex items-center justify-between gap-1.5 mt-3 p-1.5 glass-segment rounded-xl select-none">
-              <button type="button" class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95" data-op="+" title="Sumar">+</button>
-              <button type="button" class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95" data-op="-" title="Restar">−</button>
-              <button type="button" class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95" data-op="*" title="Multiplicar">×</button>
-              <button type="button" class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95" data-op="/" title="Dividir">÷</button>
-              <button type="button" class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95" data-op="(" title="Abrir paréntesis">(</button>
-              <button type="button" class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95" data-op=")" title="Cerrar paréntesis">)</button>
-              <button type="button" id="calcEqualsBtn" class="flex-1 py-2 text-xs font-extrabold rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/40 hover:bg-blue-500/30 transition active:scale-95" title="Calcular total">=</button>
-              <button type="button" id="calcClearBtn" class="flex-1 py-2 text-xs font-extrabold rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/25 transition active:scale-95" title="Borrar entrada">C</button>
+              <button type="button"
+                class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95"
+                data-op="+" title="Sumar">+</button>
+              <button type="button"
+                class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95"
+                data-op="-" title="Restar">−</button>
+              <button type="button"
+                class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95"
+                data-op="*" title="Multiplicar">×</button>
+              <button type="button"
+                class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95"
+                data-op="/" title="Dividir">÷</button>
+              <button type="button"
+                class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95"
+                data-op="(" title="Abrir paréntesis">(</button>
+              <button type="button"
+                class="calc-op-btn flex-1 py-2 text-xs font-extrabold rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/5 hover:border-blue-400/30 transition active:scale-95"
+                data-op=")" title="Cerrar paréntesis">)</button>
+              <button type="button" id="calcEqualsBtn"
+                class="flex-1 py-2 text-xs font-extrabold rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/40 hover:bg-blue-500/30 transition active:scale-95"
+                title="Calcular total">=</button>
+              <button type="button" id="calcClearBtn"
+                class="flex-1 py-2 text-xs font-extrabold rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/25 transition active:scale-95"
+                title="Borrar entrada">C</button>
             </div>
 
             <!-- Presets Rápidos -->
@@ -991,7 +1099,8 @@
                 <div>
                   <div class="flex items-center gap-2">
                     <p class="text-xs font-semibold text-slate-300">Historial de Cálculos</p>
-                    <span id="calcHistoryCountBadge" class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">0</span>
+                    <span id="calcHistoryCountBadge"
+                      class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">0</span>
                   </div>
                   <p class="text-[10px] text-slate-500 mt-0.5">Registro de operaciones y conversiones</p>
                 </div>
@@ -1004,12 +1113,14 @@
             <!-- Contenido del Historial -->
             <div id="calcHistoryContent" class="hidden border-t border-white/5 p-4 space-y-3">
               <div class="flex items-center justify-between pb-2 border-b border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Cálculos recientes</span>
-                <button type="button" id="clearCalcHistoryBtn" class="text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 transition px-2 py-0.5 rounded hover:bg-red-500/10 active:scale-95">
+                <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Cálculos
+                  recientes</span>
+                <button type="button" id="clearCalcHistoryBtn"
+                  class="text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 transition px-2 py-0.5 rounded hover:bg-red-500/10 active:scale-95">
                   <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Limpiar</span>
                 </button>
               </div>
-              
+
               <!-- Lista de Cálculos -->
               <div id="calcHistoryList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
                 <!-- Se inyecta dinámicamente -->
@@ -1053,32 +1164,54 @@
               </div>
 
               <!-- Selector de Períodos -->
-              <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
-                <button id="btnBcvPeriod10d" type="button"
-                  class="bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200"
-                  data-dias="10">
-                  10D
+              <div class="space-y-2 select-none">
+                <!-- Fila 1: Rangos rápidos estándar -->
+                <div class="glass-segment rounded-xl p-1 flex gap-1">
+                  <button id="btnBcvPeriod10d" type="button"
+                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200"
+                    data-dias="10">10D</button>
+                  <button id="btnBcvPeriod1m" type="button"
+                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                    data-dias="30">1M</button>
+                  <button id="btnBcvPeriod3m" type="button"
+                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                    data-dias="90">3M</button>
+                  <button id="btnBcvPeriod6m" type="button"
+                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                    data-dias="180">6M</button>
+                  <button id="btnBcvPeriod1y" type="button"
+                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                    data-dias="365">1A</button>
+                </div>
+
+                <!-- Fila 2: Botón dedicado y espacioso para el filtro Mes a Mes -->
+                <button id="btnBcvPeriodCustom" type="button"
+                  class="bcv-range-btn w-full text-xs font-semibold py-2 px-3.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 transition-all flex items-center justify-center gap-2 shadow-sm"
+                  data-dias="custom">
+                  <span>📅</span> <span>Filtrar Mes Específico (Mes a Mes)</span>
                 </button>
-                <button id="btnBcvPeriod1m" type="button"
-                  class="bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                  data-dias="30">
-                  1M
-                </button>
-                <button id="btnBcvPeriod3m" type="button"
-                  class="bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                  data-dias="90">
-                  3M
-                </button>
-                <button id="btnBcvPeriod6m" type="button"
-                  class="bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                  data-dias="180">
-                  6M
-                </button>
-                <button id="btnBcvPeriod1y" type="button"
-                  class="bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                  data-dias="365">
-                  1A
-                </button>
+              </div>
+
+              <!-- Contenedor Desplegable: Selector de Año y Mes (Mes a Mes) -->
+              <div id="bcvHistCustomMonthContainer" class="hidden p-3 rounded-xl glass-segment border border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                    <span>🗓️</span> Selecciona el mes a consultar:
+                  </span>
+                  <span id="bcvHistCustomSelectedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">--</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="space-y-1">
+                    <label for="bcvHistCustomYearSelect" class="text-[10px] uppercase font-bold text-slate-400">Año</label>
+                    <select id="bcvHistCustomYearSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
+                    </select>
+                  </div>
+                  <div class="space-y-1">
+                    <label for="bcvHistCustomMonthSelect" class="text-[10px] uppercase font-bold text-slate-400">Mes</label>
+                    <select id="bcvHistCustomMonthSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
+                    </select>
+                  </div>
+                </div>
               </div>
 
               <!-- Estadísticas rápidas -->
@@ -1138,9 +1271,9 @@
             <div>
               <div class="flex items-center gap-2">
                 <p class="text-xs md:text-sm font-bold text-slate-200">Proyección Cambiaria e Inflación</p>
-                <span class="text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-extrabold border border-emerald-500/30">Nuevo</span>
               </div>
-              <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">Simula la depreciación cambiaria y requerimiento en Bs</p>
+              <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">Simula la depreciación cambiaria y requerimiento
+                en Bs</p>
             </div>
           </div>
           <span id="proyeccionChevron" class="text-xs text-slate-400 transition-transform duration-300">▼</span>
@@ -1158,11 +1291,21 @@
                   Plazo de Proyección
                 </label>
                 <div class="glass-segment rounded-xl p-1 md:p-1.5 flex gap-1 select-none">
-                  <button type="button" class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="7">7D</button>
-                  <button type="button" class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="15">15D</button>
-                  <button type="button" class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all" data-days="30">30D (1M)</button>
-                  <button type="button" class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="60">60D (2M)</button>
-                  <button type="button" class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="90">90D (3M)</button>
+                  <button type="button"
+                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                    data-days="7">7D</button>
+                  <button type="button"
+                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                    data-days="15">15D</button>
+                  <button type="button"
+                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all"
+                    data-days="30">30D (1M)</button>
+                  <button type="button"
+                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                    data-days="60">60D (2M)</button>
+                  <button type="button"
+                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                    data-days="90">90D (3M)</button>
                 </div>
               </div>
 
@@ -1172,15 +1315,20 @@
                   Escenario de Variación Mensual Estimada
                 </label>
                 <div class="grid grid-cols-2 gap-2 select-none">
-                  <button type="button" id="btnProyPaceTrend" class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-blue-500/15 border-blue-400/40 text-blue-400 transition" data-pace="trend">
+                  <button type="button" id="btnProyPaceTrend"
+                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-blue-500/15 border-blue-400/40 text-blue-400 transition"
+                    data-pace="trend">
                     <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
                       <span>📈 Ritmo BCV Real</span>
-                      <span id="proyTrendPctLabel" class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 font-bold">--%/m</span>
+                      <span id="proyTrendPctLabel"
+                        class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 font-bold">--%/m</span>
                     </div>
                     <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Basado en últimos 30 días</p>
                   </button>
 
-                  <button type="button" id="btnProyPaceConservative" class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition" data-pace="conservative">
+                  <button type="button" id="btnProyPaceConservative"
+                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
+                    data-pace="conservative">
                     <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
                       <span>🛡️ Conservador</span>
                       <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+3.0%/m</span>
@@ -1188,7 +1336,9 @@
                     <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Depreciación moderada</p>
                   </button>
 
-                  <button type="button" id="btnProyPaceAccelerated" class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition" data-pace="accelerated">
+                  <button type="button" id="btnProyPaceAccelerated"
+                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
+                    data-pace="accelerated">
                     <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
                       <span>⚡ Acelerado</span>
                       <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+8.0%/m</span>
@@ -1196,47 +1346,82 @@
                     <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Mayor presión cambiaria</p>
                   </button>
 
-                  <button type="button" id="btnProyPaceCustom" class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition" data-pace="custom">
+                  <button type="button" id="btnProyPaceCustom"
+                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
+                    data-pace="custom">
                     <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
                       <span>✍️ Personalizado</span>
-                      <span id="proyCustomBadge" class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">% libre</span>
+                      <span id="proyCustomBadge"
+                        class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">% libre</span>
                     </div>
                     <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Define tu porcentaje</p>
                   </button>
                 </div>
 
                 <!-- Input si es Personalizado -->
-                <div id="proyCustomInputContainer" class="hidden mt-2 glass-input rounded-xl p-2.5 flex items-center gap-2">
-                  <label for="proyCustomPctInput" class="text-[11px] md:text-xs font-semibold text-slate-400 shrink-0">Tasa mensual estimada:</label>
+                <div id="proyCustomInputContainer"
+                  class="hidden mt-2 glass-input rounded-xl p-2.5 flex items-center gap-2">
+                  <label for="proyCustomPctInput"
+                    class="text-[11px] md:text-xs font-semibold text-slate-400 shrink-0">Tasa mensual estimada:</label>
                   <div class="relative flex-1">
-                    <input type="number" id="proyCustomPctInput" step="0.1" min="0" max="100" placeholder="Ej. 5.5" value="5.0"
+                    <input type="number" id="proyCustomPctInput" step="0.1" min="0" max="100" placeholder="Ej. 5.5"
+                      value="5.0"
                       class="w-full glass-input rounded-lg pl-3 pr-6 py-1.5 text-xs md:text-sm font-bold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 transition">
                     <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">%</span>
                   </div>
                 </div>
               </div>
 
+                <!-- Base de Cálculo Histórico (Solo visible cuando se selecciona Ritmo BCV Real) -->
+                <div id="proyBaselineContainer" class="mt-2.5 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400">
+                      Base de Cálculo Histórico:
+                    </label>
+                    <span id="proyBaselineBadge" class="text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">
+                      30 Días
+                    </span>
+                  </div>
+                  <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all" data-days="30">30D</button>
+                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="60">60D</button>
+                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="90">90D</button>
+                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="180">180D</button>
+                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="365">1A</button>
+                  </div>
+                  <p id="proyBaselineDetail" class="text-[9px] md:text-[10px] text-slate-400 leading-tight">
+                    Inercia reciente (30 días): Refleja la tendencia de depreciación mensual de las últimas semanas.
+                  </p>
+                </div>
+
               <!-- Tarjeta de Resultados de Proyección -->
               <div class="p-3.5 md:p-4 rounded-xl bg-slate-900/90 border border-slate-800 shadow-inner space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b border-white/5">
-                  <span class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Tasa estimada al vencimiento</span>
-                  <span id="proyTasaResultBadge" class="text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">+0.00%</span>
+                  <span class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Tasa estimada
+                    al vencimiento</span>
+                  <span id="proyTasaResultBadge"
+                    class="text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">+0.00%</span>
                 </div>
 
                 <div class="flex items-baseline justify-between gap-2">
                   <div>
-                    <span id="proyTasaEstimadaTexto" class="text-2xl md:text-3xl font-black text-slate-100 tracking-tight font-mono">Bs 0,00</span>
-                    <span id="proyTasaActualComparativa" class="block text-[10px] md:text-xs text-slate-500 mt-0.5">Tasa actual: Bs --,--</span>
+                    <span id="proyTasaEstimadaTexto"
+                      class="text-2xl md:text-3xl font-black text-slate-100 tracking-tight font-mono">Bs 0,00</span>
+                    <span id="proyTasaActualComparativa" class="block text-[10px] md:text-xs text-slate-500 mt-0.5">Tasa
+                      actual: Bs --,--</span>
                   </div>
                   <div class="text-right">
-                    <span class="text-[10px] md:text-xs text-slate-400 font-semibold block">Pérdida de Poder Adquisitivo</span>
-                    <span id="proyPoderAdquisitivoLoss" class="text-xs md:text-sm font-extrabold text-red-400 font-mono">--%</span>
+                    <span class="text-[10px] md:text-xs text-slate-400 font-semibold block">Pérdida de Poder
+                      Adquisitivo</span>
+                    <span id="proyPoderAdquisitivoLoss"
+                      class="text-xs md:text-sm font-extrabold text-red-400 font-mono">--%</span>
                   </div>
                 </div>
               </div>
 
               <!-- Simulación Dinámica con el monto del Conversor -->
-              <div id="proySimulacionCard" class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-slate-300 space-y-1.5">
+              <div id="proySimulacionCard"
+                class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-slate-300 space-y-1.5">
                 <div class="flex items-center justify-between font-semibold text-[11px] md:text-xs text-blue-300">
                   <span>💵 Requerimiento para tu cálculo:</span>
                   <span id="proyMontoDivisaRef" class="font-bold">100 USD</span>
@@ -1249,7 +1434,8 @@
                   <span class="text-slate-400">Costo proyectado:</span>
                   <span id="proyCostoProyectadoBs" class="font-mono font-extrabold text-amber-300">Bs --</span>
                 </div>
-                <div class="flex items-center justify-between text-[10px] md:text-xs pt-1.5 border-t border-blue-400/20 text-slate-400">
+                <div
+                  class="flex items-center justify-between text-[10px] md:text-xs pt-1.5 border-t border-blue-400/20 text-slate-400">
                   <span>Presupuesto adicional necesario:</span>
                   <span id="proyDiferenciaBs" class="font-bold text-emerald-400">+Bs --</span>
                 </div>
@@ -1264,20 +1450,25 @@
                   <span class="text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
                     <span>📊</span> Tendencia Real + Estimada
                   </span>
-                  <span id="proyChartHorizonBadge" class="text-[9px] md:text-[10px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold border border-blue-500/25">Histórico 30d ➔ +30d</span>
+                  <span id="proyChartHorizonBadge"
+                    class="text-[9px] md:text-[10px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold border border-blue-500/25">Histórico
+                    30d ➔ +30d</span>
                 </div>
 
                 <div class="glass-segment rounded-2xl p-3 md:p-4 relative">
-                  <div id="proyChartSvgContainer" class="w-full h-48 sm:h-56 md:h-64 lg:h-72 relative flex items-center justify-center">
+                  <div id="proyChartSvgContainer"
+                    class="w-full h-48 sm:h-56 md:h-64 lg:h-72 relative flex items-center justify-center">
                     <!-- SVG proyectado dinámicamente -->
                   </div>
                   <!-- Leyenda -->
-                  <div class="flex items-center justify-center gap-4 md:gap-6 text-[9px] md:text-xs text-slate-400 pt-2.5 border-t border-white/5 select-none">
+                  <div
+                    class="flex items-center justify-center gap-4 md:gap-6 text-[9px] md:text-xs text-slate-400 pt-2.5 border-t border-white/5 select-none">
                     <span class="flex items-center gap-1.5">
                       <span class="w-3.5 h-0.5 bg-blue-400 rounded-full inline-block"></span> Histórico BCV
                     </span>
                     <span class="flex items-center gap-1.5">
-                      <span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span> Proyección estimada
+                      <span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span>
+                      Proyección estimada
                     </span>
                     <span class="flex items-center gap-1.5">
                       <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Hoy
@@ -1287,7 +1478,8 @@
               </div>
 
               <!-- Botón de Simular en Conversor -->
-              <button type="button" id="btnAplicarProyeccionConv" class="w-full py-2.5 md:py-3.5 px-4 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/30 text-xs md:text-sm font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
+              <button type="button" id="btnAplicarProyeccionConv"
+                class="w-full py-2.5 md:py-3.5 px-4 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/30 text-xs md:text-sm font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
                 <span>✨ Simular esta tasa proyectada en la calculadora</span>
               </button>
             </div>
@@ -1295,8 +1487,8 @@
           </div>
         </div>
       </section>
-      </div>
     </div>
+  </div>
   </div>
 
 
@@ -1313,15 +1505,17 @@
       <div class="text-center pb-4 mb-4 border-b border-white/5">
         <h3 class="text-xl font-bold tracking-tight text-slate-100 flex items-center justify-center gap-2">
           Valo <span
-            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.8.0</span>
+            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.8.1</span>
         </h3>
         <p class="text-[11px] text-slate-400 mt-2 font-medium">Acerca de la Aplicación</p>
         <div class="mt-2 text-[10px] text-slate-500 flex flex-col items-center gap-1.5 select-none">
           <span class="font-medium text-slate-400">Hecho por Carlitos :p</span>
-          <a href="https://github.com/carlettocoding/valo-calculadora" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 transition underline decoration-dotted underline-offset-4 flex items-center gap-1">
+          <a href="https://github.com/carlettocoding/valo-calculadora" target="_blank" rel="noopener noreferrer"
+            class="text-blue-400 hover:text-blue-300 transition underline decoration-dotted underline-offset-4 flex items-center gap-1">
             💻 GitHub Repository
           </a>
-          <button id="showPwaInstructionsBtn" type="button" class="mt-1 text-xs text-blue-400 hover:text-blue-300 font-bold transition flex items-center gap-1 decoration-dotted underline underline-offset-4">
+          <button id="showPwaInstructionsBtn" type="button"
+            class="mt-1 text-xs text-blue-400 hover:text-blue-300 font-bold transition flex items-center gap-1 decoration-dotted underline underline-offset-4">
             📲 ¿Cómo instalar la APP?
           </button>
         </div>
@@ -1339,22 +1533,52 @@
       </h4>
 
       <div class="space-y-5 text-left max-h-[40vh] overflow-y-auto pr-2">
-        <!-- v1.8.0 (Actual) -->
+        <!-- v1.8.1 (Actual) -->
         <div class="border-l-2 border-emerald-400 pl-4 relative">
           <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-emerald-400"></div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="font-bold text-slate-100 text-sm">v1.8.0</span>
+            <span class="font-bold text-slate-100 text-sm">v1.8.1</span>
             <span
-              class="text-[9px] bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded-full border border-emerald-500/30">Actual</span>
+              class="text-[9px] bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Actual</span>
           </div>
-          <p class="text-xs font-semibold text-emerald-400/90 mb-2">Panel Hero Desacoplado, Proyección Cambiaria con Gráfica, Fidelidad en Historial y Eliminación de Fallback Inexacto</p>
+          <p class="text-xs font-semibold text-emerald-400/90 mb-2">Filtro Mes a Mes, Base Configurable en Proyección y Correcciones Clave</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Panel de Tasas Desacoplado:</strong> Extracción del módulo de cotizaciones fuera del contenedor de la calculadora a un bloque superior independiente, manteniendo la distribución óptima con tasas oficiales (Dólar BCV y Euro BCV) lado a lado y la tasa USDT P2P centrada debajo.</li>
-            <li><strong>Módulo de Proyección Cambiaria e Inflación con Gráfica Integrada:</strong> Simulador dinámico con curva SVG continua que proyecta la tendencia histórica real (+30d) unida a la estimación futura seleccionada (7d, 15d, 30d, 60d, 90d) en línea punteada dorada, punto Hoy en verde esmeralda, tooltip táctil y simulación directa en la calculadora.</li>
-            <li><strong>Carga Fidedigna del Historial de Cálculos:</strong> Al recuperar una conversión previa del historial, se respeta estrictamente la tasa exacta de ese día (<code>tasaNum</code>), bloqueando la conversión con fidelidad e incorporando un banner interactivo que permite con 1 toque comparar y alternar con la tasa en vivo de hoy.</li>
-            <li><strong>Fidelidad Calendario y Fechas Exactas en Histórico:</strong> Filtrado exacto de periodos por calendario (1 Año = misma fecha del año pasado, 6m, 3m, 1m, 10d), visualización de fechas completas <code>DD/MM/AAAA</code> y fallback inteligente a días hábiles previos en fines de semana o feriados.</li>
-            <li><strong>Eliminación Definitiva de Yadio:</strong> Se suprimió por completo el proveedor Yadio para evitar cotizaciones distorsionadas; el mercado USDT consulta de forma estricta la API de Binance P2P vía CriptoYa, con respaldo exclusivo a la última cotización guardada en caché local.</li>
-            <li><strong>Actualización PWA:</strong> Incremento de la versión de Service Worker a <code>valo-v34</code>.</li>
+            <li><strong>Filtro Mes a Mes en Histórico:</strong> Botón amplio y desplegable interactivo con selector de año y mes específico para consultar y graficar el comportamiento cambiario mensual con métricas de inicio, cierre y variación.</li>
+            <li><strong>Base de Análisis en Proyección Cambiaria:</strong> Selector de base histórica (30d, 60d, 90d, 180d, 1a) activo de forma dinámica e inteligente al seleccionar el Ritmo Real BCV.</li>
+            <li><strong>Modo Claro en Historial de Cálculos:</strong> Contraste reforzado, fondos blancos puros y legibilidad óptima en las tarjetas de conversiones guardadas.</li>
+            <li><strong>Prevención de Doble-Toque y Zoom:</strong> Bloqueo de gestos accidentales de ampliación en navegadores móviles para una experiencia táctil fluida.</li>
+            <li><strong>Corrección en Histórico de Euros:</strong> Búsqueda de fechas en euros con normalización de calendario, fallback a días hábiles y reactividad instantánea al seleccionar fecha.</li>
+            <li><strong>Detección de Tasa Nueva del BCV:</strong> Compatibilidad reforzada con proxy local y contingencia ante bloqueos CORS en DolarVzla API.</li>
+          </ul>
+        </div>
+
+        <!-- v1.8.0 -->
+        <div class="border-l-2 border-slate-700 pl-4 relative">
+          <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-slate-700"></div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-bold text-slate-100 text-sm">v1.8.0</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Panel Hero Desacoplado, Proyección Cambiaria con
+            Gráfica, Fidelidad en Historial y Eliminación de Fallback Inexacto</p>
+          <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
+            <li><strong>Panel de Tasas Desacoplado:</strong> Extracción del módulo de cotizaciones fuera del contenedor
+              de la calculadora a un bloque superior independiente, manteniendo la distribución óptima con tasas
+              oficiales (Dólar BCV y Euro BCV) lado a lado y la tasa USDT P2P centrada debajo.</li>
+            <li><strong>Módulo de Proyección Cambiaria e Inflación con Gráfica Integrada:</strong> Simulador dinámico
+              con curva SVG continua que proyecta la tendencia histórica real (+30d) unida a la estimación futura
+              seleccionada (7d, 15d, 30d, 60d, 90d) en línea punteada dorada, punto Hoy en verde esmeralda, tooltip
+              táctil y simulación directa en la calculadora.</li>
+            <li><strong>Carga Fidedigna del Historial de Cálculos:</strong> Al recuperar una conversión previa del
+              historial, se respeta estrictamente la tasa exacta de ese día (<code>tasaNum</code>), bloqueando la
+              conversión con fidelidad e incorporando un banner interactivo que permite con 1 toque comparar y alternar
+              con la tasa en vivo de hoy.</li>
+            <li><strong>Fidelidad Calendario y Fechas Exactas en Histórico:</strong> Filtrado exacto de periodos por
+              calendario (1 Año = misma fecha del año pasado, 6m, 3m, 1m, 10d), visualización de fechas completas
+              <code>DD/MM/AAAA</code> y fallback inteligente a días hábiles previos en fines de semana o feriados.
+            </li>
+            <li><strong>Eliminación Definitiva de Yadio:</strong> Se suprimió por completo el proveedor Yadio para
+              evitar cotizaciones distorsionadas; el mercado USDT consulta de forma estricta la API de Binance P2P vía
+              CriptoYa, con respaldo exclusivo a la última cotización guardada en caché local.</li>
           </ul>
         </div>
         <!-- v1.7.0 -->
@@ -1363,14 +1587,22 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="font-bold text-slate-100 text-sm">v1.7.0</span>
           </div>
-          <p class="text-xs font-semibold text-slate-400 mb-2">Historial de Cálculos, Copiado Bancario a 2 Decimales y Blindaje Offline</p>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Historial de Cálculos, Copiado Bancario a 2 Decimales y
+            Blindaje Offline</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Historial de Cálculos Integrado:</strong> Módulo persistente con registro cronológico detallado de conversiones (fecha/hora, tasa, moneda y montos calculados), con acciones directas para reutilizar valores en la calculadora o copiar importes listos para bancos.</li>
-            <li><strong>Copiado Bancario a 2 Decimales:</strong> El botón "Copiar número" normaliza estrictamente a dos cifras decimales sin puntos de miles (ej. `162938,16`), evitando que las apps bancarias reciban un tercer decimal que altere el valor a transferir.</li>
-            <li><strong>Corrección en Tasa Propia y Números Redondos:</strong> Eliminación de bloqueos silenciosos al copiar cifras con `0,00` y reconocimiento pleno de etiquetas y símbolos para tasas personalizadas.</li>
-            <li><strong>Blindaje 100% Offline:</strong> Inclusión de hoja de estilos local autónoma (`styles.css`) precacheada en PWA, tipografía de sistema de alta legibilidad y contrastes oscuros reforzados para garantizar que la app nunca pierda diseño ni legibilidad al expirar la sesión o navegar sin internet.</li>
-            <li><strong>Modo de Prueba Offline por URL:</strong> Parámetro `?test_offline=true` para auditar la UX offline directamente desde el smartphone sin apagar el Wi-Fi.</li>
-            <li><strong>Actualización PWA:</strong> Incremento de la versión de Service Worker a `valo-v33`.</li>
+            <li><strong>Historial de Cálculos Integrado:</strong> Módulo persistente con registro cronológico detallado
+              de conversiones (fecha/hora, tasa, moneda y montos calculados), con acciones directas para reutilizar
+              valores en la calculadora o copiar importes listos para bancos.</li>
+            <li><strong>Copiado Bancario a 2 Decimales:</strong> El botón "Copiar número" normaliza estrictamente a dos
+              cifras decimales sin puntos de miles (ej. `162938,16`), evitando que las apps bancarias reciban un tercer
+              decimal que altere el valor a transferir.</li>
+            <li><strong>Corrección en Tasa Propia y Números Redondos:</strong> Eliminación de bloqueos silenciosos al
+              copiar cifras con `0,00` y reconocimiento pleno de etiquetas y símbolos para tasas personalizadas.</li>
+            <li><strong>Blindaje 100% Offline:</strong> Inclusión de hoja de estilos local autónoma (`styles.css`)
+              precacheada en PWA, tipografía de sistema de alta legibilidad y contrastes oscuros reforzados para
+              garantizar que la app nunca pierda diseño ni legibilidad al expirar la sesión o navegar sin internet.</li>
+            <li><strong>Modo de Prueba Offline por URL:</strong> Parámetro `?test_offline=true` para auditar la UX
+              offline directamente desde el smartphone sin apagar el Wi-Fi.</li>
           </ul>
         </div>
         <!-- v1.6.0 -->
@@ -1379,13 +1611,20 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="font-bold text-slate-100 text-sm">v1.6.0</span>
           </div>
-          <p class="text-xs font-semibold text-slate-400 mb-2">Calculadora Aritmética, Sincronización de Tasa Emitida y Resiliencia Offline</p>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Calculadora Aritmética, Sincronización de Tasa Emitida y
+            Resiliencia Offline</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Calculadora Aritmética Integrada (+, −, ×, ÷):</strong> Permite calcular sumas, restas, multiplicaciones y divisiones en tiempo real directamente en los campos de entrada de Divisa y Bolívares, con barra táctil de operadores rápidos especialmente diseñada para smartphones.</li>
-            <li><strong>Sincronización en Vivo de Tasa Emitida:</strong> Reubicación del aviso informativo y selector de tasa en el espacio ubicado entre el cuadro de tasas y los selectores; al pulsar en la tasa nueva, el cuadro principal (Dólar BCV y Euro BCV) y los diferenciales se actualizan de forma instantánea.</li>
-            <li><strong>Diseño y Resiliencia 100% Offline (PWA):</strong> Inclusión de reglas CSS estructurales y fallbacks críticos integrados en el core para garantizar que la app mantenga su diseño original intacto y sin modales superpuestos al abrirse sin conexión a internet.</li>
-            <li><strong>Corrección Visual en Historial de Versiones:</strong> Homogeneización del color gris para versiones anteriores archivadas en el modal de cambios.</li>
-            <li><strong>Actualización PWA:</strong> Incremento de la versión de Service Worker a `valo-v30`.</li>
+            <li><strong>Calculadora Aritmética Integrada (+, −, ×, ÷):</strong> Permite calcular sumas, restas,
+              multiplicaciones y divisiones en tiempo real directamente en los campos de entrada de Divisa y Bolívares,
+              con barra táctil de operadores rápidos especialmente diseñada para smartphones.</li>
+            <li><strong>Sincronización en Vivo de Tasa Emitida:</strong> Reubicación del aviso informativo y selector de
+              tasa en el espacio ubicado entre el cuadro de tasas y los selectores; al pulsar en la tasa nueva, el
+              cuadro principal (Dólar BCV y Euro BCV) y los diferenciales se actualizan de forma instantánea.</li>
+            <li><strong>Diseño y Resiliencia 100% Offline (PWA):</strong> Inclusión de reglas CSS estructurales y
+              fallbacks críticos integrados en el core para garantizar que la app mantenga su diseño original intacto y
+              sin modales superpuestos al abrirse sin conexión a internet.</li>
+            <li><strong>Corrección Visual en Historial de Versiones:</strong> Homogeneización del color gris para
+              versiones anteriores archivadas en el modal de cambios.</li>
           </ul>
         </div>
         <!-- v1.5.1 -->
@@ -1396,9 +1635,11 @@
           </div>
           <p class="text-xs font-semibold text-slate-400 mb-2">Corrección de Detección de Tasa Emitida DolarVzla</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Comparación de Fechas Robusta:</strong> Formateo estricto `YYYY-MM-DD` en hora de Venezuela y comparación numérica `YYYYMMDD` eliminando fallos por diferencias de formato regional en navegadores web.</li>
-            <li><strong>Desactivación de Caché HTTP (Cache-Busting):</strong> Parámetro dinámico `?t=${Date.now()}` en la consulta a la API DolarVzla para garantizar tasas en tiempo real.</li>
-            <li><strong>Actualización PWA:</strong> Incremento de la versión de Service Worker a `valo-v28`.</li>
+            <li><strong>Comparación de Fechas Robusta:</strong> Formateo estricto `YYYY-MM-DD` en hora de Venezuela y
+              comparación numérica `YYYYMMDD` eliminando fallos por diferencias de formato regional en navegadores web.
+            </li>
+            <li><strong>Desactivación de Caché HTTP (Cache-Busting):</strong> Parámetro dinámico `?t=${Date.now()}` en
+              la consulta a la API DolarVzla para garantizar tasas en tiempo real.</li>
           </ul>
         </div>
         <!-- v1.5.0 -->
@@ -1407,12 +1648,20 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="font-bold text-slate-100 text-sm">v1.5.0</span>
           </div>
-          <p class="text-xs font-semibold text-slate-400 mb-2">Compartir Nativo, Instalación Renovada y Spread EUR/USDT</p>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Compartir Nativo, Instalación Renovada y Spread EUR/USDT
+          </p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Botón de Compartir:</strong> Integración de la Web Share API nativa (iOS y Android) para compartir el link por AirDrop, WhatsApp, Telegram y más. Fallback de copiado al portapapeles en entornos sin soporte.</li>
-            <li><strong>Flujo de Instalación Renovado:</strong> Banner de instalación reubicado al tope de la interfaz, compacto y descartable. Modal de instructivos para Safari iOS y Chrome Android accesible desde Acerca de.</li>
-            <li><strong>Spread EUR BCV vs USDT P2P:</strong> Nuevo diferencial visible entre el tipo de cambio oficial del Euro (BCV) y la cotización de mercado del USDT en Binance P2P, complementando el diferencial Dólar BCV ya existente.</li>
-            <li><strong>Animación Estabilizada de Tasa Nueva:</strong> Reemplazado el parpadeo de opacidad global por una pulsación suave solo de fondo y borde, manteniendo los botones completamente legibles.</li>
+            <li><strong>Botón de Compartir:</strong> Integración de la Web Share API nativa (iOS y Android) para
+              compartir el link por AirDrop, WhatsApp, Telegram y más. Fallback de copiado al portapapeles en entornos
+              sin soporte.</li>
+            <li><strong>Flujo de Instalación Renovado:</strong> Banner de instalación reubicado al tope de la interfaz,
+              compacto y descartable. Modal de instructivos para Safari iOS y Chrome Android accesible desde Acerca de.
+            </li>
+            <li><strong>Spread EUR BCV vs USDT P2P:</strong> Nuevo diferencial visible entre el tipo de cambio oficial
+              del Euro (BCV) y la cotización de mercado del USDT en Binance P2P, complementando el diferencial Dólar BCV
+              ya existente.</li>
+            <li><strong>Animación Estabilizada de Tasa Nueva:</strong> Reemplazado el parpadeo de opacidad global por
+              una pulsación suave solo de fondo y borde, manteniendo los botones completamente legibles.</li>
           </ul>
         </div>
         <!-- v1.4.4 -->
@@ -1423,10 +1672,14 @@
           </div>
           <p class="text-xs font-semibold text-slate-400 mb-2">Resalte Estético de Acentos y Fondos en Modo Claro</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Colores de Acento Estilo iOS:</strong> Colores de acento en modo claro sintonizados con los iOS System Colors oficiales (azul, verde, naranja, morado y rosa), vibrantes pero armoniosos.</li>
-            <li><strong>Tarjetas y Relieves Suaves:</strong> Reemplazados los bordes gruesos de tarjetas en modo claro por líneas sutiles y sombras ligeras inspiradas en iOS Settings.</li>
-            <li><strong>Aurora Cósmica Potenciada:</strong> Orbes de color más amplios y opacidades aumentadas, con tercer tono dinámico complementario.</li>
-            <li><strong>Protección de Vista Nocturna:</strong> Esquema pastel suave en el modo oscuro para confort visual nocturno.</li>
+            <li><strong>Colores de Acento Estilo iOS:</strong> Colores de acento en modo claro sintonizados con los iOS
+              System Colors oficiales (azul, verde, naranja, morado y rosa), vibrantes pero armoniosos.</li>
+            <li><strong>Tarjetas y Relieves Suaves:</strong> Reemplazados los bordes gruesos de tarjetas en modo claro
+              por líneas sutiles y sombras ligeras inspiradas en iOS Settings.</li>
+            <li><strong>Aurora Cósmica Potenciada:</strong> Orbes de color más amplios y opacidades aumentadas, con
+              tercer tono dinámico complementario.</li>
+            <li><strong>Protección de Vista Nocturna:</strong> Esquema pastel suave en el modo oscuro para confort
+              visual nocturno.</li>
           </ul>
         </div>
         <!-- v1.4.3 -->
@@ -1437,10 +1690,16 @@
           </div>
           <p class="text-xs font-semibold text-slate-400 mb-2">Rediseño de Modo Claro y Correcciones de Interfaz</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Estilo de Modo Claro Premium:</strong> Fondo general optimizado a un gris/azul claro limpio (`#f1f5f9`) y tarjetas elevadas a blanco puro (`#ffffff`) con sombras sutiles y bordes pulidos.</li>
-            <li><strong>Resalte de Bordes y Módulos:</strong> Aumentado el contraste de los bordes divisorios de las tarjetas y separadores internos (`#cbd5e1`) para mayor definición y relieve visual.</li>
-            <li><strong>Corrección del Personalizador:</strong> Solucionado el problema donde los botones de acento no seleccionados tenían un fondo gris oscuro inconsistente. Ahora adaptan de forma limpia su fondo y borde (`bg-white/5`, `border-white/10`).</li>
-            <li><strong>Selector de Tasa Activa:</strong> Fondo del selector (`#nuevaTasaToggleRow`) adaptado a `glass-segment` para integrarse fluidamente, y corregida la legibilidad del texto inactivo y del color ámbar (`text-amber-300`).</li>
+            <li><strong>Estilo de Modo Claro Premium:</strong> Fondo general optimizado a un gris/azul claro limpio
+              (`#f1f5f9`) y tarjetas elevadas a blanco puro (`#ffffff`) con sombras sutiles y bordes pulidos.</li>
+            <li><strong>Resalte de Bordes y Módulos:</strong> Aumentado el contraste de los bordes divisorios de las
+              tarjetas y separadores internos (`#cbd5e1`) para mayor definición y relieve visual.</li>
+            <li><strong>Corrección del Personalizador:</strong> Solucionado el problema donde los botones de acento no
+              seleccionados tenían un fondo gris oscuro inconsistente. Ahora adaptan de forma limpia su fondo y borde
+              (`bg-white/5`, `border-white/10`).</li>
+            <li><strong>Selector de Tasa Activa:</strong> Fondo del selector (`#nuevaTasaToggleRow`) adaptado a
+              `glass-segment` para integrarse fluidamente, y corregida la legibilidad del texto inactivo y del color
+              ámbar (`text-amber-300`).</li>
           </ul>
         </div>
         <!-- v1.4.2 -->
@@ -1449,10 +1708,14 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="font-bold text-slate-100 text-sm">v1.4.2</span>
           </div>
-          <p class="text-xs font-semibold text-slate-400 mb-2">Corrección de Tasas BCV e Integración de DolarVzla API</p>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Corrección de Tasas BCV e Integración de DolarVzla API
+          </p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Detección de Nueva Tasa con DolarVzla:</strong> Migración de la consulta BCV principal a la API de DolarVzla (`rates.dolarvzla.com`), permitiendo obtener de forma directa tanto la tasa vigente del día (`previous`) como la del próximo día hábil (`current`).</li>
-            <li><strong>Sistema de Contingencia (Fallback):</strong> Se conserva DolarAPI de manera transparente como respaldo automático en caso de caídas de red de la API principal.</li>
+            <li><strong>Detección de Nueva Tasa con DolarVzla:</strong> Migración de la consulta BCV principal a la API
+              de DolarVzla (`rates.dolarvzla.com`), permitiendo obtener de forma directa tanto la tasa vigente del día
+              (`previous`) como la del próximo día hábil (`current`).</li>
+            <li><strong>Sistema de Contingencia (Fallback):</strong> Se conserva DolarAPI de manera transparente como
+              respaldo automático en caso de caídas de red de la API principal.</li>
           </ul>
         </div>
         <!-- v1.4.1 -->
@@ -1463,7 +1726,8 @@
           </div>
           <p class="text-xs font-semibold text-slate-400 mb-2">Créditos de Autoría y Repositorio Oficial</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Atribución de Desarrollo:</strong> Inclusión de firma de autoría en el panel informativo acerca de la aplicación.</li>
+            <li><strong>Atribución de Desarrollo:</strong> Inclusión de firma de autoría en el panel informativo acerca
+              de la aplicación.</li>
             <li><strong>Repositorio GitHub:</strong> Enlace oficial directo al repositorio del proyecto en GitHub.</li>
           </ul>
         </div>
@@ -1473,11 +1737,19 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="font-bold text-slate-100 text-sm">v1.4.0</span>
           </div>
-          <p class="text-xs font-semibold text-slate-400 mb-2">Tasa Emitida Opcional (Día Siguiente/Lunes), Prueba URL y Claridad USDT</p>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Tasa Emitida Opcional (Día Siguiente/Lunes), Prueba URL y
+            Claridad USDT</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Tasa Emitida del Próximo Día / Lunes:</strong> Notificación e indicadores interactivos cuando el BCV emite la tasa oficial del día siguiente o lunes (ej. ✨ Tasa del Lunes emitida: Bs XX,XX), con botonera opcional sin forzar la calculadora.</li>
-            <li><strong>Modo de Prueba Inmediato por URL:</strong> Prueba instantánea al cargar usando <code class="text-amber-300 bg-white/5 px-1 py-0.5 rounded">?test_tasa_nueva=true</code> o <code class="text-amber-300 bg-white/5 px-1 py-0.5 rounded">?test_tasa=NUMERO</code> para simular el aviso y los botones de tasa nueva.</li>
-            <li><strong>Aclaración Explícita en Histórico USDT:</strong> Notas y avisos explícitos que aclaran que las consultas históricas en la pestaña USDT pertenecen al Dólar Paralelo referencial (ante la falta de registro diario en Binance P2P).</li>
+            <li><strong>Tasa Emitida del Próximo Día / Lunes:</strong> Notificación e indicadores interactivos cuando el
+              BCV emite la tasa oficial del día siguiente o lunes (ej. ✨ Tasa del Lunes emitida: Bs XX,XX), con botonera
+              opcional sin forzar la calculadora.</li>
+            <li><strong>Modo de Prueba Inmediato por URL:</strong> Prueba instantánea al cargar usando <code
+                class="text-amber-300 bg-white/5 px-1 py-0.5 rounded">?test_tasa_nueva=true</code> o <code
+                class="text-amber-300 bg-white/5 px-1 py-0.5 rounded">?test_tasa=NUMERO</code> para simular el aviso y
+              los botones de tasa nueva.</li>
+            <li><strong>Aclaración Explícita en Histórico USDT:</strong> Notas y avisos explícitos que aclaran que las
+              consultas históricas en la pestaña USDT pertenecen al Dólar Paralelo referencial (ante la falta de
+              registro diario en Binance P2P).</li>
           </ul>
         </div>
         <!-- v1.3.1 -->
@@ -1573,8 +1845,7 @@
   <!-- Modal Manual de Instalación de la APP -->
   <div id="appInstallModal"
     class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div
-      class="glass-card rounded-3xl max-w-sm w-full p-6 shadow-2xl relative fade-in text-sm text-slate-300">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 shadow-2xl relative fade-in text-sm text-slate-300">
       <button id="closeAppInstallModalBtn" aria-label="Cerrar instructivo"
         class="absolute right-4 top-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-blue-400 transition">
         ✕
@@ -1728,7 +1999,7 @@
         if (year && month && day) {
           return `${year}-${month}-${day}`;
         }
-      } catch (e) {}
+      } catch (e) { }
       const vetDate = new Date(dateObj.getTime() - (4 * 60 * 60 * 1000));
       return vetDate.toISOString().split('T')[0];
     }
@@ -1756,7 +2027,7 @@
         const baseEuro = globalTasaBcvEUR > 0 ? globalTasaBcvEUR : 46.20;
         const testVal = parseFloat(urlParams.get('test_tasa')) || parseFloat((baseDolar * 1.025).toFixed(2));
         const testValEUR = parseFloat((baseEuro * 1.025).toFixed(2));
-        
+
         tasaNuevaBCV = testVal;
         tasaNuevaEUR = testValEUR;
         tasaNuevaFechaTexto = 'Lunes (Próximo Día Hábil)';
@@ -1784,7 +2055,7 @@
 
           const diaSemanaRate = fechaRateObj.getDay();
           const diaMesStr = `${String(fechaRateObj.getDate()).padStart(2, '0')}/${String(fechaRateObj.getMonth() + 1).padStart(2, '0')}`;
-          
+
           if (diaSemanaRate === 1) {
             tasaNuevaFechaTexto = `Lunes ${diaMesStr}`;
           } else {
@@ -1829,7 +2100,7 @@
 
       const montoDolarTexto = fmtBs(tasaNuevaBCV);
       const montoEuroTexto = tasaNuevaEUR > 0 ? ` (Euro: ${fmtBs(tasaNuevaEUR)})` : '';
-      
+
       const tagDateEl = $('nuevaTasaTagDate');
       const montoTextoEl = $('nuevaTasaMontoTexto');
       if (tagDateEl) tagDateEl.textContent = tasaNuevaFechaTexto || 'Próximo Día';
@@ -2241,40 +2512,53 @@
       $('historicoConvContainer').classList.toggle('hidden');
     });
 
-    $('buscarHistoricoConvBtn').addEventListener('click', async () => {
+    const ejecutarBusquedaHistorica = async () => {
       const fechaInput = $('fechaHistoricaConv');
       const estadoEl = $('historicoConvEstado');
-      const fechaVal = fechaInput.value;
+      const fechaVal = fechaInput ? fechaInput.value : '';
 
       if (!fechaVal) {
-        estadoEl.textContent = '⚠️ Selecciona primero una fecha.';
-        estadoEl.className = 'text-[10px] text-red-400 min-h-[14px]';
+        if (estadoEl) {
+          estadoEl.textContent = '⚠️ Selecciona primero una fecha.';
+          estadoEl.className = 'text-[10px] text-red-400 min-h-[14px]';
+        }
         return;
       }
 
-      const [anio, mes, dia] = fechaVal.split('-');
+      const partes = fechaVal.split('-');
+      const anio = partes[0];
+      const mes = partes[1].padStart(2, '0');
+      const dia = partes[2].padStart(2, '0');
+
       const btn = $('buscarHistoricoConvBtn');
-      const original = btn.textContent;
-      btn.textContent = '...'; btn.disabled = true;
-      estadoEl.textContent = 'Buscando tasa histórica...';
-      estadoEl.className = 'text-[10px] text-amber-400 min-h-[14px] animate-pulse';
+      const original = btn ? btn.textContent : 'Buscar';
+      if (btn) { btn.textContent = '...'; btn.disabled = true; }
+      if (estadoEl) {
+        estadoEl.textContent = 'Buscando tasa histórica...';
+        estadoEl.className = 'text-[10px] text-amber-400 min-h-[14px] animate-pulse';
+      }
 
       let url = '';
       let fuenteLabel = 'BCV';
+      let cacheKey = 'DOLAR_BCV';
+
       if (convActiveOption === 'DOLAR') {
         url = `https://ve.dolarapi.com/v1/historicos/dolares/oficial/${anio}/${mes}/${dia}`;
         fuenteLabel = 'BCV';
+        cacheKey = 'DOLAR_BCV';
       } else if (convActiveOption === 'EURO') {
         url = `https://ve.dolarapi.com/v1/historicos/euros/oficial/${anio}/${mes}/${dia}`;
         fuenteLabel = 'Euro BCV';
+        cacheKey = 'EURO_BCV';
       } else if (convActiveOption === 'USDT') {
         url = `https://ve.dolarapi.com/v1/historicos/dolares/paralelo/${anio}/${mes}/${dia}`;
         fuenteLabel = 'Dólar Paralelo (Referencial USDT)';
+        cacheKey = 'PARALELO';
       }
 
       try {
         const response = await fetch(url);
-        if (!response.ok) throw new Error('No disponible');
+        if (!response.ok) throw new Error('No disponible en fecha exacta');
         const datos = await response.json();
         if (!datos || !datos.promedio) throw new Error('Sin datos');
 
@@ -2284,22 +2568,30 @@
 
         updateConversorUI();
 
-        estadoEl.innerHTML = `✓ Tasa de ${fuenteLabel} del ${convFechaHistoricaTexto} aplicada: ${fmtBs(convTasaHistorica)}. <button type="button" id="usarTasaVivoConvBtn" class="underline decoration-dotted hover:text-blue-400 transition">Usar en vivo</button>`;
-        estadoEl.className = 'text-[10px] text-emerald-400 min-h-[14px]';
+        if (estadoEl) {
+          estadoEl.innerHTML = `✓ Tasa de ${fuenteLabel} del ${convFechaHistoricaTexto} aplicada: ${fmtBs(convTasaHistorica)}. <button type="button" id="usarTasaVivoConvBtn" class="underline decoration-dotted hover:text-blue-400 transition font-bold">Usar en vivo</button>`;
+          estadoEl.className = 'text-[10px] text-emerald-400 min-h-[14px]';
+        }
 
-        $('usarTasaVivoConvBtn').addEventListener('click', () => {
+        $('usarTasaVivoConvBtn')?.addEventListener('click', () => {
           convUsandoHistorico = false;
           convTasaHistorica = null;
-          estadoEl.textContent = '';
+          if (estadoEl) estadoEl.textContent = '';
           calcularConversor(lastEdited);
         });
       } catch (err) {
-        // Fallback inteligente para fines de semana / feriados usando datos históricos cacheados
+        // Fallback inteligente a días hábiles previos (hasta 5 días atrás si fin de semana o feriado)
+        if (!bcvHistoryCache[cacheKey]) {
+          try {
+            await cargarBcvHistory(cacheKey);
+          } catch (eCache) {}
+        }
+
         let tasaEncontrada = null;
         let fechaTextoEncontrada = '';
-        const cacheKey = (convActiveOption === 'EURO') ? 'EURO_BCV' : ((convActiveOption === 'USDT') ? 'PARALELO' : 'DOLAR_BCV');
+
         if (bcvHistoryCache[cacheKey] && bcvHistoryCache[cacheKey].length > 0) {
-          const fechaDeseadaStr = `${anio}-${mes.padStart(2, '0')}-${dia.padStart(2, '0')}`;
+          const fechaDeseadaStr = `${anio}-${mes}-${dia}`;
           const anteriores = bcvHistoryCache[cacheKey].filter(p => p.fechaStr <= fechaDeseadaStr);
           if (anteriores.length > 0) {
             const masCercana = anteriores[anteriores.length - 1];
@@ -2317,22 +2609,29 @@
           convFechaHistoricaTexto = fechaTextoEncontrada;
           convUsandoHistorico = true;
           updateConversorUI();
-          estadoEl.innerHTML = `✓ Tasa aplicada del ${fechaTextoEncontrada}: ${fmtBs(convTasaHistorica)}. <button type="button" id="usarTasaVivoConvBtn" class="underline decoration-dotted hover:text-blue-400 transition">Usar en vivo</button>`;
-          estadoEl.className = 'text-[10px] text-emerald-400 min-h-[14px]';
+          if (estadoEl) {
+            estadoEl.innerHTML = `✓ Tasa aplicada de ${fuenteLabel} del ${fechaTextoEncontrada}: ${fmtBs(convTasaHistorica)}. <button type="button" id="usarTasaVivoConvBtn" class="underline decoration-dotted hover:text-blue-400 transition font-bold">Usar en vivo</button>`;
+            estadoEl.className = 'text-[10px] text-emerald-400 min-h-[14px]';
+          }
           $('usarTasaVivoConvBtn')?.addEventListener('click', () => {
             convUsandoHistorico = false;
             convTasaHistorica = null;
-            estadoEl.textContent = '';
+            if (estadoEl) estadoEl.textContent = '';
             calcularConversor(lastEdited);
           });
         } else {
-          estadoEl.textContent = '⚠️ Sin cotización oficial para esa fecha (pudo ser fin de semana o feriado bancario).';
-          estadoEl.className = 'text-[10px] text-red-400 min-h-[14px]';
+          if (estadoEl) {
+            estadoEl.textContent = '⚠️ Sin cotización oficial para esa fecha (pudo ser fin de semana o feriado bancario).';
+            estadoEl.className = 'text-[10px] text-red-400 min-h-[14px]';
+          }
         }
       } finally {
-        btn.textContent = original; btn.disabled = false;
+        if (btn) { btn.textContent = original; btn.disabled = false; }
       }
-    });
+    };
+
+    $('buscarHistoricoConvBtn')?.addEventListener('click', ejecutarBusquedaHistorica);
+    $('fechaHistoricaConv')?.addEventListener('change', ejecutarBusquedaHistorica);
 
     // Botones rápidos de cantidad
     document.querySelectorAll('.quick-conv').forEach(btn => {
@@ -2559,7 +2858,7 @@
       }
 
       listEl.innerHTML = historial.map(item => `
-        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs flex flex-col gap-1.5 hover:border-slate-700/80 transition">
+        <div class="calc-history-item p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs flex flex-col gap-1.5 hover:border-slate-700/80 transition">
           <div class="flex items-center justify-between text-[10px] text-slate-400">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold border border-blue-400/25">${item.tipoTasa}</span>
@@ -2822,68 +3121,113 @@
 
       let exitosas = 0;
 
-      // 1. Obtener BCV Dólar y Euro desde DolarVzla API
-      try {
-        const r = await fetchConTimeout(`https://rates.dolarvzla.com/bcv/current.json?t=${Date.now()}`);
-        if (r.ok) {
-          const data = await r.json();
-          if (data && data.current && data.previous) {
-            const hoyStr = obtenerFechaVenezuela(new Date());
-            const currentFechaStr = data.current.date;
+      // 1. Obtener BCV Dólar y Euro (soporte multi-entorno con proxy local, DolarVzla y DolarAPI con tasa nueva)
+      let gotBcv = false;
 
-            const isTestMode = urlParams.get('test_tasa_nueva') === 'true' || urlParams.has('test_tasa');
+      const aplicarDataBcvDual = (current, previous) => {
+        const hoyStr = obtenerFechaVenezuela(new Date());
+        const currentFechaStr = current.date;
+        const urlParams = new URLSearchParams(window.location.search);
+        const isTestMode = urlParams.get('test_tasa_nueva') === 'true' || urlParams.has('test_tasa');
 
-            if (isTestMode) {
-              // En modo de prueba, mantener las tasas base actualizadas sin sobreescribir la simulación de tasa nueva
-              if (esFechaPosterior(currentFechaStr, hoyStr)) {
-                globalTasaBCV = parseFloat(data.previous.usd);
-                globalTasaBcvEUR = parseFloat(data.previous.eur);
+        if (isTestMode) {
+          if (esFechaPosterior(currentFechaStr, hoyStr)) {
+            globalTasaBCV = parseFloat(previous.usd);
+            globalTasaBcvEUR = parseFloat(previous.eur);
+          } else {
+            globalTasaBCV = parseFloat(current.usd);
+            globalTasaBcvEUR = parseFloat(current.eur);
+          }
+        } else {
+          if (esFechaPosterior(currentFechaStr, hoyStr)) {
+            globalTasaBCV = parseFloat(previous.usd);
+            globalTasaBcvEUR = parseFloat(previous.eur);
+
+            hayTasaNueva = true;
+            tasaNuevaBCV = parseFloat(current.usd);
+            tasaNuevaEUR = parseFloat(current.eur);
+
+            try {
+              const parts = currentFechaStr.split('-');
+              const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+              const diaSemanaRate = dateObj.getDay();
+              const diaMesStr = `${parts[2]}/${parts[1]}`;
+              if (diaSemanaRate === 1) {
+                tasaNuevaFechaTexto = `Lunes ${diaMesStr}`;
               } else {
-                globalTasaBCV = parseFloat(data.current.usd);
-                globalTasaBcvEUR = parseFloat(data.current.eur);
+                tasaNuevaFechaTexto = `Mañana ${diaMesStr}`;
               }
-            } else {
-              // Lógica de producción normal
-              if (esFechaPosterior(currentFechaStr, hoyStr)) {
-                // Tasa futura publicada
-                globalTasaBCV = parseFloat(data.previous.usd);
-                globalTasaBcvEUR = parseFloat(data.previous.eur);
-
-                hayTasaNueva = true;
-                tasaNuevaBCV = parseFloat(data.current.usd);
-                tasaNuevaEUR = parseFloat(data.current.eur);
-
-                try {
-                  const parts = currentFechaStr.split('-');
-                  const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
-                  const diaSemanaRate = dateObj.getDay();
-                  const diaMesStr = `${parts[2]}/${parts[1]}`;
-                  if (diaSemanaRate === 1) {
-                    tasaNuevaFechaTexto = `Lunes ${diaMesStr}`;
-                  } else {
-                    tasaNuevaFechaTexto = `Mañana ${diaMesStr}`;
-                  }
-                } catch (e) {
-                  tasaNuevaFechaTexto = currentFechaStr;
-                }
-              } else {
-                // Tasa actual normal
-                globalTasaBCV = parseFloat(data.current.usd);
-                globalTasaBcvEUR = parseFloat(data.current.eur);
-                hayTasaNueva = false;
-              }
+            } catch (e) {
+              tasaNuevaFechaTexto = currentFechaStr;
             }
-
-            localStorage.setItem('globalTasaBCV', globalTasaBCV);
-            localStorage.setItem('globalTasaBcvEUR', globalTasaBcvEUR);
-            exitosas += 2;
-            renderNuevaTasaBannerUI();
+          } else {
+            globalTasaBCV = parseFloat(current.usd);
+            globalTasaBcvEUR = parseFloat(current.eur);
+            hayTasaNueva = false;
           }
         }
-      } catch (e) {
-        console.error('Error DolarVzla API, usando fallback DolarAPI:', e);
+
+        localStorage.setItem('globalTasaBCV', globalTasaBCV);
+        localStorage.setItem('globalTasaBcvEUR', globalTasaBcvEUR);
+        guardarEstadoTasaNueva();
+        exitosas += 2;
+        renderNuevaTasaBannerUI();
+      };
+
+      // 1.1 Intentar endpoint proxy local
+      try {
+        const rProxy = await fetchConTimeout('/api/bcv-current', 2000);
+        if (rProxy.ok) {
+          const data = await rProxy.json();
+          if (data && data.current && data.previous) {
+            aplicarDataBcvDual(data.current, data.previous);
+            gotBcv = true;
+          }
+        }
+      } catch (eProxy) {}
+
+      // 1.2 Intentar directo DolarVzla API
+      if (!gotBcv) {
         try {
-          const r1 = await fetchConTimeout('https://ve.dolarapi.com/v1/dolares/oficial');
+          const r = await fetchConTimeout(`https://rates.dolarvzla.com/bcv/current.json?t=${Date.now()}`, 2500);
+          if (r.ok) {
+            const data = await r.json();
+            if (data && data.current && data.previous) {
+              aplicarDataBcvDual(data.current, data.previous);
+              gotBcv = true;
+            }
+          }
+        } catch (eDirect) {}
+      }
+
+      // 1.3 Fallback a DolarAPI histórico
+      if (!gotBcv) {
+        try {
+          const rHistUsd = await fetchConTimeout('https://ve.dolarapi.com/v1/historicos/dolares/oficial', 3000);
+          const rHistEur = await fetchConTimeout('https://ve.dolarapi.com/v1/historicos/euros/oficial', 3000);
+          if (rHistUsd.ok && rHistEur.ok) {
+            const histUsd = await rHistUsd.json();
+            const histEur = await rHistEur.json();
+            if (Array.isArray(histUsd) && histUsd.length >= 2 && Array.isArray(histEur) && histEur.length >= 2) {
+              const uCurrent = histUsd[histUsd.length - 1];
+              const uPrevious = histUsd[histUsd.length - 2];
+              const eCurrent = histEur[histEur.length - 1];
+              const ePrevious = histEur[histEur.length - 2];
+
+              aplicarDataBcvDual(
+                { date: uCurrent.fecha, usd: uCurrent.promedio, eur: eCurrent.promedio },
+                { date: uPrevious.fecha, usd: uPrevious.promedio, eur: ePrevious.promedio }
+              );
+              gotBcv = true;
+            }
+          }
+        } catch (eHist) {}
+      }
+
+      // 1.4 Fallback final a endpoints simples DolarAPI
+      if (!gotBcv) {
+        try {
+          const r1 = await fetchConTimeout('https://ve.dolarapi.com/v1/dolares/oficial', 3000);
           if (r1.ok) {
             const d1 = await r1.json();
             globalTasaBCV = parseFloat(d1.promedio);
@@ -2891,28 +3235,28 @@
             exitosas++;
             evaluarTasaFutura(d1, null);
           }
-        } catch (err) { console.error('Error BCV Dolar Fallback:', err); }
+        } catch (err) {}
 
         try {
-          const r2 = await fetchConTimeout('https://ve.dolarapi.com/v1/euros/oficial');
+          const r2 = await fetchConTimeout('https://ve.dolarapi.com/v1/euros/oficial', 3000);
           if (r2.ok) {
             const d2 = await r2.json();
             globalTasaBcvEUR = parseFloat(d2.promedio);
             localStorage.setItem('globalTasaBcvEUR', globalTasaBcvEUR);
             exitosas++;
           }
-        } catch (err) { console.error('Error BCV Euro Fallback:', err); }
+        } catch (err) {}
       }
 
       try {
-        const r4 = await fetchConTimeout('https://ve.dolarapi.com/v1/dolares/paralelo');
+        const r4 = await fetchConTimeout('https://ve.dolarapi.com/v1/dolares/paralelo', 3000);
         if (r4.ok) {
           const d4 = await r4.json();
           globalTasaP2P = parseFloat(d4.promedio);
           localStorage.setItem('globalTasaP2P', globalTasaP2P);
           exitosas++;
         }
-      } catch (e) { console.error('Error Paralelo:', e); }
+      } catch (e) {}
 
       // 2. Obtener Binance P2P promedio
       const valorUsdtP2P = await fetchBinanceP2P();
@@ -3197,11 +3541,19 @@
     }
 
     // ==========================================
+// ==========================================
     // WIDGET DE GRÁFICO HISTÓRICO BCV (SVG)
     // ==========================================
     let bcvHistoryCache = {};
     let bcvHistActiveSource = 'DOLAR_BCV'; // DOLAR_BCV, EURO_BCV, PARALELO
-    let bcvHistActiveRange = 30; // 10, 30, 90, 180, 365
+    let bcvHistActiveRange = 30; // 10, 30, 90, 180, 365, o 'custom'
+    let bcvHistCustomYear = null;
+    let bcvHistCustomMonth = null; // 0 a 11
+
+    const mesesNombres = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
 
     async function cargarBcvHistory(source = bcvHistActiveSource) {
       bcvHistActiveSource = source;
@@ -3243,6 +3595,41 @@
       }
     }
 
+    function popularSelectoresMesAMes(datosCompletos) {
+      const yearSelect = $('bcvHistCustomYearSelect');
+      const monthSelect = $('bcvHistCustomMonthSelect');
+      if (!yearSelect || !monthSelect || !datosCompletos || datosCompletos.length === 0) return;
+
+      const aniosDisponibles = [...new Set(datosCompletos.map(d => d.fecha.getFullYear()))].sort((a, b) => b - a);
+
+      if (bcvHistCustomYear === null || !aniosDisponibles.includes(bcvHistCustomYear)) {
+        bcvHistCustomYear = aniosDisponibles[0];
+      }
+
+      yearSelect.innerHTML = aniosDisponibles.map(a => `<option value="${a}" ${a === bcvHistCustomYear ? 'selected' : ''}>${a}</option>`).join('');
+
+      actualizarOpcionesMeses(datosCompletos);
+    }
+
+    function actualizarOpcionesMeses(datosCompletos) {
+      const monthSelect = $('bcvHistCustomMonthSelect');
+      if (!monthSelect || !datosCompletos) return;
+
+      const datosAnio = datosCompletos.filter(d => d.fecha.getFullYear() === bcvHistCustomYear);
+      const mesesDisponibles = [...new Set(datosAnio.map(d => d.fecha.getMonth()))].sort((a, b) => b - a);
+
+      if (bcvHistCustomMonth === null || !mesesDisponibles.includes(bcvHistCustomMonth)) {
+        bcvHistCustomMonth = mesesDisponibles[0];
+      }
+
+      monthSelect.innerHTML = mesesDisponibles.map(m => `<option value="${m}" ${m === bcvHistCustomMonth ? 'selected' : ''}>${mesesNombres[m]}</option>`).join('');
+
+      const badge = $('bcvHistCustomSelectedBadge');
+      if (badge && bcvHistCustomMonth !== null && bcvHistCustomYear !== null) {
+        badge.textContent = `${mesesNombres[bcvHistCustomMonth]} ${bcvHistCustomYear}`;
+      }
+    }
+
     function dibujarBcvHistoryChart(datosCompletos) {
       const loadingEl = $('bcvHistLoading');
       const container = $('bcvHistSvgContainer');
@@ -3251,26 +3638,47 @@
       if (loadingEl) loadingEl.classList.add('hidden');
       container.classList.remove('hidden');
 
-      // Filtrar exactamente por fecha en el calendario respecto a la última cotización disponible
-      const ultPunto = datosCompletos[datosCompletos.length - 1];
-      const maxDate = new Date(ultPunto.fecha.getTime());
-      const cutoffDate = new Date(maxDate.getTime());
+      popularSelectoresMesAMes(datosCompletos);
 
-      if (bcvHistActiveRange === 10 || bcvHistActiveRange === '10d') {
-        cutoffDate.setDate(cutoffDate.getDate() - 10);
-      } else if (bcvHistActiveRange === 30 || bcvHistActiveRange === '1m') {
-        cutoffDate.setMonth(cutoffDate.getMonth() - 1);
-      } else if (bcvHistActiveRange === 90 || bcvHistActiveRange === '3m') {
-        cutoffDate.setMonth(cutoffDate.getMonth() - 3);
-      } else if (bcvHistActiveRange === 180 || bcvHistActiveRange === '6m') {
-        cutoffDate.setMonth(cutoffDate.getMonth() - 6);
-      } else if (bcvHistActiveRange === 365 || bcvHistActiveRange === '1a' || bcvHistActiveRange === '1y') {
-        cutoffDate.setFullYear(cutoffDate.getFullYear() - 1);
-      }
+      let datos = [];
 
-      let datos = datosCompletos.filter(d => d.fecha >= cutoffDate);
-      if (datos.length < 2) {
-        datos = datosCompletos.slice(-2);
+      if (bcvHistActiveRange === 'custom') {
+        datos = datosCompletos.filter(d => 
+          d.fecha.getFullYear() === bcvHistCustomYear && 
+          d.fecha.getMonth() === bcvHistCustomMonth
+        );
+
+        if (datos.length < 2) {
+          container.innerHTML = `
+            <div class="h-36 flex flex-col items-center justify-center text-xs text-slate-400 text-center p-4">
+              <span class="text-xl mb-1">📅</span>
+              <p class="font-semibold text-slate-300">Sin cotizaciones suficientes en este mes</p>
+              <p class="text-[10px] text-slate-500 mt-0.5">Selecciona otro mes o rango rápido para graficar.</p>
+            </div>
+          `;
+          return;
+        }
+      } else {
+        const ultPunto = datosCompletos[datosCompletos.length - 1];
+        const maxDate = new Date(ultPunto.fecha.getTime());
+        const cutoffDate = new Date(maxDate.getTime());
+
+        if (bcvHistActiveRange === 10 || bcvHistActiveRange === '10d') {
+          cutoffDate.setDate(cutoffDate.getDate() - 10);
+        } else if (bcvHistActiveRange === 30 || bcvHistActiveRange === '1m') {
+          cutoffDate.setMonth(cutoffDate.getMonth() - 1);
+        } else if (bcvHistActiveRange === 90 || bcvHistActiveRange === '3m') {
+          cutoffDate.setMonth(cutoffDate.getMonth() - 3);
+        } else if (bcvHistActiveRange === 180 || bcvHistActiveRange === '6m') {
+          cutoffDate.setMonth(cutoffDate.getMonth() - 6);
+        } else if (bcvHistActiveRange === 365 || bcvHistActiveRange === '1a' || bcvHistActiveRange === '1y') {
+          cutoffDate.setFullYear(cutoffDate.getFullYear() - 1);
+        }
+
+        datos = datosCompletos.filter(d => d.fecha >= cutoffDate);
+        if (datos.length < 2) {
+          datos = datosCompletos.slice(-2);
+        }
       }
 
       // Calcular Estadísticas rápidas
@@ -3311,7 +3719,6 @@
 
       const points = datos.map((d, i) => ({ x: getX(i), y: getY(d.valor), fecha: d.fecha, valor: d.valor }));
 
-      // Colores responsivos del tema
       const isLight = document.documentElement.classList.contains('light');
       const textFill = isLight ? '#334155' : '#94a3b8';
       const gridStroke = isLight ? 'rgba(15, 23, 42, 0.05)' : 'rgba(255, 255, 255, 0.04)';
@@ -3327,7 +3734,6 @@
         </defs>
     `;
 
-      // 1. Líneas de rejilla horizontales y etiquetas Eje Y (Valores)
       const divisionesY = 4;
       for (let i = 0; i <= divisionesY; i++) {
         const val = minVal + (spreadVal * (i / divisionesY));
@@ -3338,7 +3744,6 @@
       `;
       }
 
-      // 2. Líneas del Gráfico (Área y Curva)
       let pathD = `M ${points[0].x} ${points[0].y}`;
       for (let i = 1; i < points.length; i++) {
         pathD += ` L ${points[i].x} ${points[i].y}`;
@@ -3347,85 +3752,91 @@
 
       svgHTML += `
       <path d="${areaD}" fill="url(#bcvHistoryGrad)" />
-      <path d="${pathD}" fill="none" stroke="rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      <line id="bcvChartHoverLine" x1="0" y1="${paddingTop}" x2="0" y2="${height - paddingBottom}" stroke="rgba(var(--accent-r), var(--accent-g), var(--accent-b), 0.3)" stroke-width="1" stroke-dasharray="2,2" class="hidden" />
-      <circle id="bcvChartHoverCircle" cx="0" cy="0" r="4.5" fill="${circleFill}" stroke="rgba(var(--accent-r), var(--accent-g), var(--accent-b), 1)" stroke-width="2.5" class="hidden" />
+      <path d="${pathD}" fill="none" stroke="var(--accent-main, #3b82f6)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
     `;
 
-      // 3. Etiquetas Eje X (Formateo estricto local sin desfase de zona horaria)
-      const pStart = points[0].fecha;
-      const pEnd = points[points.length - 1].fecha;
-      const dateStart = `${String(pStart.getDate()).padStart(2, '0')}/${String(pStart.getMonth() + 1).padStart(2, '0')}`;
-      const dateEnd = `${String(pEnd.getDate()).padStart(2, '0')}/${String(pEnd.getMonth() + 1).padStart(2, '0')}`;
-      svgHTML += `<text x="${points[0].x}" y="${height - 3}" fill="${textFill}" font-size="8" text-anchor="start" font-weight="600">${dateStart}</text>`;
-      svgHTML += `<text x="${points[points.length - 1].x}" y="${height - 3}" fill="${textFill}" font-size="8" text-anchor="end" font-weight="600">${dateEnd}</text>`;
-
-      if (points.length > 5) {
-        const midIdx = Math.floor(points.length / 2);
-        const pMid = points[midIdx].fecha;
-        const dateMid = `${String(pMid.getDate()).padStart(2, '0')}/${String(pMid.getMonth() + 1).padStart(2, '0')}`;
-        svgHTML += `<text x="${points[midIdx].x}" y="${height - 3}" fill="${textFill}" font-size="8" text-anchor="middle" font-weight="600">${dateMid}</text>`;
+      const numFechas = Math.min(4, points.length);
+      const stepIdx = Math.floor((points.length - 1) / (numFechas - 1 || 1));
+      for (let i = 0; i < numFechas; i++) {
+        const pIdx = (i === numFechas - 1) ? points.length - 1 : i * stepIdx;
+        const pt = points[pIdx];
+        const d = pt.fecha;
+        const dia = String(d.getDate()).padStart(2, '0');
+        const mes = String(d.getMonth() + 1).padStart(2, '0');
+        const fechaLabel = `${dia}/${mes}`;
+        const anchor = i === 0 ? 'start' : (i === numFechas - 1 ? 'end' : 'middle');
+        svgHTML += `
+        <text x="${pt.x}" y="${height - 4}" fill="${textFill}" font-size="8" text-anchor="${anchor}" font-weight="600">${fechaLabel}</text>
+      `;
       }
 
-      svgHTML += `</svg>`;
+      svgHTML += `
+      <g id="bcvHistoryCursor" class="hidden">
+        <line id="bcvCursorLine" x1="0" y1="${paddingTop}" x2="0" y2="${height - paddingBottom}" stroke="var(--accent-main, #3b82f6)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8" />
+        <circle id="bcvCursorDot" cx="0" cy="0" r="4.5" fill="var(--accent-main, #3b82f6)" stroke="${circleFill}" stroke-width="2" />
+      </g>
+    </svg>`;
+
       container.innerHTML = svgHTML;
 
-      // 4. Lógica de Interacción Hover/Táctil
       const svgEl = $('bcvHistorySvg');
-      const hoverLine = $('bcvChartHoverLine');
-      const hoverCircle = $('bcvChartHoverCircle');
+      const cursorGrp = $('bcvHistoryCursor');
+      const cursorLine = $('bcvCursorLine');
+      const cursorDot = $('bcvCursorDot');
       const tooltip = $('profitChartTooltip');
       const tooltipDate = $('bcvHistTooltipDate');
-      const tooltipValue = $('bcvHistTooltipValue');
+      const tooltipVal = $('bcvHistTooltipValue');
+      const tooltipDailyVar = $('bcvHistTooltipDailyVar');
 
       const removeInteraction = () => {
-        if (hoverLine) hoverLine.classList.add('hidden');
-        if (hoverCircle) hoverCircle.classList.add('hidden');
+        if (cursorGrp) cursorGrp.classList.add('hidden');
         if (tooltip) tooltip.classList.add('hidden');
       };
 
       const handleInteraction = (clientX, clientY) => {
+        if (!svgEl) return;
         const rect = svgEl.getBoundingClientRect();
-        const x = clientX - rect.left;
+        const relX = clientX - rect.left;
+
+        if (relX < paddingLeft || relX > (width - paddingRight)) {
+          removeInteraction();
+          return;
+        }
 
         let closestPt = points[0];
         let closestIdx = 0;
-        let closestDist = Math.abs(x - points[0].x);
-        for (let i = 1; i < points.length; i++) {
-          const dist = Math.abs(x - points[i].x);
-          if (dist < closestDist) {
-            closestDist = dist;
-            closestPt = points[i];
-            closestIdx = i;
+        let minDist = 9999;
+        points.forEach((p, idx) => {
+          const dist = Math.abs(p.x - relX);
+          if (dist < minDist) {
+            minDist = dist;
+            closestPt = p;
+            closestIdx = idx;
           }
-        }
+        });
 
         if (closestPt) {
-          if (hoverLine) {
-            hoverLine.setAttribute('x1', closestPt.x);
-            hoverLine.setAttribute('x2', closestPt.x);
-            hoverLine.classList.remove('hidden');
-          }
-          if (hoverCircle) {
-            hoverCircle.setAttribute('cx', closestPt.x);
-            hoverCircle.setAttribute('cy', closestPt.y);
-            hoverCircle.classList.remove('hidden');
-          }
-          if (tooltip) {
-            const d = closestPt.fecha;
-            const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-            tooltipDate.textContent = `${d.getDate()} ${meses[d.getMonth()]}, '${String(d.getFullYear()).slice(-2)}`;
-            tooltipValue.textContent = 'Bs ' + closestPt.valor.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+          cursorGrp.classList.remove('hidden');
+          cursorLine.setAttribute('x1', closestPt.x);
+          cursorLine.setAttribute('x2', closestPt.x);
+          cursorDot.setAttribute('cx', closestPt.x);
+          cursorDot.setAttribute('cy', closestPt.y);
 
-            const tooltipDailyVar = $('bcvHistTooltipDailyVar');
+          if (tooltip && tooltipDate && tooltipVal) {
+            const d = closestPt.fecha;
+            const dia = String(d.getDate()).padStart(2, '0');
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const anio = d.getFullYear();
+            tooltipDate.textContent = `${dia}/${mes}/${anio}`;
+            tooltipVal.textContent = `Bs ${closestPt.valor.toFixed(2).replace('.', ',')}`;
+
             if (tooltipDailyVar) {
               if (closestIdx > 0) {
-                const prevVal = points[closestIdx - 1].valor;
-                const diff = closestPt.valor - prevVal;
-                const pct = (diff / prevVal) * 100;
-                const sign = pct >= 0 ? '▲ +' : '▼ ';
-                tooltipDailyVar.textContent = `${sign}${pct.toFixed(2)}% diario`;
-                if (pct >= 0) {
+                const prevPt = points[closestIdx - 1];
+                const dailyVar = ((closestPt.valor - prevPt.valor) / prevPt.valor) * 100;
+                const sign = dailyVar >= 0 ? '+' : '';
+                tooltipDailyVar.textContent = `${sign}${dailyVar.toFixed(2)}% diario`;
+                if (dailyVar >= 0) {
                   tooltipDailyVar.className = "text-emerald-400 font-bold block text-[10px] mt-0.5 whitespace-nowrap";
                 } else {
                   tooltipDailyVar.className = "text-red-400 font-bold block text-[10px] mt-0.5 whitespace-nowrap";
@@ -3448,16 +3859,11 @@
 
       svgEl.addEventListener('mousemove', (e) => handleInteraction(e.clientX, e.clientY));
       svgEl.addEventListener('mouseleave', removeInteraction);
-
       svgEl.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches[0]) {
-          handleInteraction(e.touches[0].clientX, e.touches[0].clientY);
-        }
+        if (e.touches && e.touches[0]) handleInteraction(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       svgEl.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) {
-          handleInteraction(e.touches[0].clientX, e.touches[0].clientY);
-        }
+        if (e.touches && e.touches[0]) handleInteraction(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       svgEl.addEventListener('touchend', removeInteraction);
     }
@@ -3466,11 +3872,12 @@
       await cargarBcvHistory(bcvHistActiveSource);
     };
 
-    $('toggleBcvHistBtn').addEventListener('click', () => {
+    $('toggleBcvHistBtn')?.addEventListener('click', () => {
       const content = $('bcvHistContent');
       const chevron = $('bcvHistChevron');
+      if (!content) return;
       const isHidden = content.classList.toggle('hidden');
-      chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      if (chevron) chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
       if (!isHidden) {
         setTimeout(expandirHistorial, 50);
       }
@@ -3484,16 +3891,16 @@
     ];
 
     sourceBtns.forEach(sb => {
-      sb.btn.addEventListener('click', () => {
+      sb.btn?.addEventListener('click', () => {
         sourceBtns.forEach(x => {
-          x.btn.className = "flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent";
+          if (x.btn) x.btn.className = "flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent";
         });
         sb.btn.className = "flex-1 text-[10px] font-semibold py-1.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200";
         cargarBcvHistory(sb.src);
       });
     });
 
-    // Manejadores de Rangos
+    // Manejadores de Rangos Estándar y Mes a Mes
     const rangeBtns = [
       { id: 'btnBcvPeriod10d', dias: 10 },
       { id: 'btnBcvPeriod1m', dias: 30 },
@@ -3508,16 +3915,61 @@
         btn.addEventListener('click', () => {
           rangeBtns.forEach(x => {
             const b = $(x.id);
-            if (b) {
-              b.className = "bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent";
-            }
+            if (b) b.className = "bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent";
           });
-          btn.className = "bcv-range-btn flex-1 text-[10px] font-semibold py-1.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200";
+          const customBtn = $('btnBcvPeriodCustom');
+          if (customBtn) customBtn.className = "bcv-range-btn w-full text-xs font-semibold py-2 px-3.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 transition-all flex items-center justify-center gap-2 shadow-sm";
+
+          const customContainer = $('bcvHistCustomMonthContainer');
+          if (customContainer) customContainer.classList.add('hidden');
+
+          btn.className = "bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200";
           bcvHistActiveRange = rb.dias;
           if (bcvHistoryCache[bcvHistActiveSource]) {
             dibujarBcvHistoryChart(bcvHistoryCache[bcvHistActiveSource]);
           }
         });
+      }
+    });
+
+    // Botón dedicado de Mes a Mes
+    $('btnBcvPeriodCustom')?.addEventListener('click', () => {
+      rangeBtns.forEach(x => {
+        const b = $(x.id);
+        if (b) b.className = "bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent";
+      });
+
+      const customBtn = $('btnBcvPeriodCustom');
+      if (customBtn) {
+        customBtn.className = "bcv-range-btn w-full text-xs font-semibold py-2 px-3.5 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/40 transition-all flex items-center justify-center gap-2 shadow-md";
+      }
+
+      const customContainer = $('bcvHistCustomMonthContainer');
+      if (customContainer) customContainer.classList.remove('hidden');
+
+      bcvHistActiveRange = 'custom';
+      if (bcvHistoryCache[bcvHistActiveSource]) {
+        dibujarBcvHistoryChart(bcvHistoryCache[bcvHistActiveSource]);
+      }
+    });
+
+    // Selectores de Año y Mes
+    $('bcvHistCustomYearSelect')?.addEventListener('change', (e) => {
+      bcvHistCustomYear = parseInt(e.target.value, 10);
+      if (bcvHistoryCache[bcvHistActiveSource]) {
+        actualizarOpcionesMeses(bcvHistoryCache[bcvHistActiveSource]);
+        dibujarBcvHistoryChart(bcvHistoryCache[bcvHistActiveSource]);
+      }
+    });
+
+    $('bcvHistCustomMonthSelect')?.addEventListener('change', (e) => {
+      bcvHistCustomMonth = parseInt(e.target.value, 10);
+      const badge = $('bcvHistCustomSelectedBadge');
+      if (badge && bcvHistCustomMonth !== null && bcvHistCustomYear !== null) {
+        badge.textContent = `${mesesNombres[bcvHistCustomMonth]} ${bcvHistCustomYear}`;
+      }
+      if (bcvHistoryCache[bcvHistActiveSource]) {
+        dibujarBcvHistoryChart(bcvHistoryCache[bcvHistActiveSource]);
       }
     });
 
@@ -3527,16 +3979,23 @@
     let proyActiveHorizon = 30; // 7, 15, 30, 60, 90 días
     let proyActivePace = 'trend'; // 'trend', 'conservative', 'accelerated', 'custom'
     let proyCustomPct = 5.0;
+    let proyBaselineDays = 30; // 30, 60, 90, 180, 365 días para calcular ritmo real del BCV
 
     function calcularRitmoBcvMensual() {
       const serie = bcvHistoryCache['DOLAR_BCV'];
-      if (serie && serie.length >= 10) {
-        const ventana = Math.min(22, serie.length - 1);
-        const actual = serie[serie.length - 1].valor;
-        const anterior = serie[serie.length - 1 - ventana].valor;
-        if (anterior > 0) {
-          const varMes = ((actual - anterior) / anterior) * 100;
-          return Math.max(0, varMes);
+      if (serie && serie.length >= 2) {
+        const fechaMax = serie[serie.length - 1].fecha;
+        const fechaMin = new Date(fechaMax.getTime());
+        fechaMin.setDate(fechaMin.getDate() - proyBaselineDays);
+
+        const serieVentana = serie.filter(s => s.fecha >= fechaMin);
+        if (serieVentana.length >= 2) {
+          const pInicial = serieVentana[0].valor;
+          const pFinal = serieVentana[serieVentana.length - 1].valor;
+          const diasReales = Math.max(1, (serieVentana[serieVentana.length - 1].fecha - serieVentana[0].fecha) / (1000 * 60 * 60 * 24));
+          const factorTotal = pFinal / pInicial;
+          const ritmoMensualizado = (Math.pow(factorTotal, 30 / diasReales) - 1) * 100;
+          return Math.max(0, ritmoMensualizado);
         }
       }
       return 3.5;
@@ -3560,11 +4019,9 @@
       const factor = Math.pow(1 + (ritmoMensual / 100), proyActiveHorizon / 30);
       const varHorizonPct = (factor - 1) * 100;
 
-      // La proyección e inflación siempre deben calcularse sobre la tasa vigente real de hoy,
-      // evitando que se contamine si el usuario tiene cargado un registro histórico en la calculadora.
       let tasaBase = 0;
       if (convActiveOption === 'EURO') {
-        tasaBase = globalTasaEuroBCV > 0 ? globalTasaEuroBCV : globalTasaBCV;
+        tasaBase = globalTasaBcvEUR > 0 ? globalTasaBcvEUR : globalTasaBCV;
       } else if (convActiveOption === 'USDT') {
         tasaBase = globalTasaUsdtP2P > 0 ? globalTasaUsdtP2P : globalTasaBCV;
       } else if (convActiveOption === 'PROPIA' && convTasaPropia > 0 && !convUsandoHistorico) {
@@ -3577,234 +4034,206 @@
       const tasaProyectada = tasaBase * factor;
       const perdidaPoder = (1 - (1 / factor)) * 100;
 
-      const resultBadge = $('proyTasaResultBadge');
-      const estimadaTexto = $('proyTasaEstimadaTexto');
-      const comparativa = $('proyTasaActualComparativa');
-      const poderLoss = $('proyPoderAdquisitivoLoss');
-
-      if (resultBadge) {
-        resultBadge.textContent = `+${varHorizonPct.toFixed(2)}% en ${proyActiveHorizon}d`;
-      }
-      if (estimadaTexto) {
-        estimadaTexto.textContent = fmtBs(tasaProyectada);
-      }
-      if (comparativa) {
-        comparativa.textContent = `Tasa base actual: ${fmtBs(tasaBase)}`;
-      }
-      if (poderLoss) {
-        poderLoss.textContent = `-${perdidaPoder.toFixed(2)}%`;
+      // Actualizar Badges y Textos de Resultados
+      const badgeResult = $('proyTasaResultBadge');
+      if (badgeResult) {
+        badgeResult.textContent = `+${varHorizonPct.toFixed(2)}%`;
       }
 
-      // Simulación dinámica con el monto del conversor
-      const divisaInputVal = limpiarNumero(convInputDivisa ? convInputDivisa.value : '');
-      const montoRef = divisaInputVal > 0 ? divisaInputVal : 100;
-      const refDivisaCode = getCurrencyCode(convActiveOption);
+      const textoEstimado = $('proyTasaEstimadaTexto');
+      if (textoEstimado) {
+        textoEstimado.textContent = fmtBs(tasaProyectada, 2);
+      }
 
-      const refLabel = $('proyMontoDivisaRef');
+      const textoActualComp = $('proyTasaActualComparativa');
+      if (textoActualComp) {
+        textoActualComp.textContent = `Tasa base actual: ${fmtBs(tasaBase, 2)}`;
+      }
+
+      const lossEl = $('proyPoderAdquisitivoLoss');
+      if (lossEl) {
+        lossEl.textContent = `-${perdidaPoder.toFixed(1)}%`;
+      }
+
+      // Simulación Dinámica con el monto del Conversor
+      const divisaInputVal = limpiarNumero(convInputDivisa.value) || 100;
+      const simbolo = (convActiveOption === 'EURO') ? 'EUR' : ((convActiveOption === 'USDT') ? 'USDT' : 'USD');
+
+      const montoDivisaRef = $('proyMontoDivisaRef');
+      if (montoDivisaRef) montoDivisaRef.textContent = `${divisaInputVal.toFixed(2)} ${simbolo}`;
+
+      const costoHoy = divisaInputVal * tasaBase;
+      const costoProy = divisaInputVal * tasaProyectada;
+      const diffBs = costoProy - costoHoy;
+
       const costoHoyEl = $('proyCostoHoyBs');
       const costoProyEl = $('proyCostoProyectadoBs');
       const diffBsEl = $('proyDiferenciaBs');
 
-      const costoHoy = montoRef * tasaBase;
-      const costoProyectado = montoRef * tasaProyectada;
-      const diffBs = costoProyectado - costoHoy;
-
-      if (refLabel) refLabel.textContent = `${montoRef.toLocaleString('es-VE', { maximumFractionDigits: 2 })} ${refDivisaCode}`;
       if (costoHoyEl) costoHoyEl.textContent = fmtBs(costoHoy, 2);
-      if (costoProyEl) costoProyEl.textContent = fmtBs(costoProyectado, 2);
+      if (costoProyEl) costoProyEl.textContent = fmtBs(costoProy, 2);
       if (diffBsEl) diffBsEl.textContent = `+${fmtBs(diffBs, 2)}`;
 
-      // Renderizar gráfica de tendencia real + proyección estimada
-      dibujarProyeccionChart(tasaBase, tasaProyectada, proyActiveHorizon, factor);
+      // Badge de horizonte en la gráfica
+      const chartBadge = $('proyChartHorizonBadge');
+      if (chartBadge) {
+        chartBadge.textContent = `Histórico ${proyBaselineDays}d ➔ +${proyActiveHorizon}d`;
+      }
+
+      // Renderizar Gráfica Proyectada SVG
+      dibujarProyeccionChart(tasaBase, tasaProyectada, factor);
     }
 
-    function dibujarProyeccionChart(tasaBase, tasaProyectada, horizonteDias, factor) {
+    function dibujarProyeccionChart(tasaBase, tasaProyectada, factorTotal) {
       const container = $('proyChartSvgContainer');
       if (!container) return;
 
-      const badge = $('proyChartHorizonBadge');
-      if (badge) {
-        badge.textContent = `Histórico 30d ➔ +${horizonteDias}d est.`;
-      }
+      const serieReal = bcvHistoryCache['DOLAR_BCV'] || [];
+      const width = container.clientWidth || 320;
+      const height = container.clientHeight || 200;
 
-      // Obtener datos históricos recientes del BCV (últimos ~20 días hábiles = aprox 30 días calendario)
-      let histPoints = [];
-      const serie = bcvHistoryCache['DOLAR_BCV'];
-      if (serie && serie.length >= 5) {
-        const cant = Math.min(22, serie.length);
-        histPoints = serie.slice(-cant).map(p => ({
-          fecha: p.fecha,
-          fechaStr: `${String(p.fecha.getDate()).padStart(2, '0')}/${String(p.fecha.getMonth() + 1).padStart(2, '0')}`,
-          valor: p.valor,
-          tipo: 'historico'
-        }));
+      const padTop = 20;
+      const padBottom = 25;
+      const padLeft = 35;
+      const padRight = 20;
+
+      // Extraer datos históricos según la base de análisis seleccionada
+      let datosHist = [];
+      if (serieReal.length >= 2) {
+        const ult = serieReal[serieReal.length - 1];
+        const cutoff = new Date(ult.fecha.getTime());
+        cutoff.setDate(cutoff.getDate() - proyBaselineDays);
+        datosHist = serieReal.filter(d => d.fecha >= cutoff);
+        if (datosHist.length < 2) datosHist = serieReal.slice(-Math.min(10, serieReal.length));
       } else {
         const hoy = new Date();
-        for (let i = 5; i >= 1; i--) {
-          const d = new Date(hoy.getTime() - i * 6 * 86400000);
-          histPoints.push({
-            fecha: d,
-            fechaStr: `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`,
-            valor: tasaBase * (1 - (i * 0.008)),
-            tipo: 'historico'
-          });
-        }
+        datosHist = [
+          { fecha: new Date(hoy.getTime() - 20 * 86400000), fechaStr: 'Inicio', valor: tasaBase * 0.95 },
+          { fecha: hoy, fechaStr: 'Hoy', valor: tasaBase }
+        ];
       }
 
-      // Asegurar que el último punto histórico empate con la tasa base actual de Hoy
-      const hoy = new Date();
-      if (histPoints.length > 0) {
-        histPoints[histPoints.length - 1].valor = tasaBase;
-        histPoints[histPoints.length - 1].fechaStr = 'Hoy';
-        histPoints[histPoints.length - 1].tipo = 'hoy';
-      }
+      const numProySteps = 5;
+      const diasPorStep = proyActiveHorizon / numProySteps;
+      const datosProy = [];
+      const ultHist = datosHist[datosHist.length - 1];
 
-      // Generar puntos de proyección futura
-      const steps = Math.max(3, Math.min(6, Math.round(horizonteDias / 10)));
-      const proyPoints = [];
-      proyPoints.push({
-        fecha: hoy,
-        fechaStr: 'Hoy',
-        valor: tasaBase,
-        tipo: 'hoy'
-      });
-
-      for (let s = 1; s <= steps; s++) {
-        const pct = s / steps;
-        const diasOffset = Math.round(horizonteDias * pct);
-        const fDate = new Date(hoy.getTime() + diasOffset * 86400000);
-        const vInter = tasaBase * Math.pow(factor, pct);
-        proyPoints.push({
-          fecha: fDate,
-          fechaStr: `+${diasOffset}d`,
-          valor: vInter,
-          tipo: s === steps ? 'final' : 'proyeccion'
+      for (let s = 1; s <= numProySteps; s++) {
+        const fParcial = Math.pow(factorTotal, (s * diasPorStep) / proyActiveHorizon);
+        const valParcial = tasaBase * fParcial;
+        const fechaStep = new Date(ultHist.fecha.getTime() + (s * diasPorStep * 86400000));
+        const diaStr = String(fechaStep.getDate()).padStart(2, '0');
+        const mesStr = String(fechaStep.getMonth() + 1).padStart(2, '0');
+        datosProy.push({
+          fecha: fechaStep,
+          fechaStr: `+${Math.round(s * diasPorStep)}d (${diaStr}/${mesStr})`,
+          valor: valParcial,
+          tipo: s === numProySteps ? 'final' : 'proyeccion'
         });
       }
 
-      // Escalas del gráfico
-      const todosValores = [...histPoints.map(p => p.valor), ...proyPoints.map(p => p.valor)];
+      const todosValores = [...datosHist.map(d => d.valor), ...datosProy.map(d => d.valor)];
       const minVal = Math.min(...todosValores) * 0.995;
       const maxVal = Math.max(...todosValores) * 1.005;
-      const spread = maxVal - minVal || 1;
+      const spreadVal = maxVal - minVal || 1;
 
-      const width = container.clientWidth || 340;
-      const isDesktop = (window.innerWidth >= 768) || (width >= 400);
-      const height = isDesktop ? 240 : 160;
-      const padTop = isDesktop ? 22 : 16;
-      const padBottom = isDesktop ? 30 : 22;
-      const padLeft = isDesktop ? 48 : 38;
-      const padRight = isDesktop ? 24 : 18;
+      const totalPuntos = datosHist.length + datosProy.length;
+      const getX = (idxGlobal) => padLeft + (idxGlobal / (totalPuntos - 1)) * (width - padLeft - padRight);
+      const getY = (valor) => height - padBottom - ((valor - minVal) / spreadVal) * (height - padTop - padBottom);
 
-      const graphW = width - padLeft - padRight;
-      const graphH = height - padTop - padBottom;
+      const histCoords = datosHist.map((d, i) => {
+        const esHoy = i === datosHist.length - 1;
+        const dObj = d.fecha;
+        const dia = String(dObj.getDate()).padStart(2, '0');
+        const mes = String(dObj.getMonth() + 1).padStart(2, '0');
+        return {
+          x: getX(i),
+          y: getY(d.valor),
+          valor: d.valor,
+          fechaStr: esHoy ? 'Hoy' : `${dia}/${mes}`,
+          tipo: esHoy ? 'hoy' : 'historico'
+        };
+      });
 
-      const totalSteps = (histPoints.length - 1) + (proyPoints.length - 1);
-      const splitIndex = histPoints.length - 1;
-      const splitX = padLeft + (splitIndex / totalSteps) * graphW;
-
-      const getY = val => height - padBottom - ((val - minVal) / spread) * graphH;
-
-      const histCoords = histPoints.map((p, i) => ({
-        ...p,
-        x: padLeft + (i / totalSteps) * graphW,
-        y: getY(p.valor)
+      const proyCoords = datosProy.map((d, i) => ({
+        x: getX(datosHist.length - 1 + i + 1),
+        y: getY(d.valor),
+        valor: d.valor,
+        fechaStr: d.fechaStr,
+        tipo: d.tipo
       }));
 
-      const proyCoords = proyPoints.map((p, i) => ({
-        ...p,
-        x: splitX + (i / totalSteps) * graphW,
-        y: getY(p.valor)
-      }));
+      const isLight = document.documentElement.classList.contains('light');
+      const textFill = isLight ? '#334155' : '#94a3b8';
+      const gridStroke = isLight ? 'rgba(15, 23, 42, 0.05)' : 'rgba(255, 255, 255, 0.04)';
+      const circleFill = isLight ? '#f1f5f9' : '#020617';
 
-      // Path histórico
-      let dHist = `M ${histCoords[0].x.toFixed(1)} ${histCoords[0].y.toFixed(1)}`;
-      for (let i = 1; i < histCoords.length; i++) {
-        dHist += ` L ${histCoords[i].x.toFixed(1)} ${histCoords[i].y.toFixed(1)}`;
-      }
-      const dHistArea = `${dHist} L ${histCoords[histCoords.length - 1].x.toFixed(1)} ${height - padBottom} L ${histCoords[0].x.toFixed(1)} ${height - padBottom} Z`;
+      let svgHTML = `
+      <svg id="proySvgChart" width="100%" height="${height}" viewBox="0 0 ${width} ${height}" class="overflow-visible select-none cursor-crosshair">
+        <defs>
+          <linearGradient id="proyAreaHistGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(59, 130, 246, 0.20)" />
+            <stop offset="100%" stop-color="rgba(59, 130, 246, 0.0)" />
+          </linearGradient>
+          <linearGradient id="proyAreaProjGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(245, 158, 11, 0.18)" />
+            <stop offset="100%" stop-color="rgba(245, 158, 11, 0.0)" />
+          </linearGradient>
+        </defs>
+      `;
 
-      // Path proyección
-      let dProy = `M ${proyCoords[0].x.toFixed(1)} ${proyCoords[0].y.toFixed(1)}`;
-      for (let i = 1; i < proyCoords.length; i++) {
-        dProy += ` L ${proyCoords[i].x.toFixed(1)} ${proyCoords[i].y.toFixed(1)}`;
-      }
-      const dProyArea = `${dProy} L ${proyCoords[proyCoords.length - 1].x.toFixed(1)} ${height - padBottom} L ${proyCoords[0].x.toFixed(1)} ${height - padBottom} Z`;
-
-      const puntoFinal = proyCoords[proyCoords.length - 1];
-      const puntoHoyCoord = histCoords[histCoords.length - 1];
-
-      // Rejilla Y
-      let gridYLines = '';
-      const divY = isDesktop ? 4 : 3;
-      for (let i = 0; i <= divY; i++) {
-        const v = minVal + (spread * (i / divY));
-        const yPos = getY(v);
-        gridYLines += `
-          <line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${(width - padRight).toFixed(1)}" y2="${yPos.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-          <text x="${(padLeft - 5)}" y="${(yPos + 3).toFixed(1)}" fill="#94a3b8" font-size="${isDesktop ? '9' : '8'}" text-anchor="end" font-weight="600">${v.toFixed(1).replace('.', ',')}</text>
+      const numDivY = 4;
+      for (let i = 0; i <= numDivY; i++) {
+        const val = minVal + (spreadVal * (i / numDivY));
+        const y = getY(val);
+        svgHTML += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="${gridStroke}" stroke-width="1" />
+          <text x="${padLeft - 6}" y="${y + 3}" fill="${textFill}" font-size="8" text-anchor="end" font-weight="600">${val.toFixed(2).replace('.', ',')}</text>
         `;
       }
 
-      let svgHTML = `
-        <svg id="proyChartSvg" width="100%" height="${height}" viewBox="0 0 ${width} ${height}" class="overflow-visible select-none cursor-crosshair">
-          <defs>
-            <linearGradient id="proyHistGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
-            </linearGradient>
-            <linearGradient id="proyEstGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.0" />
-            </linearGradient>
-          </defs>
+      let histPath = `M ${histCoords[0].x} ${histCoords[0].y}`;
+      for (let i = 1; i < histCoords.length; i++) histPath += ` L ${histCoords[i].x} ${histCoords[i].y}`;
+      const histArea = `${histPath} L ${histCoords[histCoords.length - 1].x} ${height - padBottom} L ${histCoords[0].x} ${height - padBottom} Z`;
 
-          <!-- Rejilla Eje Y -->
-          ${gridYLines}
+      const puntoHoy = histCoords[histCoords.length - 1];
+      let proyPath = `M ${puntoHoy.x} ${puntoHoy.y}`;
+      for (let i = 0; i < proyCoords.length; i++) proyPath += ` L ${proyCoords[i].x} ${proyCoords[i].y}`;
+      const proyArea = `${proyPath} L ${proyCoords[proyCoords.length - 1].x} ${height - padBottom} L ${puntoHoy.x} ${height - padBottom} Z`;
 
-          <!-- Separador vertical Hoy -->
-          <line x1="${splitX.toFixed(1)}" y1="${padTop}" x2="${splitX.toFixed(1)}" y2="${(height - padBottom).toFixed(1)}" stroke="#10b981" stroke-width="1" stroke-dasharray="2,2" stroke-opacity="0.5" />
-          <text x="${splitX.toFixed(1)}" y="${(height - 6)}" fill="#10b981" font-size="8" text-anchor="middle" font-weight="700">Hoy</text>
+      svgHTML += `
+        <path d="${histArea}" fill="url(#proyAreaHistGrad)" />
+        <path d="${proyArea}" fill="url(#proyAreaProjGrad)" />
+        <path d="${histPath}" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${proyPath}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,4" />
+      `;
 
-          <!-- Etiquetas Eje X -->
-          <text x="${padLeft}" y="${(height - 6)}" fill="#94a3b8" font-size="8" text-anchor="start" font-weight="600">-30d</text>
-          <text x="${(width - padRight).toFixed(1)}" y="${(height - 6)}" fill="#fbbf24" font-size="8" text-anchor="end" font-weight="700">+${horizonteDias}d</text>
+      svgHTML += `
+        <circle cx="${puntoHoy.x}" cy="${puntoHoy.y}" r="4" fill="#10b981" stroke="${circleFill}" stroke-width="2" />
+      `;
 
-          <!-- Área y línea histórico -->
-          <path d="${dHistArea}" fill="url(#proyHistGrad)" />
-          <path d="${dHist}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      const puntoFinal = proyCoords[proyCoords.length - 1];
+      svgHTML += `
+        <circle cx="${puntoFinal.x}" cy="${puntoFinal.y}" r="4" fill="#f59e0b" stroke="${circleFill}" stroke-width="2" />
+      `;
 
-          <!-- Área y línea proyección -->
-          <path d="${dProyArea}" fill="url(#proyEstGrad)" />
-          <path d="${dProy}" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-dasharray="4,3" stroke-linecap="round" stroke-linejoin="round" />
-
-          <!-- Punto Hoy (verde) -->
-          <circle cx="${puntoHoyCoord.x.toFixed(1)}" cy="${puntoHoyCoord.y.toFixed(1)}" r="4.5" fill="#10b981" stroke="#020617" stroke-width="1.5" />
-
-          <!-- Punto Final Estimado (ámbar) -->
-          <circle cx="${puntoFinal.x.toFixed(1)}" cy="${puntoFinal.y.toFixed(1)}" r="5" fill="#fbbf24" stroke="#020617" stroke-width="1.5" />
-          <text x="${puntoFinal.x.toFixed(1)}" y="${(puntoFinal.y - 7).toFixed(1)}" fill="#fbbf24" font-size="9" text-anchor="end" font-weight="800">Bs ${tasaProyectada.toFixed(2).replace('.', ',')}</text>
-
-          <!-- Cursor interactivo dinámico -->
-          <g id="proyChartCursorGroup" class="hidden">
-            <line id="proyCursorLine" x1="0" y1="${padTop}" x2="0" y2="${(height - padBottom)}" stroke="#ffffff" stroke-width="1" stroke-dasharray="2,2" stroke-opacity="0.4" />
-            <circle id="proyCursorDot" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#020617" stroke-width="1.5" />
-          </g>
-        </svg>
-
-        <!-- Tooltip flotante interactivo -->
-        <div id="proyChartTooltip" class="hidden pointer-events-none absolute z-20 bg-slate-900/95 border border-white/20 text-slate-100 rounded-lg px-2.5 py-1 text-[10px] shadow-2xl backdrop-blur-md">
-          <div id="proyTooltipLabel" class="text-[9px] text-slate-400 font-semibold"></div>
-          <div id="proyTooltipValue" class="font-extrabold text-blue-300"></div>
-        </div>
+      svgHTML += `
+        <g id="proyCursorGroup" class="hidden">
+          <line id="proyCursorLine" x1="0" y1="${padTop}" x2="0" y2="${height - padBottom}" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.8" />
+          <circle id="proyCursorDot" cx="0" cy="0" r="4.5" fill="#3b82f6" stroke="${circleFill}" stroke-width="2" />
+        </g>
+      </svg>
+      <div id="proyChartTooltip" class="hidden absolute bg-slate-900/95 border border-slate-700/80 rounded-xl px-2.5 py-1.5 shadow-2xl z-20 pointer-events-none text-center">
+        <span id="proyTooltipLabel" class="text-[9px] font-bold text-slate-400 block whitespace-nowrap">--</span>
+        <span id="proyTooltipValue" class="text-xs font-black text-slate-100 block whitespace-nowrap">Bs --,--</span>
+      </div>
       `;
 
       container.innerHTML = svgHTML;
 
-      // Eventos interactivos para cursor y tooltip
-      const svgEl = $('proyChartSvg');
+      const svgEl = $('proySvgChart');
       const tooltip = $('proyChartTooltip');
-      const cursorGrp = $('proyChartCursorGroup');
+      const cursorGrp = $('proyCursorGroup');
       const cursorLine = $('proyCursorLine');
       const cursorDot = $('proyCursorDot');
       const todosPuntos = [...histCoords.slice(0, -1), ...proyCoords];
@@ -3919,6 +4348,13 @@
           btn.className = "btn-proy-pace p-2.5 rounded-xl text-left border bg-blue-500/15 border-blue-400/40 text-blue-400 transition";
           proyActivePace = pb.pace;
 
+          // Mostrar Base de Análisis solo si se selecciona Ritmo BCV Real
+          const baselineContainer = $('proyBaselineContainer');
+          if (baselineContainer) {
+            if (pb.pace === 'trend') baselineContainer.classList.remove('hidden');
+            else baselineContainer.classList.add('hidden');
+          }
+
           const customContainer = $('proyCustomInputContainer');
           if (customContainer) {
             if (pb.pace === 'custom') customContainer.classList.remove('hidden');
@@ -3928,6 +4364,35 @@
           actualizarModuloProyeccion();
         });
       }
+    });
+
+    // Manejador de Base de Análisis Configurable en Proyección
+    const baselineDetails = {
+      30: 'Inercia reciente (30 días): Refleja la tendencia de depreciación mensual de las últimas semanas.',
+      60: 'Tendencia bimensual (60 días): Suaviza picos temporales y considera dos meses de cotizaciones.',
+      90: 'Trimestre económico (90 días): Perspectiva macroeconómica trimestral de intervención cambiaria.',
+      180: 'Semestre (180 días): Absorbe ciclos estacionales y devaluación sostenida.',
+      365: 'Año completo (1A): Tasa anualizada histórica de deslizamiento cambiario del BCV.'
+    };
+
+    document.querySelectorAll('.btn-proy-baseline').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-proy-baseline').forEach(b => {
+          b.className = "btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent";
+        });
+        btn.className = "btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all";
+        
+        const days = parseInt(btn.dataset.days, 10) || 30;
+        proyBaselineDays = days;
+
+        const badge = $('proyBaselineBadge');
+        if (badge) badge.textContent = days === 365 ? '1 Año' : `${days} Días`;
+
+        const detail = $('proyBaselineDetail');
+        if (detail && baselineDetails[days]) detail.textContent = baselineDetails[days];
+
+        actualizarModuloProyeccion();
+      });
     });
 
     // Input personalizado
@@ -3971,7 +4436,7 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      
+
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
       if (!isStandalone && localStorage.getItem('hidePwaInstructions') !== 'true') {
         const card = $('pwaInstructionsCard');
@@ -3993,7 +4458,7 @@
       }
 
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-      
+
       // Inicializar instrucciones del modal de instalación manual
       const modalInstructions = $('modalInstructionsContainer');
       const userAgent = navigator.userAgent || navigator.vendor || window.opera;
@@ -4026,7 +4491,7 @@
         showPwaInstructionsBtn.addEventListener('click', () => {
           const changelogModal = $('changelogModal');
           if (changelogModal) changelogModal.classList.add('hidden');
-          
+
           appInstallModal.classList.remove('hidden');
         });
       }
