@@ -3,12 +3,12 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Valo v1.8.1 - Conversor de Divisas</title>
 
   <!-- Icono y PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Valo">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -47,9 +47,29 @@
   </script>
 
   <style>
-    
     /* Bloqueo de zoom por gestos táctiles y doble tap */
-    html, body {
+    html {
+      touch-action: manipulation;
+    }
+
+    /* Soporte Safe Area y modo Instalado (PWA / Standalone) para cabecera 100% visible */
+    .main-app-container {
+      padding-top: max(1.25rem, env(safe-area-inset-top, 1.25rem)) !important;
+      padding-left: max(1rem, env(safe-area-inset-left, 1rem)) !important;
+      padding-right: max(1rem, env(safe-area-inset-right, 1rem)) !important;
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 1.5rem)) !important;
+    }
+
+    @media all and (display-mode: standalone), (display-mode: fullscreen) {
+      .main-app-container {
+        padding-top: max(2.75rem, calc(env(safe-area-inset-top, 0px) + 1.5rem)) !important;
+      }
+      #appHeader {
+        margin-top: 0.5rem !important;
+      }
+    }
+
+    body {
       touch-action: pan-x pan-y;
       -webkit-text-size-adjust: 100%;
     }
@@ -563,7 +583,7 @@
     });
   </script>
 
-  <div class="max-w-md md:max-w-5xl mx-auto px-4 py-6 relative transition-all duration-300">
+  <div class="main-app-container max-w-md md:max-w-5xl mx-auto px-4 relative transition-all duration-300">
 
     <header id="appHeader" class="mb-6 flex items-center justify-between gap-1 select-none h-10 relative">
       <button id="settingsToggleBtn" type="button" aria-label="Personalización de diseño"
@@ -1549,6 +1569,7 @@
             <li><strong>Prevención de Doble-Toque y Zoom:</strong> Bloqueo de gestos accidentales de ampliación en navegadores móviles para una experiencia táctil fluida.</li>
             <li><strong>Corrección en Histórico de Euros:</strong> Búsqueda de fechas en euros con normalización de calendario, fallback a días hábiles y reactividad instantánea al seleccionar fecha.</li>
             <li><strong>Detección de Tasa Nueva del BCV:</strong> Compatibilidad reforzada con proxy local y contingencia ante bloqueos CORS en DolarVzla API.</li>
+            <li><strong>Soporte Safe Area en Modo Instalado:</strong> Ajuste de viewport y espaciado superior en modo PWA instalada para evitar que la barra de estado y notch del smartphone tapen la cabecera y sus botones.</li>
           </ul>
         </div>
 
