@@ -1,4 +1,4 @@
-const CACHE_NAME = 'valo-v37';
+const CACHE_NAME = 'valo-v39';
 const ASSETS = [
   './',
   'index.html',
@@ -45,8 +45,8 @@ self.addEventListener('fetch', (e) => {
     e.request.url === self.location.origin + '/';
 
   const isApiRequest = e.request.url.includes('dolarapi.com') ||
-    e.request.url.includes('criptoya.com') ||
-    e.request.url.includes('yadio.io');
+    e.request.url.includes('dolarvzla.com') ||
+    e.request.url.includes('criptoya.com');
 
   if (isNavigation || isApiRequest) {
     // Estrategia Network-First: Intentar red primero para obtener siempre el último despliegue o tasas reales al día.

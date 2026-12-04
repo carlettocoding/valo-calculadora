@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Valo v1.8.1 - Conversor de Divisas</title>
+  <title>Valo v1.9.0 - Conversor y Herramientas Cambiarias</title>
 
   <!-- Icono y PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,12 +52,18 @@
       touch-action: manipulation;
     }
 
-    /* Soporte Safe Area y modo Instalado (PWA / Standalone) para cabecera 100% visible */
+    /* Soporte Safe Area y modo Instalado (PWA / Standalone) para cabecera 100% visible y dock inferior */
     .main-app-container {
       padding-top: max(1.25rem, env(safe-area-inset-top, 1.25rem)) !important;
       padding-left: max(1rem, env(safe-area-inset-left, 1rem)) !important;
       padding-right: max(1rem, env(safe-area-inset-right, 1rem)) !important;
-      padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 1.5rem)) !important;
+      padding-bottom: max(6.25rem, calc(env(safe-area-inset-bottom, 0px) + 5.75rem)) !important;
+    }
+
+    @media (min-width: 768px) {
+      .main-app-container {
+        padding-bottom: 2.5rem !important;
+      }
     }
 
     @media all and (display-mode: standalone), (display-mode: fullscreen) {
@@ -407,6 +413,33 @@
       color: #0f172a !important;
     }
 
+    html.light #mainNavigation {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14) !important;
+    }
+
+    html.light #compactRatesBar,
+    html.light .tool-hub-card,
+    html.light .pm-account-card,
+    html.light .shopping-item-card {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    html.light .tool-hub-card:hover {
+      background-color: #f8fafc !important;
+      border-color: rgb(var(--accent-r-used), var(--accent-g-used), var(--accent-b-used)) !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
     /* Fondos Animados Premium */
     .bg-grid {
       background-size: 40px 40px;
@@ -597,7 +630,7 @@
           class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight cursor-pointer hover:text-blue-300 transition-colors inline-flex items-center justify-center gap-1.5 py-1 text-slate-100 truncate max-w-full">
           Valo
           <span
-            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.8.1</span>
+            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.9.0</span>
           <span id="offlineTestBadge"
             class="hidden text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40 items-center gap-1 shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>⚡ Offline
@@ -606,7 +639,7 @@
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="refreshRatesBtn" type="button" aria-label="Actualizar tasas"
-          class="fixed bottom-5 right-5 z-40 w-12 h-12 md:w-9 md:h-9 rounded-full bg-slate-800/90 md:bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-blue-400 shadow-2xl md:shadow-none hover:scale-105 active:scale-95 transition flex items-center justify-center text-lg md:text-base md:relative md:bottom-auto md:right-auto md:z-auto"
+          class="fixed bottom-24 right-5 z-40 w-12 h-12 md:w-9 md:h-9 rounded-full bg-slate-800/90 md:bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-blue-400 shadow-2xl md:shadow-none hover:scale-105 active:scale-95 transition flex items-center justify-center text-lg md:text-base md:relative md:bottom-auto md:right-auto md:z-auto"
           title="Actualizar tasas ahora">
           <span id="refreshIcon" class="inline-block transition-transform duration-300">🔄</span>
         </button>
@@ -622,6 +655,27 @@
         </button>
       </div>
     </header>
+
+    <!-- Barra de Navegación Responsiva (Dock Flotante en Móvil / Pestañas Superiores en PC) -->
+    <nav id="mainNavigation"
+      class="fixed bottom-4 left-4 right-4 max-w-md mx-auto md:relative md:bottom-auto md:left-auto md:right-auto md:max-w-lg md:h-12 md:rounded-2xl md:mb-5 md:shadow-none border border-white/10 rounded-2xl backdrop-blur-xl bg-slate-900/90 flex h-16 items-center justify-between p-1.5 z-40 shadow-2xl shadow-black/50 select-none"
+      aria-label="Navegación principal">
+      <button id="navTabCalcBtn" type="button" data-tab="calc"
+        class="valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/35 font-extrabold transition-all duration-200 text-center">
+        <i class="fa-solid fa-calculator text-sm md:text-xs"></i>
+        <span class="text-[10px] md:text-xs whitespace-nowrap">Calculadora</span>
+      </button>
+      <button id="navTabToolsBtn" type="button" data-tab="tools"
+        class="valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent font-semibold transition-all duration-200 text-center">
+        <i class="fa-solid fa-screwdriver-wrench text-sm md:text-xs"></i>
+        <span class="text-[10px] md:text-xs whitespace-nowrap">Herramientas</span>
+      </button>
+      <button id="navTabHistBtn" type="button" data-tab="hist"
+        class="valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent font-semibold transition-all duration-200 text-center">
+        <i class="fa-solid fa-chart-line text-sm md:text-xs"></i>
+        <span class="text-[10px] md:text-xs whitespace-nowrap">Historial</span>
+      </button>
+    </nav>
 
     <!-- Panel de Personalización de Diseño -->
     <section id="settingsPanel" class="hidden glass-card rounded-2xl p-4 mb-6 shadow-2xl fade-in relative z-20">
@@ -803,7 +857,39 @@
       </div>
     </section>
 
-    <!-- Vista Única: Conversor de Divisas -->
+    <!-- Barra Compacta de Tasas (1 línea para Herramientas e Historial) -->
+    <section id="compactRatesBar"
+      class="hidden glass-card rounded-2xl px-3 py-2.5 mb-4 border border-white/10 shadow-md select-none fade-in">
+      <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar whitespace-nowrap text-[11px] sm:text-xs">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span>💵</span>
+          <span class="text-slate-400 font-semibold">BCV:</span>
+          <span id="compactRateUsd" class="font-extrabold text-slate-100 font-mono">--</span>
+        </div>
+        <span class="text-slate-700">|</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span>💶</span>
+          <span class="text-slate-400 font-semibold">EUR:</span>
+          <span id="compactRateEur" class="font-extrabold text-slate-100 font-mono">--</span>
+        </div>
+        <span class="text-slate-700">|</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span>⚖️</span>
+          <span class="text-slate-400 font-semibold">Prom:</span>
+          <span id="compactRateProm" class="font-extrabold text-blue-400 font-mono">--</span>
+        </div>
+        <span class="text-slate-700">|</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span>🪙</span>
+          <span class="text-slate-400 font-semibold">USDT:</span>
+          <span id="compactRateUsdt" class="font-extrabold text-emerald-400 font-mono">--</span>
+        </div>
+        <span id="compactRateNewBadge"
+          class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">✨ Nueva</span>
+      </div>
+    </section>
+
+    <!-- Pestaña 1: Calculadora de Divisas -->
     <div id="viewConversor" class="fade-in">
 
       <!-- Panel de Tasas Destacadas (Hero Rates Display Full-Width) -->
@@ -937,23 +1023,28 @@
           <section id="conversorSeccionPrincipal"
             class="glass-card rounded-2xl p-5 shadow-lg border-t border-white/5 bg-white/5">
 
-            <!-- Selectores de Divisa -->
-            <div class="flex glass-segment rounded-2xl p-2 mb-4 border border-white/10 gap-1.5 select-none">
+            <!-- Selectores de Divisa (2 filas cómodas en móvil, 5 en fila en PC) -->
+            <div class="grid grid-cols-6 md:grid-cols-5 glass-segment rounded-2xl p-2 mb-4 border border-white/10 gap-1.5 select-none">
               <button id="convOptDolarBtn" type="button"
-                class="flex-1 text-sm sm:text-base font-extrabold py-4 sm:py-4.5 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-md transition-all duration-200 flex items-center justify-center gap-1.5">
-                💵 Dólar
+                class="col-span-2 md:col-span-1 text-xs sm:text-sm font-extrabold py-3.5 sm:py-4 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-md transition-all duration-200 flex items-center justify-center gap-1 whitespace-nowrap">
+                <span>💵</span> <span>Dólar</span>
               </button>
               <button id="convOptEuroBtn" type="button"
-                class="flex-1 text-sm sm:text-base font-bold py-4 sm:py-4.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1.5">
-                💶 Euro
+                class="col-span-2 md:col-span-1 text-xs sm:text-sm font-bold py-3.5 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap">
+                <span>💶</span> <span>Euro</span>
               </button>
               <button id="convOptUsdtBtn" type="button"
-                class="flex-1 text-sm sm:text-base font-bold py-4 sm:py-4.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1.5">
-                🪙 USDT
+                class="col-span-2 md:col-span-1 text-xs sm:text-sm font-bold py-3.5 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap">
+                <span>🪙</span> <span>USDT</span>
+              </button>
+              <button id="convOptPromedioBtn" type="button"
+                class="col-span-3 md:col-span-1 text-xs sm:text-sm font-bold py-3 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap"
+                title="Promedio entre Dólar BCV y USDT P2P">
+                <span>⚖️</span> <span>Promedio</span>
               </button>
               <button id="convOptPropiaBtn" type="button"
-                class="flex-1 text-sm sm:text-base font-bold py-4 sm:py-4.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1.5">
-                ✍️ Propia
+                class="col-span-3 md:col-span-1 text-xs sm:text-sm font-bold py-3 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap">
+                <span>✍️</span> <span>Propia</span>
               </button>
             </div>
 
@@ -1091,424 +1182,1036 @@
             <div class="mt-4 flex flex-col gap-2">
               <div class="grid grid-cols-2 gap-2">
                 <button id="convCopyNumBtn"
-                  class="text-xs font-semibold glass-input hover:bg-white/10 text-slate-300 hover:text-blue-400 py-2 rounded-lg transition flex items-center justify-center gap-1.5"
+                  class="text-xs font-semibold glass-input hover:bg-white/10 text-slate-300 hover:text-blue-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
                   title="Copiar solo el número del resultado">
                   🔢 <span id="convCopyNumText">Copiar número</span>
                 </button>
                 <button id="convCopyBtn"
-                  class="text-xs font-semibold glass-input hover:bg-white/10 text-slate-300 hover:text-blue-400 py-2 rounded-lg transition flex items-center justify-center gap-1.5"
+                  class="text-xs font-semibold glass-input hover:bg-white/10 text-slate-300 hover:text-blue-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
                   title="Copiar resumen detallado de la conversión">
                   📋 <span id="convCopyText">Copiar detalle</span>
                 </button>
               </div>
+              <button id="openQuickPagoMovilBtn" type="button"
+                class="text-xs font-extrabold bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/40 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+                <span>📲</span> <span>Datos de Pago Móvil / Cobrar</span>
+              </button>
               <button id="clearConversorBtn"
-                class="text-xs font-semibold glass-input hover:bg-red-500/15 text-slate-300 hover:text-red-400 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+                class="text-xs font-semibold glass-input hover:bg-red-500/15 text-slate-300 hover:text-red-400 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-trash-can"></i> <span>Borrar todo</span>
               </button>
             </div>
           </section>
+        </div>
+      </div>
+    </div>
 
-          <!-- Historial de Cálculos de la Calculadora -->
-          <section id="sectionHistorialCalculos"
-            class="glass-card rounded-2xl shadow-lg overflow-hidden border border-white/5 bg-white/5">
-            <!-- Botón de Cabecera Colapsable -->
-            <button id="toggleCalcHistoryBtn" type="button"
-              class="w-full flex items-center justify-between p-4 text-left hover:bg-white/5 transition select-none">
-              <div class="flex items-center gap-2.5">
-                <span class="text-blue-400 text-sm">🕒</span>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <p class="text-xs font-semibold text-slate-300">Historial de Cálculos</p>
-                    <span id="calcHistoryCountBadge"
-                      class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">0</span>
-                  </div>
-                  <p class="text-[10px] text-slate-500 mt-0.5">Registro de operaciones y conversiones</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <span id="calcHistoryChevron" class="text-xs text-slate-500 transition-transform duration-300">▼</span>
-              </div>
-            </button>
+    <!-- Pestaña 2: Herramientas Financieras (Hub + Vistas Dedicadas) -->
+    <div id="viewHerramientas" class="hidden fade-in space-y-4">
 
-            <!-- Contenido del Historial -->
-            <div id="calcHistoryContent" class="hidden border-t border-white/5 p-4 space-y-3">
-              <div class="flex items-center justify-between pb-2 border-b border-white/5">
-                <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Cálculos
-                  recientes</span>
-                <button type="button" id="clearCalcHistoryBtn"
-                  class="text-[11px] text-red-400 hover:text-red-300 flex items-center gap-1 transition px-2 py-0.5 rounded hover:bg-red-500/10 active:scale-95">
-                  <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Limpiar</span>
-                </button>
-              </div>
+      <!-- Hub en Cuadrícula de las 5 Herramientas -->
+      <div id="toolsHubContainer" class="space-y-4">
+        <div class="px-1">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-100 flex items-center gap-2">
+            <span>🛠️</span> <span>Herramientas Financieras</span>
+          </h2>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+            Utilidades prácticas para cobros, compras, vuelto mixto y análisis cambiario.
+          </p>
+        </div>
 
-              <!-- Lista de Cálculos -->
-              <div id="calcHistoryList" class="space-y-2 max-h-64 overflow-y-auto pr-1">
-                <!-- Se inyecta dinámicamente -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 select-none">
+          <!-- Card 1: Pago Móvil -->
+          <button type="button" data-open-tool="pagomovil"
+            class="tool-hub-card glass-card rounded-2xl p-4 text-left border border-white/10 hover:border-blue-400/50 transition-all duration-200 flex flex-col justify-between gap-3 group active:scale-[0.99]">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-xl shrink-0">
+                📲
               </div>
+              <span id="hubBadgePagoMovil"
+                class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-400/30">
+                0 cuentas
+              </span>
             </div>
-          </section>
-
-          <!-- Histórico y Gráfica BCV -->
-          <section id="sectionGraficaTendencia"
-            class="glass-card rounded-2xl shadow-lg overflow-hidden border-t border-white/5 bg-white/5">
-            <!-- Botón de Cabecera Colapsable -->
-            <button id="toggleBcvHistBtn" type="button"
-              class="w-full flex items-center justify-between p-4 text-left hover:bg-white/5 transition">
-              <div class="flex items-center gap-2.5">
-                <span class="text-blue-400 text-sm">📈</span>
-                <div>
-                  <p class="text-xs font-semibold text-slate-300">Tendencia Histórica</p>
-                  <p id="bcvHistSummary" class="text-[10px] text-slate-500 mt-0.5">Ver evolución de las tasas de cambio
-                  </p>
-                </div>
-              </div>
-              <span id="bcvHistChevron" class="text-xs text-slate-500 transition-transform duration-300">▼</span>
-            </button>
-
-            <!-- Contenido del histórico -->
-            <div id="bcvHistContent" class="hidden border-t border-white/5 p-4 space-y-4">
-              <!-- Selector de Cotización Histórica -->
-              <div class="glass-segment rounded-xl p-1 flex gap-1">
-                <button id="btnHistSourceDolarBcv" type="button"
-                  class="flex-1 text-[10px] font-semibold py-1.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200">
-                  💵 Dólar Oficial
-                </button>
-                <button id="btnHistSourceEuroBcv" type="button"
-                  class="flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent">
-                  💶 Euro Oficial
-                </button>
-                <button id="btnHistSourceDolarParalelo" type="button"
-                  class="flex-1 text-[10px] font-semibold py-1.5 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent">
-                  🪙 Paralelo
-                </button>
-              </div>
-
-              <!-- Selector de Períodos -->
-              <div class="space-y-2 select-none">
-                <!-- Fila 1: Rangos rápidos estándar -->
-                <div class="glass-segment rounded-xl p-1 flex gap-1">
-                  <button id="btnBcvPeriod10d" type="button"
-                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200"
-                    data-dias="10">10D</button>
-                  <button id="btnBcvPeriod1m" type="button"
-                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                    data-dias="30">1M</button>
-                  <button id="btnBcvPeriod3m" type="button"
-                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                    data-dias="90">3M</button>
-                  <button id="btnBcvPeriod6m" type="button"
-                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                    data-dias="180">6M</button>
-                  <button id="btnBcvPeriod1y" type="button"
-                    class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
-                    data-dias="365">1A</button>
-                </div>
-
-                <!-- Fila 2: Botón dedicado y espacioso para el filtro Mes a Mes -->
-                <button id="btnBcvPeriodCustom" type="button"
-                  class="bcv-range-btn w-full text-xs font-semibold py-2 px-3.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 transition-all flex items-center justify-center gap-2 shadow-sm"
-                  data-dias="custom">
-                  <span>📅</span> <span>Filtrar Mes Específico (Mes a Mes)</span>
-                </button>
-              </div>
-
-              <!-- Contenedor Desplegable: Selector de Año y Mes (Mes a Mes) -->
-              <div id="bcvHistCustomMonthContainer" class="hidden p-3 rounded-xl glass-segment border border-white/10 space-y-2.5">
-                <div class="flex items-center justify-between text-xs text-slate-400">
-                  <span class="font-bold text-slate-300 flex items-center gap-1.5">
-                    <span>🗓️</span> Selecciona el mes a consultar:
-                  </span>
-                  <span id="bcvHistCustomSelectedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">--</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="space-y-1">
-                    <label for="bcvHistCustomYearSelect" class="text-[10px] uppercase font-bold text-slate-400">Año</label>
-                    <select id="bcvHistCustomYearSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
-                    </select>
-                  </div>
-                  <div class="space-y-1">
-                    <label for="bcvHistCustomMonthSelect" class="text-[10px] uppercase font-bold text-slate-400">Mes</label>
-                    <select id="bcvHistCustomMonthSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Estadísticas rápidas -->
-              <div class="grid grid-cols-3 gap-2 text-center glass-segment p-2.5 rounded-xl border border-white/5">
-                <div>
-                  <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Tasa Inicial</p>
-                  <p id="statBcvInicial" class="text-xs font-bold text-slate-300">Bs --</p>
-                </div>
-                <div>
-                  <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Tasa Final</p>
-                  <p id="statBcvFinal" class="text-xs font-bold text-slate-300">Bs --</p>
-                </div>
-                <div>
-                  <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Variación</p>
-                  <p id="statBcvVar" class="text-xs font-bold text-slate-300">--%</p>
-                </div>
-              </div>
-
-              <!-- Contenedor del Histórico Gráfico -->
-              <div class="glass-input rounded-2xl p-4 border border-white/5 relative">
-                <!-- Tooltip único absoluto al tope -->
-                <div id="profitChartTooltip"
-                  class="hidden bg-slate-950/95 border border-slate-800 text-[10px] px-3 py-2 rounded-xl leading-tight text-center shadow-2xl z-30 whitespace-nowrap min-w-[110px]">
-                  <span id="bcvHistTooltipDate"
-                    class="text-slate-400 block font-semibold text-[10px] whitespace-nowrap">--/--</span>
-                  <span id="bcvHistTooltipValue"
-                    class="text-slate-100 font-extrabold block text-xs mt-0.5 whitespace-nowrap">Bs --,--</span>
-                  <span id="bcvHistTooltipDailyVar"
-                    class="text-slate-500 text-[10px] font-semibold block mt-0.5 whitespace-nowrap">-- diario</span>
-                </div>
-
-                <!-- Estado del histórico -->
-                <div id="bcvHistLoading" class="text-xs text-slate-500 text-center py-10 animate-pulse">
-                  Consultando cotizaciones históricas...
-                </div>
-
-                <!-- Contenedor del SVG -->
-                <div id="bcvHistSvgContainer" class="w-full h-full hidden relative">
-                  <!-- SVG dibujado dinámicamente -->
-                </div>
-              </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Datos de Pago Móvil</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Guarda tus bancos afiliados y comparte o copia tus datos con o sin monto en formato bancario.
+              </p>
             </div>
-          </section>
+          </button>
 
-          <!-- Fin Secciones Columna Derecha -->
+          <!-- Card 2: Comparador de Precios -->
+          <button type="button" data-open-tool="comparador"
+            class="tool-hub-card glass-card rounded-2xl p-4 text-left border border-white/10 hover:border-blue-400/50 transition-all duration-200 flex flex-col justify-between gap-3 group active:scale-[0.99]">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl shrink-0">
+                ⚖️
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-400/30">
+                Divisas vs BCV
+              </span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Comparador de Precios</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Descubre si te conviene más pagar en divisas/USDT o en Bolívares a tasa Dólar/Euro BCV.
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 3: Calculadora de Vuelto Mixto -->
+          <button type="button" data-open-tool="vuelto"
+            class="tool-hub-card glass-card rounded-2xl p-4 text-left border border-white/10 hover:border-blue-400/50 transition-all duration-200 flex flex-col justify-between gap-3 group active:scale-[0.99]">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-xl shrink-0">
+                💵
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                Efectivo + Bs
+              </span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Vuelto Mixto</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Calcula el cambio exacto combinando billetes en dólares y el resto en Bs para Pago Móvil.
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 4: Lista de Compras y Presupuesto -->
+          <button type="button" data-open-tool="compras"
+            class="tool-hub-card glass-card rounded-2xl p-4 text-left border border-white/10 hover:border-blue-400/50 transition-all duration-200 flex flex-col justify-between gap-3 group active:scale-[0.99]">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-xl shrink-0">
+                🛒
+              </div>
+              <span id="hubBadgeCompras"
+                class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                0 artículos
+              </span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Lista de Compras y Presupuesto</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Suma productos con cantidades y controla tu límite de presupuesto en Divisa y Bs en vivo.
+              </p>
+            </div>
+          </button>
+
+          <!-- Card 5: Proyección Cambiaria e Inflación -->
+          <button type="button" data-open-tool="proyeccion"
+            class="tool-hub-card glass-card rounded-2xl p-4 text-left border border-white/10 hover:border-blue-400/50 transition-all duration-200 flex flex-col justify-between gap-3 group active:scale-[0.99] sm:col-span-2 lg:col-span-2">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-xl shrink-0">
+                🔮
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30">
+                Simulador SVG
+              </span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Proyección Cambiaria e Inflación</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                Proyecta la evolución del tipo de cambio a 7, 15, 30, 60 o 90 días según el ritmo real del BCV o escenarios personalizados.
+              </p>
+            </div>
+          </button>
         </div>
       </div>
 
-      <!-- Módulo de Proyección Cambiaria e Inflación (De Lado a Lado a Ancho Completo en Pantallas Horizontales) -->
-      <section id="sectionProyeccionInflacion"
-        class="mt-6 glass-card rounded-2xl shadow-xl overflow-hidden border border-white/10 bg-slate-950/80 backdrop-blur-md">
-        <!-- Botón de Cabecera Colapsable -->
-        <button id="toggleProyeccionBtn" type="button"
-          class="w-full flex items-center justify-between p-4 md:p-5 text-left hover:bg-white/5 transition select-none">
-          <div class="flex items-center gap-3">
-            <span class="text-blue-400 text-base md:text-lg">🔮</span>
-            <div>
-              <div class="flex items-center gap-2">
-                <p class="text-xs md:text-sm font-bold text-slate-200">Proyección Cambiaria e Inflación</p>
+      <!-- Contenedor de Herramienta Activa -->
+      <div id="activeToolContainer" class="hidden space-y-4 fade-in">
+        <!-- Barra Superior para Volver al Hub -->
+        <div class="flex items-center justify-between gap-2 select-none">
+          <button id="backToToolsHubBtn" type="button"
+            class="text-xs font-bold px-3 py-2 rounded-xl glass-card border border-white/10 text-slate-300 hover:text-blue-400 flex items-center gap-1.5 transition active:scale-95">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i> <span>Volver a Herramientas</span>
+          </button>
+          <span id="activeToolBadgeTitle" class="text-xs font-extrabold text-slate-300 truncate"></span>
+        </div>
+
+        <!-- HERRAMIENTA 1: DATOS DE PAGO MÓVIL -->
+        <section id="toolPanelPagoMovil" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Izquierda: Cuentas Guardadas y Formulario Nueva/Editar -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
+                      <span>🏦</span> <span>Mis Cuentas de Pago Móvil</span>
+                    </h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Toca una cuenta para seleccionarla y compartir o copiar.</p>
+                  </div>
+                  <button id="pmToggleNewFormBtn" type="button"
+                    class="text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/40 transition active:scale-95 shrink-0">
+                    + Agregar
+                  </button>
+                </div>
+
+                <!-- Lista de Cuentas Guardadas -->
+                <div id="pmAccountsList" class="space-y-2">
+                  <!-- Renderizado dinámico -->
+                </div>
+
+                <!-- Formulario Agregar / Editar Cuenta -->
+                <form id="pmAccountForm" class="hidden pt-3 border-t border-white/10 space-y-3">
+                  <input type="hidden" id="pmEditId" value="">
+                  <div class="flex items-center justify-between">
+                    <span id="pmFormTitle" class="text-xs font-extrabold text-blue-400">Nueva cuenta de Pago Móvil</span>
+                    <button id="pmCancelFormBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-200">Cancelar</button>
+                  </div>
+
+                  <div>
+                    <label for="pmBankSelect" class="block text-[11px] font-semibold text-slate-400 mb-1">Banco afiliado (Código + Nombre)</label>
+                    <select id="pmBankSelect" required
+                      class="w-full glass-input rounded-xl px-3 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                      <!-- Poblado con los 27 bancos oficiales SUDEBAN/BCV -->
+                    </select>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cédula / RIF</label>
+                      <div class="flex gap-1.5">
+                        <select id="pmDocType"
+                          class="w-16 glass-input rounded-xl px-2 py-2.5 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                          <option value="V">V</option>
+                          <option value="E">E</option>
+                          <option value="J">J</option>
+                          <option value="P">P</option>
+                          <option value="G">G</option>
+                        </select>
+                        <input type="text" id="pmDocNumber" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="12345678" required
+                          class="flex-1 min-w-0 glass-input rounded-xl px-3 py-2.5 text-xs font-bold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Teléfono afiliado</label>
+                      <div class="flex gap-1.5">
+                        <select id="pmPhonePrefix"
+                          class="w-20 glass-input rounded-xl px-2 py-2.5 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                          <option value="0412">0412</option>
+                          <option value="0422">0422</option>
+                          <option value="0414">0414</option>
+                          <option value="0424">0424</option>
+                          <option value="0416">0416</option>
+                          <option value="0426">0426</option>
+                        </select>
+                        <input type="text" id="pmPhoneNumber" inputmode="numeric" pattern="[0-9]*" maxlength="7" placeholder="1234567" required
+                          class="flex-1 min-w-0 glass-input rounded-xl px-3 py-2.5 text-xs font-bold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="pmAliasInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Alias opcional (para identificarla rápido)</label>
+                    <input type="text" id="pmAliasInput" maxlength="28" placeholder="Ej. Personal, Tienda, Principal..."
+                      class="w-full glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
+
+                  <button type="submit"
+                    class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition active:scale-95">
+                    💾 Guardar Cuenta
+                  </button>
+                </form>
               </div>
-              <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">Simula la depreciación cambiaria y requerimiento
-                en Bs</p>
+            </div>
+
+            <!-- Derecha: Vista Previa, Selector Solo Datos vs Con Monto y Acciones -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="glass-card rounded-2xl p-4 sm:p-5 border border-blue-500/30 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
+                    <span>📤</span> <span>Enviar o Copiar Pago Móvil</span>
+                  </h3>
+                  <span id="pmActiveBankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-400/30">Sin cuenta</span>
+                </div>
+
+                <!-- Selector: Solo mis datos vs Datos + Monto -->
+                <div class="space-y-2.5">
+                  <label class="block text-[11px] font-bold text-slate-400">¿Qué deseas compartir o copiar?</label>
+                  <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+                    <button type="button" id="pmModeOnlyDataBtn"
+                      class="flex-1 py-2 px-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition flex items-center justify-center gap-1.5">
+                      <span>📄</span> <span>Solo mis datos</span>
+                    </button>
+                    <button type="button" id="pmModeWithAmountBtn"
+                      class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5">
+                      <span>💰</span> <span>Datos + Monto</span>
+                    </button>
+                  </div>
+
+                  <!-- Input de Monto en Bs (visible cuando está activo Datos + Monto) -->
+                  <div id="pmAmountInputWrapper" class="hidden glass-input rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <label for="pmCustomAmountBs" class="text-[11px] font-semibold text-slate-400">Monto a cobrar en Bolívares (Bs)</label>
+                      <button type="button" id="pmPullCalcAmountBtn"
+                        class="text-[10px] font-bold text-blue-400 hover:underline">Traer de Calculadora</button>
+                    </div>
+                    <div class="relative">
+                      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Bs</span>
+                      <input type="text" id="pmCustomAmountBs" inputmode="decimal" placeholder="0,00"
+                        class="w-full glass-input rounded-lg pl-8 pr-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vista Previa Multi-línea Claramente Diferenciada -->
+                <div class="space-y-1.5">
+                  <span class="block text-[10px] uppercase tracking-wider font-bold text-slate-400">Vista previa del mensaje (línea por línea)</span>
+                  <pre id="pmPreviewText"
+                    class="glass-input rounded-xl p-3.5 text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed border border-white/10 select-all">Agrega y selecciona una cuenta para previsualizar tus datos.</pre>
+                </div>
+
+                <!-- Dos Botones Claros: Copiar para App Bancaria y Compartir por WhatsApp/Apps -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button type="button" id="pmCopyBankFormatBtn"
+                    class="py-3 px-3 rounded-xl glass-input hover:bg-white/10 text-slate-200 hover:text-blue-400 border border-white/10 text-xs font-extrabold transition flex items-center justify-center gap-1.5 active:scale-95">
+                    <span>📋</span> <span id="pmCopyBankBtnLabel">Copiar para App Bancaria</span>
+                  </button>
+                  <button type="button" id="pmShareReadableBtn"
+                    class="py-3 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 active:scale-95">
+                    <span>📤</span> <span id="pmShareReadableBtnLabel">Compartir por WhatsApp / Apps</span>
+                  </button>
+                </div>
+                <p class="text-[10px] text-slate-500 leading-snug text-center">
+                  <strong>Copiar para App Bancaria</strong> copia las líneas limpias (código 01XX, cédula, teléfono y monto con coma) listas para pegar en BDV, Banesco, Mercantil, Bancamiga, BDT, BNC y demás bancos.
+                </p>
+              </div>
             </div>
           </div>
-          <span id="proyeccionChevron" class="text-xs text-slate-400 transition-transform duration-300">▼</span>
-        </button>
+        </section>
 
-        <!-- Contenido de Proyección: En móvil vertical, en ordenador horizontal de lado a lado -->
-        <div id="proyeccionContent" class="hidden border-t border-white/5 p-4 md:p-6 lg:p-7">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- Columna Izquierda (lg:col-span-5): Controles, Escenarios y Tarjetas -->
-            <div class="lg:col-span-5 space-y-4">
-              <!-- Selector de Horizonte Temporal -->
+        <!-- HERRAMIENTA 2: COMPARADOR DE PRECIOS (DIVISAS VS BCV / EURO) -->
+        <section id="toolPanelComparador" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
               <div>
-                <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">
-                  Plazo de Proyección
-                </label>
-                <div class="glass-segment rounded-xl p-1 md:p-1.5 flex gap-1 select-none">
-                  <button type="button"
-                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
-                    data-days="7">7D</button>
-                  <button type="button"
-                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
-                    data-days="15">15D</button>
-                  <button type="button"
-                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all"
-                    data-days="30">30D (1M)</button>
-                  <button type="button"
-                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
-                    data-days="60">60D (2M)</button>
-                  <button type="button"
-                    class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
-                    data-days="90">90D (3M)</button>
+                <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
+                  <span>⚖️</span> <span>Comparar Oferta en Divisas vs Tasa Oficial</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Ingresa ambos precios para saber con cuál pagas menos realmente.</p>
+              </div>
+
+              <!-- Oferta A: En Divisas / Efectivo / USDT -->
+              <div class="p-3.5 rounded-xl glass-segment border border-emerald-500/25 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-emerald-400">💵 Oferta A — Pago en Divisas / USDT</span>
+                  <span class="text-[10px] text-slate-400 font-semibold">Efectivo / Zelle / P2P</span>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-extrabold text-sm">$</span>
+                  <input type="text" id="compOfertaAInput" inputmode="decimal" placeholder="Ej. 100"
+                    class="w-full glass-input rounded-xl pl-8 pr-3 py-2.5 text-base font-extrabold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400">
                 </div>
               </div>
 
-              <!-- Selector de Ritmo / Escenario -->
-              <div>
-                <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">
-                  Escenario de Variación Mensual Estimada
-                </label>
-                <div class="grid grid-cols-2 gap-2 select-none">
-                  <button type="button" id="btnProyPaceTrend"
-                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-blue-500/15 border-blue-400/40 text-blue-400 transition"
-                    data-pace="trend">
-                    <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                      <span>📈 Ritmo BCV Real</span>
-                      <span id="proyTrendPctLabel"
-                        class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 font-bold">--%/m</span>
-                    </div>
-                    <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Basado en últimos 30 días</p>
+              <!-- Oferta B: A Tasa Oficial BCV (USD / EUR) o Monto directo en Bs -->
+              <div class="p-3.5 rounded-xl glass-segment border border-blue-500/25 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-blue-400">🏛️ Oferta B — Pago en Bolívares (BCV)</span>
+                </div>
+                <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+                  <button type="button" data-comp-mode="USD_BCV"
+                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
+                    💵 Dólar BCV
                   </button>
-
-                  <button type="button" id="btnProyPaceConservative"
-                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
-                    data-pace="conservative">
-                    <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                      <span>🛡️ Conservador</span>
-                      <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+3.0%/m</span>
-                    </div>
-                    <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Depreciación moderada</p>
+                  <button type="button" data-comp-mode="EUR_BCV"
+                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    💶 Euro BCV
                   </button>
-
-                  <button type="button" id="btnProyPaceAccelerated"
-                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
-                    data-pace="accelerated">
-                    <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                      <span>⚡ Acelerado</span>
-                      <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+8.0%/m</span>
-                    </div>
-                    <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Mayor presión cambiaria</p>
-                  </button>
-
-                  <button type="button" id="btnProyPaceCustom"
-                    class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
-                    data-pace="custom">
-                    <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                      <span>✍️ Personalizado</span>
-                      <span id="proyCustomBadge"
-                        class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">% libre</span>
-                    </div>
-                    <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Define tu porcentaje</p>
+                  <button type="button" data-comp-mode="BS_DIRECTO"
+                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    🇻🇪 Monto Bs
                   </button>
                 </div>
+                <div class="relative">
+                  <span id="compOfertaBSymbol" class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 font-extrabold text-sm">$</span>
+                  <input type="text" id="compOfertaBInput" inputmode="decimal" placeholder="Ej. 120"
+                    class="w-full glass-input rounded-xl pl-9 pr-3 py-2.5 text-base font-extrabold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                </div>
+                <p id="compOfertaBSubInfo" class="text-[10px] text-slate-400 font-mono">Equivalente en Bs: Bs 0,00</p>
+              </div>
+            </div>
 
-                <!-- Input si es Personalizado -->
-                <div id="proyCustomInputContainer"
-                  class="hidden mt-2 glass-input rounded-xl p-2.5 flex items-center gap-2">
-                  <label for="proyCustomPctInput"
-                    class="text-[11px] md:text-xs font-semibold text-slate-400 shrink-0">Tasa mensual estimada:</label>
-                  <div class="relative flex-1">
-                    <input type="number" id="proyCustomPctInput" step="0.1" min="0" max="100" placeholder="Ej. 5.5"
-                      value="5.0"
-                      class="w-full glass-input rounded-lg pl-3 pr-6 py-1.5 text-xs md:text-sm font-bold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 transition">
-                    <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">%</span>
+            <!-- Resultado del Comparador -->
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-blue-500/30 space-y-4">
+              <div id="compVerdictBanner" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-1">
+                <span id="compVerdictBadge" class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300">Esperando montos</span>
+                <p id="compVerdictTitle" class="text-lg sm:text-xl font-black text-slate-100">Ingresa ambas ofertas para comparar</p>
+                <p id="compVerdictSubtitle" class="text-xs text-slate-400">Calcularemos el costo real al valor de reposición USDT P2P.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl glass-segment border border-white/5">
+                  <span class="text-[10px] text-slate-400 block font-semibold">Costo real Oferta B (en USDT)</span>
+                  <span id="compRealUsdtCostB" class="text-sm sm:text-base font-extrabold text-slate-100 font-mono mt-0.5 block">$0,00</span>
+                </div>
+                <div class="p-3 rounded-xl glass-segment border border-white/5">
+                  <span class="text-[10px] text-slate-400 block font-semibold">Ahorro neto estimado</span>
+                  <span id="compNetSavings" class="text-sm sm:text-base font-extrabold text-emerald-400 font-mono mt-0.5 block">$0,00 (0%)</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs flex items-center justify-between gap-2">
+                <span class="text-slate-300 font-semibold">🎯 Punto de equilibrio (Breakeven BCV):</span>
+                <span id="compBreakevenText" class="font-mono font-extrabold text-blue-400">--</span>
+              </div>
+
+              <div class="flex gap-2">
+                <button type="button" id="compCopySummaryBtn"
+                  class="flex-1 py-2.5 rounded-xl glass-input hover:bg-white/10 text-xs font-bold text-slate-200 hover:text-blue-400 transition">
+                  📋 Copiar comparativa
+                </button>
+                <button type="button" id="compClearBtn"
+                  class="px-4 py-2.5 rounded-xl glass-input hover:bg-red-500/15 text-xs font-bold text-slate-300 hover:text-red-400 transition">
+                  Borrar
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HERRAMIENTA 3: CALCULADORA DE VUELTO MIXTO -->
+        <section id="toolPanelVuelto" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
+                  <span>💵</span> <span>Calculadora de Vuelto Mixto ($ + Bs)</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Ideal cuando pagan con un billete grande en dólares y devuelves parte en efectivo y parte en Pago Móvil.</p>
+              </div>
+
+              <!-- Tasa del Comercio -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Tasa aplicada a la cuenta</label>
+                <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+                  <button type="button" data-vuelto-rate="DOLAR"
+                    class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
+                    💵 BCV
+                  </button>
+                  <button type="button" data-vuelto-rate="PROMEDIO"
+                    class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    ⚖️ Promedio
+                  </button>
+                  <button type="button" data-vuelto-rate="USDT"
+                    class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    🪙 USDT
+                  </button>
+                </div>
+              </div>
+
+              <!-- Total a Cobrar (sincronizado $ y Bs) -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="vueltoTotalUsd" class="block text-[11px] font-semibold text-slate-400 mb-1">Total cuenta ($)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">$</span>
+                    <input type="text" id="vueltoTotalUsd" inputmode="decimal" placeholder="13,50"
+                      class="w-full glass-input rounded-xl pl-7 pr-2.5 py-2.5 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
+                </div>
+                <div>
+                  <label for="vueltoTotalBs" class="block text-[11px] font-semibold text-slate-400 mb-1">Total cuenta (Bs)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Bs</span>
+                    <input type="text" id="vueltoTotalBs" inputmode="decimal" placeholder="0,00"
+                      class="w-full glass-input rounded-xl pl-8 pr-2.5 py-2.5 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
                 </div>
               </div>
 
-                <!-- Base de Cálculo Histórico (Solo visible cuando se selecciona Ritmo BCV Real) -->
-                <div id="proyBaselineContainer" class="mt-2.5 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <label class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400">
-                      Base de Cálculo Histórico:
-                    </label>
-                    <span id="proyBaselineBadge" class="text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">
-                      30 Días
-                    </span>
-                  </div>
-                  <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
-                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all" data-days="30">30D</button>
-                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="60">60D</button>
-                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="90">90D</button>
-                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="180">180D</button>
-                    <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="365">1A</button>
-                  </div>
-                  <p id="proyBaselineDetail" class="text-[9px] md:text-[10px] text-slate-400 leading-tight">
-                    Inercia reciente (30 días): Refleja la tendencia de depreciación mensual de las últimas semanas.
-                  </p>
-                </div>
-
-              <!-- Tarjeta de Resultados de Proyección -->
-              <div class="p-3.5 md:p-4 rounded-xl bg-slate-900/90 border border-slate-800 shadow-inner space-y-3">
-                <div class="flex items-center justify-between pb-2 border-b border-white/5">
-                  <span class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Tasa estimada
-                    al vencimiento</span>
-                  <span id="proyTasaResultBadge"
-                    class="text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">+0.00%</span>
-                </div>
-
-                <div class="flex items-baseline justify-between gap-2">
+              <!-- Pago Entregado por el Cliente -->
+              <div class="p-3.5 rounded-xl glass-segment border border-white/10 space-y-2.5">
+                <span class="text-xs font-bold text-slate-200 block">🙌 Lo que entrega el cliente</span>
+                <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <span id="proyTasaEstimadaTexto"
-                      class="text-2xl md:text-3xl font-black text-slate-100 tracking-tight font-mono">Bs 0,00</span>
-                    <span id="proyTasaActualComparativa" class="block text-[10px] md:text-xs text-slate-500 mt-0.5">Tasa
-                      actual: Bs --,--</span>
+                    <label for="vueltoRecibidoUsd" class="block text-[10px] font-semibold text-slate-400 mb-1">Billetes en USD ($)</label>
+                    <input type="text" id="vueltoRecibidoUsd" inputmode="decimal" placeholder="20"
+                      class="w-full glass-input rounded-xl px-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
-                  <div class="text-right">
-                    <span class="text-[10px] md:text-xs text-slate-400 font-semibold block">Pérdida de Poder
-                      Adquisitivo</span>
-                    <span id="proyPoderAdquisitivoLoss"
-                      class="text-xs md:text-sm font-extrabold text-red-400 font-mono">--%</span>
+                  <div>
+                    <label for="vueltoRecibidoBs" class="block text-[10px] font-semibold text-slate-400 mb-1">Pago adicional en Bs</label>
+                    <input type="text" id="vueltoRecibidoBs" inputmode="decimal" placeholder="0,00"
+                      class="w-full glass-input rounded-xl px-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
                 </div>
-              </div>
-
-              <!-- Simulación Dinámica con el monto del Conversor -->
-              <div id="proySimulacionCard"
-                class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-slate-300 space-y-1.5">
-                <div class="flex items-center justify-between font-semibold text-[11px] md:text-xs text-blue-300">
-                  <span>💵 Requerimiento para tu cálculo:</span>
-                  <span id="proyMontoDivisaRef" class="font-bold">100 USD</span>
-                </div>
-                <div class="flex items-center justify-between text-[11px] md:text-xs">
-                  <span class="text-slate-400">Costo actual:</span>
-                  <span id="proyCostoHoyBs" class="font-mono font-bold text-slate-200">Bs --</span>
-                </div>
-                <div class="flex items-center justify-between text-[11px] md:text-xs">
-                  <span class="text-slate-400">Costo proyectado:</span>
-                  <span id="proyCostoProyectadoBs" class="font-mono font-extrabold text-amber-300">Bs --</span>
-                </div>
-                <div
-                  class="flex items-center justify-between text-[10px] md:text-xs pt-1.5 border-t border-blue-400/20 text-slate-400">
-                  <span>Presupuesto adicional necesario:</span>
-                  <span id="proyDiferenciaBs" class="font-bold text-emerald-400">+Bs --</span>
+                <!-- Billetes rápidos -->
+                <div class="flex gap-1.5 select-none">
+                  <button type="button" data-bill="5" class="vuelto-bill-btn flex-1 py-1.5 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$5</button>
+                  <button type="button" data-bill="10" class="vuelto-bill-btn flex-1 py-1.5 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$10</button>
+                  <button type="button" data-bill="20" class="vuelto-bill-btn flex-1 py-1.5 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$20</button>
+                  <button type="button" data-bill="50" class="vuelto-bill-btn flex-1 py-1.5 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$50</button>
+                  <button type="button" data-bill="100" class="vuelto-bill-btn flex-1 py-1.5 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$100</button>
                 </div>
               </div>
             </div>
 
-            <!-- Columna Derecha (lg:col-span-7): Gráfica SVG y Botón de Simulación -->
-            <div class="lg:col-span-7 space-y-4 flex flex-col justify-between h-full">
-              <!-- Gráfica Interactiva: Tendencia Histórica + Proyección Estimada -->
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-[10px] md:text-xs">
-                  <span class="text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    <span>📊</span> Tendencia Real + Estimada
-                  </span>
-                  <span id="proyChartHorizonBadge"
-                    class="text-[9px] md:text-[10px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold border border-blue-500/25">Histórico
-                    30d ➔ +30d</span>
-                </div>
+            <!-- Desglose del Vuelto -->
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-amber-500/30 space-y-4">
+              <div id="vueltoStatusCard" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-center space-y-1">
+                <span id="vueltoStatusLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Vuelto total a entregar</span>
+                <p id="vueltoTotalEquivUsd" class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">$0,00</p>
+                <p id="vueltoTotalEquivBs" class="text-xs font-bold text-slate-300 font-mono">Equivalente a Bs 0,00</p>
+              </div>
 
-                <div class="glass-segment rounded-2xl p-3 md:p-4 relative">
-                  <div id="proyChartSvgContainer"
-                    class="w-full h-48 sm:h-56 md:h-64 lg:h-72 relative flex items-center justify-center">
-                    <!-- SVG proyectado dinámicamente -->
-                  </div>
-                  <!-- Leyenda -->
-                  <div
-                    class="flex items-center justify-center gap-4 md:gap-6 text-[9px] md:text-xs text-slate-400 pt-2.5 border-t border-white/5 select-none">
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-3.5 h-0.5 bg-blue-400 rounded-full inline-block"></span> Histórico BCV
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span>
-                      Proyección estimada
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Hoy
-                    </span>
-                  </div>
+              <!-- Reparto Mixto: Billetes en $ dados de cambio -->
+              <div class="p-3.5 rounded-xl glass-segment border border-white/10 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <label for="vueltoEntregaUsdInput" class="text-xs font-bold text-slate-200">💵 Billetes en $ que darás de vuelto</label>
+                  <button type="button" id="vueltoResetCashBtn" class="text-[10px] text-blue-400 font-bold hover:underline">Todo en Bs ($0)</button>
+                </div>
+                <input type="text" id="vueltoEntregaUsdInput" inputmode="decimal" placeholder="0" value="0"
+                  class="w-full glass-input rounded-xl px-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <div class="flex gap-1.5 select-none">
+                  <button type="button" data-give-usd="0" class="vuelto-give-btn flex-1 py-1 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$0</button>
+                  <button type="button" data-give-usd="1" class="vuelto-give-btn flex-1 py-1 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$1</button>
+                  <button type="button" data-give-usd="5" class="vuelto-give-btn flex-1 py-1 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$5</button>
+                  <button type="button" data-give-usd="10" class="vuelto-give-btn flex-1 py-1 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$10</button>
+                  <button type="button" data-give-usd="20" class="vuelto-give-btn flex-1 py-1 rounded-lg glass-input text-[11px] font-bold text-slate-300 hover:text-blue-400">$20</button>
                 </div>
               </div>
 
-              <!-- Botón de Simular en Conversor -->
-              <button type="button" id="btnAplicarProyeccionConv"
-                class="w-full py-2.5 md:py-3.5 px-4 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/30 text-xs md:text-sm font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
-                <span>✨ Simular esta tasa proyectada en la calculadora</span>
+              <!-- Resto exacto en Bolívares para Pago Móvil -->
+              <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-slate-300 font-bold block">📱 Resto exacto por Pago Móvil:</span>
+                  <span id="vueltoRestoUsdSub" class="text-[10px] text-slate-400 font-mono">($0,00 restantes)</span>
+                </div>
+                <span id="vueltoRestoBsFinal" class="text-lg sm:text-xl font-black text-blue-400 font-mono">Bs 0,00</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="vueltoCopyBsBtn"
+                  class="py-2.5 px-3 rounded-xl glass-input hover:bg-white/10 text-xs font-extrabold text-slate-200 hover:text-blue-400 transition">
+                  🔢 Copiar monto Bs
+                </button>
+                <button type="button" id="vueltoClearBtn"
+                  class="py-2.5 px-3 rounded-xl glass-input hover:bg-red-500/15 text-xs font-bold text-slate-300 hover:text-red-400 transition">
+                  🗑️ Limpiar
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HERRAMIENTA 4: LISTA DE COMPRAS Y PRESUPUESTO -->
+        <section id="toolPanelCompras" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Configuración, Presupuesto y Añadir Producto -->
+            <div class="lg:col-span-5 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
+                  <span>🛒</span> <span>Lista de Compras y Presupuesto</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Se guarda automáticamente en tu teléfono mientras compras.</p>
+              </div>
+
+              <!-- Selector de Tasa de la Lista -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Tasa de cálculo de la lista</label>
+                <div class="glass-segment rounded-xl p-1 grid grid-cols-4 gap-1 select-none">
+                  <button type="button" data-shop-rate="DOLAR" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">💵 BCV</button>
+                  <button type="button" data-shop-rate="EURO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">💶 EUR</button>
+                  <button type="button" data-shop-rate="PROMEDIO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">⚖️ Prom</button>
+                  <button type="button" data-shop-rate="USDT" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">🪙 USDT</button>
+                </div>
+              </div>
+
+              <!-- Límite de Presupuesto Opcional -->
+              <div class="p-3 rounded-xl glass-segment border border-white/10 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="shopBudgetInput" class="text-[11px] font-bold text-slate-300">🎯 Presupuesto máximo opcional (Divisa)</label>
+                  <span id="shopBudgetStatusText" class="text-[10px] font-bold text-slate-400">Sin límite</span>
+                </div>
+                <input type="text" id="shopBudgetInput" inputmode="decimal" placeholder="Ej. 50,00 (dejar vacío si no aplica)"
+                  class="w-full glass-input rounded-lg px-3 py-2 text-xs font-extrabold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <div id="shopBudgetBarWrap" class="hidden w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="shopBudgetBarFill" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Formulario Rápido para Añadir Artículo -->
+              <form id="shopAddItemForm" class="p-3.5 rounded-xl glass-segment border border-blue-500/25 space-y-2.5">
+                <span class="text-xs font-extrabold text-blue-400 block">+ Añadir producto</span>
+                <input type="text" id="shopItemName" maxlength="40" placeholder="Nombre opcional (ej. Café, Harina...)"
+                  class="w-full glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <div class="grid grid-cols-12 gap-2">
+                  <div class="col-span-5">
+                    <label class="block text-[10px] text-slate-400 mb-0.5">Precio unitario</label>
+                    <input type="text" id="shopItemPrice" inputmode="decimal" placeholder="0,00" required
+                      class="w-full glass-input rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
+                  <div class="col-span-4">
+                    <label class="block text-[10px] text-slate-400 mb-0.5">Moneda</label>
+                    <select id="shopItemCurrency"
+                      class="w-full glass-input rounded-xl px-2 py-2 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                      <option value="DIVISA">Divisa ($/€)</option>
+                      <option value="BS">Bolívares (Bs)</option>
+                    </select>
+                  </div>
+                  <div class="col-span-3">
+                    <label class="block text-[10px] text-slate-400 mb-0.5">Cant.</label>
+                    <input type="number" id="shopItemQty" min="1" max="999" value="1"
+                      class="w-full glass-input rounded-xl px-2 py-2 text-xs font-extrabold text-center text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
+                </div>
+                <button type="submit"
+                  class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition active:scale-95">
+                  Agregar a la lista
+                </button>
+              </form>
+            </div>
+
+            <!-- Lista de Artículos y Totales -->
+            <div class="lg:col-span-7 glass-card rounded-2xl p-5 border border-purple-500/30 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Total Acumulado</span>
+                  <span id="shopTotalBsText" class="text-2xl sm:text-3xl font-black text-slate-100 font-mono">Bs 0,00</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">En Divisa</span>
+                  <span id="shopTotalDivisaText" class="text-lg font-extrabold text-emerald-400 font-mono">$0,00</span>
+                </div>
+              </div>
+
+              <div id="shopItemsContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                <!-- Artículos dinámicos -->
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                <button type="button" id="shopCopyBsBtn"
+                  class="py-2 px-2 rounded-xl glass-input hover:bg-white/10 text-[11px] font-extrabold text-slate-200 hover:text-blue-400 transition">
+                  🔢 Copiar Bs
+                </button>
+                <button type="button" id="shopCopyListBtn"
+                  class="py-2 px-2 rounded-xl glass-input hover:bg-white/10 text-[11px] font-extrabold text-slate-200 hover:text-blue-400 transition">
+                  📋 Copiar lista
+                </button>
+                <button type="button" id="shopClearAllBtn"
+                  class="py-2 px-2 rounded-xl glass-input hover:bg-red-500/15 text-[11px] font-bold text-slate-300 hover:text-red-400 transition">
+                  🗑️ Vaciar
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HERRAMIENTA 5: PROYECCIÓN CAMBIARIA E INFLACIÓN -->
+        <section id="toolPanelProyeccion" class="hidden">
+          <div id="sectionProyeccionInflacion"
+            class="glass-card rounded-2xl shadow-xl overflow-hidden border border-white/10 bg-slate-950/80 backdrop-blur-md">
+            <div class="p-4 md:p-5 border-b border-white/5 flex items-center gap-3">
+              <span class="text-blue-400 text-base md:text-lg">🔮</span>
+              <div>
+                <p class="text-xs md:text-sm font-bold text-slate-200">Proyección Cambiaria e Inflación</p>
+                <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">Simula la depreciación cambiaria y requerimiento en Bs</p>
+              </div>
+            </div>
+
+            <div id="proyeccionContent" class="p-4 md:p-6 lg:p-7">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Columna Izquierda (lg:col-span-5): Controles, Escenarios y Tarjetas -->
+                <div class="lg:col-span-5 space-y-4">
+                  <div>
+                    <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">
+                      Plazo de Proyección
+                    </label>
+                    <div class="glass-segment rounded-xl p-1 md:p-1.5 flex gap-1 select-none">
+                      <button type="button"
+                        class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                        data-days="7">7D</button>
+                      <button type="button"
+                        class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                        data-days="15">15D</button>
+                      <button type="button"
+                        class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all"
+                        data-days="30">30D (1M)</button>
+                      <button type="button"
+                        class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                        data-days="60">60D (2M)</button>
+                      <button type="button"
+                        class="btn-proy-horizon flex-1 text-[10px] md:text-xs font-semibold py-1.5 md:py-2.5 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent"
+                        data-days="90">90D (3M)</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">
+                      Escenario de Variación Mensual Estimada
+                    </label>
+                    <div class="grid grid-cols-2 gap-2 select-none">
+                      <button type="button" id="btnProyPaceTrend"
+                        class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-blue-500/15 border-blue-400/40 text-blue-400 transition"
+                        data-pace="trend">
+                        <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
+                          <span>📈 Ritmo BCV Real</span>
+                          <span id="proyTrendPctLabel"
+                            class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 font-bold">--%/m</span>
+                        </div>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Basado en histórico BCV</p>
+                      </button>
+
+                      <button type="button" id="btnProyPaceConservative"
+                        class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
+                        data-pace="conservative">
+                        <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
+                          <span>🛡️ Conservador</span>
+                          <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+3.0%/m</span>
+                        </div>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Depreciación moderada</p>
+                      </button>
+
+                      <button type="button" id="btnProyPaceAccelerated"
+                        class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
+                        data-pace="accelerated">
+                        <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
+                          <span>⚡ Acelerado</span>
+                          <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+8.0%/m</span>
+                        </div>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Mayor presión cambiaria</p>
+                      </button>
+
+                      <button type="button" id="btnProyPaceCustom"
+                        class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
+                        data-pace="custom">
+                        <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
+                          <span>✍️ Personalizado</span>
+                          <span id="proyCustomBadge"
+                            class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">% libre</span>
+                        </div>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Define tu porcentaje</p>
+                      </button>
+                    </div>
+
+                    <div id="proyCustomInputContainer"
+                      class="hidden mt-2 glass-input rounded-xl p-2.5 flex items-center gap-2">
+                      <label for="proyCustomPctInput"
+                        class="text-[11px] md:text-xs font-semibold text-slate-400 shrink-0">Tasa mensual estimada:</label>
+                      <div class="relative flex-1">
+                        <input type="number" id="proyCustomPctInput" step="0.1" min="0" max="100" placeholder="Ej. 5.5"
+                          value="5.0"
+                          class="w-full glass-input rounded-lg pl-3 pr-6 py-1.5 text-xs md:text-sm font-bold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 transition">
+                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="proyBaselineContainer" class="mt-2.5 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <label class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400">
+                        Base de Cálculo Histórico:
+                      </label>
+                      <span id="proyBaselineBadge" class="text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">
+                        30 Días
+                      </span>
+                    </div>
+                    <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+                      <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all" data-days="30">30D</button>
+                      <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="60">60D</button>
+                      <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="90">90D</button>
+                      <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="180">180D</button>
+                      <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="365">1A</button>
+                    </div>
+                    <p id="proyBaselineDetail" class="text-[9px] md:text-[10px] text-slate-400 leading-tight">
+                      Inercia reciente (30 días): Refleja la tendencia de depreciación mensual de las últimas semanas.
+                    </p>
+                  </div>
+
+                  <div class="p-3.5 md:p-4 rounded-xl bg-slate-900/90 border border-slate-800 shadow-inner space-y-3">
+                    <div class="flex items-center justify-between pb-2 border-b border-white/5">
+                      <span class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Tasa estimada al vencimiento</span>
+                      <span id="proyTasaResultBadge"
+                        class="text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">+0.00%</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <div>
+                        <span id="proyTasaEstimadaTexto"
+                          class="text-2xl md:text-3xl font-black text-slate-100 tracking-tight font-mono">Bs 0,00</span>
+                        <span id="proyTasaActualComparativa" class="block text-[10px] md:text-xs text-slate-500 mt-0.5">Tasa actual: Bs --,--</span>
+                      </div>
+                      <div class="text-right">
+                        <span class="text-[10px] md:text-xs text-slate-400 font-semibold block">Pérdida de Poder Adquisitivo</span>
+                        <span id="proyPoderAdquisitivoLoss"
+                          class="text-xs md:text-sm font-extrabold text-red-400 font-mono">--%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="proySimulacionCard"
+                    class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-slate-300 space-y-1.5">
+                    <div class="flex items-center justify-between font-semibold text-[11px] md:text-xs text-blue-300">
+                      <span>💵 Requerimiento para tu cálculo:</span>
+                      <span id="proyMontoDivisaRef" class="font-bold">100 USD</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] md:text-xs">
+                      <span class="text-slate-400">Costo actual:</span>
+                      <span id="proyCostoHoyBs" class="font-mono font-bold text-slate-200">Bs --</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] md:text-xs">
+                      <span class="text-slate-400">Costo proyectado:</span>
+                      <span id="proyCostoProyectadoBs" class="font-mono font-extrabold text-amber-300">Bs --</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] md:text-xs pt-1.5 border-t border-blue-400/20 text-slate-400">
+                      <span>Presupuesto adicional necesario:</span>
+                      <span id="proyDiferenciaBs" class="font-bold text-emerald-400">+Bs --</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Columna Derecha: Gráfica SVG y Botón Simular -->
+                <div class="lg:col-span-7 space-y-4 flex flex-col justify-between h-full">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-[10px] md:text-xs">
+                      <span class="text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📊</span> Tendencia Real + Estimada
+                      </span>
+                      <span id="proyChartHorizonBadge"
+                        class="text-[9px] md:text-[10px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold border border-blue-500/25">Histórico 30d ➔ +30d</span>
+                    </div>
+
+                    <div class="glass-segment rounded-2xl p-3 md:p-4 relative">
+                      <div id="proyChartSvgContainer"
+                        class="w-full h-48 sm:h-56 md:h-64 lg:h-72 relative flex items-center justify-center">
+                      </div>
+                      <div class="flex items-center justify-center gap-4 md:gap-6 text-[9px] md:text-xs text-slate-400 pt-2.5 border-t border-white/5 select-none">
+                        <span class="flex items-center gap-1.5">
+                          <span class="w-3.5 h-0.5 bg-blue-400 rounded-full inline-block"></span> Histórico BCV
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                          <span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span> Proyección estimada
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Hoy
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" id="btnAplicarProyeccionConv"
+                    class="w-full py-2.5 md:py-3.5 px-4 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/30 text-xs md:text-sm font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
+                    <span>✨ Simular esta tasa proyectada en la calculadora</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Pestaña 3: Historial Unificado (Tasas Históricas | Mis Cálculos) -->
+    <div id="viewHistorial" class="hidden fade-in space-y-4">
+      <!-- Sub-navegación de Historial -->
+      <div class="glass-segment rounded-2xl p-1.5 flex gap-1.5 border border-white/10 max-w-md mx-auto select-none">
+        <button type="button" id="histSubTabRatesBtn"
+          class="flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition flex items-center justify-center gap-1.5">
+          <span>📈</span> <span>Tasas Históricas</span>
+        </button>
+        <button type="button" id="histSubTabCalcsBtn"
+          class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5">
+          <span>🕒</span> <span>Mis Cálculos</span>
+          <span id="calcHistoryCountBadge"
+            class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">0</span>
+        </button>
+      </div>
+
+      <!-- Sub-pestaña A: Evolución y Tendencia Histórica de Tasas -->
+      <div id="histSubPanelRates" class="fade-in">
+        <section id="sectionGraficaTendencia"
+          class="glass-card rounded-2xl shadow-lg overflow-hidden border border-white/10 bg-white/5">
+          <div class="p-4 border-b border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-blue-400 text-sm">📈</span>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-slate-200">Evolución de Tasas de Cambio</p>
+                <p id="bcvHistSummary" class="text-[10px] text-slate-400 mt-0.5">Consulta rangos rápidos o filtra mes a mes</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="bcvHistContent" class="p-4 sm:p-5 space-y-4">
+            <div class="glass-segment rounded-xl p-1 flex gap-1">
+              <button id="btnHistSourceDolarBcv" type="button"
+                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200">
+                💵 Dólar Oficial
+              </button>
+              <button id="btnHistSourceEuroBcv" type="button"
+                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent">
+                💶 Euro Oficial
+              </button>
+              <button id="btnHistSourceDolarParalelo" type="button"
+                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent">
+                🪙 Paralelo
               </button>
             </div>
 
+            <div class="space-y-2 select-none">
+              <div class="glass-segment rounded-xl p-1 flex gap-1">
+                <button id="btnBcvPeriod10d" type="button"
+                  class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200"
+                  data-dias="10">10D</button>
+                <button id="btnBcvPeriod1m" type="button"
+                  class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                  data-dias="30">1M</button>
+                <button id="btnBcvPeriod3m" type="button"
+                  class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                  data-dias="90">3M</button>
+                <button id="btnBcvPeriod6m" type="button"
+                  class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                  data-dias="180">6M</button>
+                <button id="btnBcvPeriod1y" type="button"
+                  class="bcv-range-btn flex-1 text-[10px] sm:text-xs font-semibold py-1.5 sm:py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                  data-dias="365">1A</button>
+              </div>
+
+              <button id="btnBcvPeriodCustom" type="button"
+                class="bcv-range-btn w-full text-xs font-semibold py-2 px-3.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 transition-all flex items-center justify-center gap-2 shadow-sm"
+                data-dias="custom">
+                <span>📅</span> <span>Filtrar Mes Específico (Mes a Mes)</span>
+              </button>
+            </div>
+
+            <div id="bcvHistCustomMonthContainer" class="hidden p-3 rounded-xl glass-segment border border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                  <span>🗓️</span> Selecciona el mes a consultar:
+                </span>
+                <span id="bcvHistCustomSelectedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">--</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="space-y-1">
+                  <label for="bcvHistCustomYearSelect" class="text-[10px] uppercase font-bold text-slate-400">Año</label>
+                  <select id="bcvHistCustomYearSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label for="bcvHistCustomMonthSelect" class="text-[10px] uppercase font-bold text-slate-400">Mes</label>
+                  <select id="bcvHistCustomMonthSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center glass-segment p-2.5 rounded-xl border border-white/5">
+              <div>
+                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Tasa Inicial</p>
+                <p id="statBcvInicial" class="text-xs font-bold text-slate-300">Bs --</p>
+              </div>
+              <div>
+                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Tasa Final</p>
+                <p id="statBcvFinal" class="text-xs font-bold text-slate-300">Bs --</p>
+              </div>
+              <div>
+                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Variación</p>
+                <p id="statBcvVar" class="text-xs font-bold text-slate-300">--%</p>
+              </div>
+            </div>
+
+            <div class="glass-input rounded-2xl p-4 border border-white/5 relative">
+              <div id="profitChartTooltip"
+                class="hidden bg-slate-950/95 border border-slate-800 text-[10px] px-3 py-2 rounded-xl leading-tight text-center shadow-2xl z-30 whitespace-nowrap min-w-[110px]">
+                <span id="bcvHistTooltipDate"
+                  class="text-slate-400 block font-semibold text-[10px] whitespace-nowrap">--/--</span>
+                <span id="bcvHistTooltipValue"
+                  class="text-slate-100 font-extrabold block text-xs mt-0.5 whitespace-nowrap">Bs --,--</span>
+                <span id="bcvHistTooltipDailyVar"
+                  class="text-slate-500 text-[10px] font-semibold block mt-0.5 whitespace-nowrap">-- diario</span>
+              </div>
+
+              <div id="bcvHistLoading" class="text-xs text-slate-500 text-center py-10 animate-pulse">
+                Consultando cotizaciones históricas...
+              </div>
+
+              <div id="bcvHistSvgContainer" class="w-full h-full hidden relative">
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
+
+      <!-- Sub-pestaña B: Historial de Cálculos Guardados -->
+      <div id="histSubPanelCalcs" class="hidden fade-in">
+        <section id="sectionHistorialCalculos"
+          class="glass-card rounded-2xl shadow-lg overflow-hidden border border-white/10 bg-white/5">
+          <div id="calcHistoryContent" class="p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b border-white/5">
+              <div>
+                <span class="text-xs sm:text-sm font-bold text-slate-200 block">🕒 Historial de Cálculos</span>
+                <span class="text-[10px] text-slate-400">Toca «↩️ Cargar» para llevar cualquier conversión a la Calculadora</span>
+              </div>
+              <button type="button" id="clearCalcHistoryBtn"
+                class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition px-2.5 py-1 rounded-lg hover:bg-red-500/10 active:scale-95">
+                <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Limpiar</span>
+              </button>
+            </div>
+
+            <div id="calcHistoryList" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
+
   </div>
+
+  <!-- Modal Rápido de Pago Móvil (desde Calculadora) -->
+  <div id="quickPagoMovilModal"
+    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[88vh] overflow-y-auto fade-in text-sm text-slate-300 space-y-4">
+      <button id="closeQuickPagoMovilModalBtn" type="button" aria-label="Cerrar Pago Móvil"
+        class="absolute right-4 top-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-blue-400 transition">
+        ✕
+      </button>
+
+      <div>
+        <h3 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
+          <span>📲</span> <span>Datos de Pago Móvil</span>
+        </h3>
+        <p class="text-[11px] text-slate-400 mt-0.5">Elige tu banco y envía o copia con o sin monto.</p>
+      </div>
+
+      <div id="quickPmAccountsSelector" class="space-y-2">
+        <!-- Chips de cuentas o aviso para crear cuenta -->
+      </div>
+
+      <div id="quickPmActionsArea" class="space-y-3">
+        <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+          <button type="button" id="quickPmModeOnlyDataBtn"
+            class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+            📄 Solo mis datos
+          </button>
+          <button type="button" id="quickPmModeWithAmountBtn"
+            class="flex-1 py-2 px-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
+            💰 Datos + Monto
+          </button>
+        </div>
+
+        <pre id="quickPmPreviewText"
+          class="glass-input rounded-xl p-3 text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed border border-white/10 select-all"></pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" id="quickPmCopyBankBtn"
+            class="py-2.5 px-3 rounded-xl glass-input hover:bg-white/10 text-slate-200 hover:text-blue-400 text-xs font-extrabold transition">
+            📋 Copiar para App Bancaria
+          </button>
+          <button type="button" id="quickPmShareBtn"
+            class="py-2.5 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition">
+            📤 Compartir datos / cobro
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="quickPmGoManageBtn"
+        class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-blue-400 transition">
+        ⚙️ Gestionar o agregar cuentas de Pago Móvil
+      </button>
+    </div>
   </div>
 
 
@@ -1525,7 +2228,7 @@
       <div class="text-center pb-4 mb-4 border-b border-white/5">
         <h3 class="text-xl font-bold tracking-tight text-slate-100 flex items-center justify-center gap-2">
           Valo <span
-            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.8.1</span>
+            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.9.0</span>
         </h3>
         <p class="text-[11px] text-slate-400 mt-2 font-medium">Acerca de la Aplicación</p>
         <div class="mt-2 text-[10px] text-slate-500 flex flex-col items-center gap-1.5 select-none">
@@ -1553,15 +2256,31 @@
       </h4>
 
       <div class="space-y-5 text-left max-h-[40vh] overflow-y-auto pr-2">
-        <!-- v1.8.1 (Actual) -->
+        <!-- v1.9.0 (Actual) -->
         <div class="border-l-2 border-emerald-400 pl-4 relative">
           <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-emerald-400"></div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="font-bold text-slate-100 text-sm">v1.8.1</span>
+            <span class="font-bold text-slate-100 text-sm">v1.9.0</span>
             <span
               class="text-[9px] bg-emerald-500/15 text-emerald-400 px-1.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Actual</span>
           </div>
-          <p class="text-xs font-semibold text-emerald-400/90 mb-2">Filtro Mes a Mes, Base Configurable en Proyección y Correcciones Clave</p>
+          <p class="text-xs font-semibold text-emerald-400/90 mb-2">Navegación Modular de 3 Vistas, Tasa Promedio, Pago Móvil y Centro de Herramientas</p>
+          <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
+            <li><strong>Dock de Navegación Modular:</strong> Nueva distribución ágil en 3 pestañas (<em>Calculadora</em>, <em>Herramientas</em> e <em>Historial</em>) con barra compacta de tasas en vivo.</li>
+            <li><strong>Tasa Promedio Directa:</strong> Nuevo botón <code>⚖️ Promedio</code> en el conversor calculando al instante la media entre Dólar BCV y USDT P2P.</li>
+            <li><strong>Gestor y Compartidor de Pago Móvil:</strong> Almacena múltiples cuentas con los 27 bancos afiliados (código + nombre), permitiendo copiar para apps bancarias o compartir datos en líneas separadas con o sin monto.</li>
+            <li><strong>Centro de 5 Herramientas:</strong> Hub interactivo con <em>Pago Móvil</em>, <em>Comparador de Precios (Divisas vs BCV/Euro)</em>, <em>Calculadora de Vuelto Mixto</em>, <em>Lista de Compras y Presupuesto</em> y <em>Proyección Cambiaria</em>.</li>
+            <li><strong>Historial Unificado:</strong> Pestaña dedicada con conmutador entre <em>Tasas Históricas</em> (gráfica SVG y filtro Mes a Mes) y <em>Mis Cálculos</em> con recarga directa a la Calculadora.</li>
+          </ul>
+        </div>
+
+        <!-- v1.8.1 -->
+        <div class="border-l-2 border-slate-700 pl-4 relative">
+          <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-slate-700"></div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-bold text-slate-100 text-sm">v1.8.1</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Filtro Mes a Mes, Base Configurable en Proyección y Correcciones Clave</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
             <li><strong>Filtro Mes a Mes en Histórico:</strong> Botón amplio y desplegable interactivo con selector de año y mes específico para consultar y graficar el comportamiento cambiario mensual con métricas de inicio, cierre y variación.</li>
             <li><strong>Base de Análisis en Proyección Cambiaria:</strong> Selector de base histórica (30d, 60d, 90d, 180d, 1a) activo de forma dinámica e inteligente al seleccionar el Ritmo Real BCV.</li>
@@ -2162,16 +2881,34 @@
       if (infoBanner) infoBanner.classList.add('hidden');
     }
 
+    function getActiveBcvUsdRate() {
+      return (modoTasaSeleccionada === 'NUEVA' && hayTasaNueva && tasaNuevaBCV > 0) ? tasaNuevaBCV : globalTasaBCV;
+    }
+
+    function getActiveBcvEurRate() {
+      return (modoTasaSeleccionada === 'NUEVA' && hayTasaNueva && tasaNuevaEUR > 0) ? tasaNuevaEUR : globalTasaBcvEUR;
+    }
+
+    function getTasaPromedio() {
+      const usdBcv = getActiveBcvUsdRate();
+      if (usdBcv > 0 && globalTasaUsdtP2P > 0) {
+        return (usdBcv + globalTasaUsdtP2P) / 2;
+      }
+      return usdBcv > 0 ? usdBcv : globalTasaUsdtP2P;
+    }
+
     function getTasaConvertidor() {
       if (convUsandoHistorico && convTasaHistorica) {
         return convTasaHistorica;
       }
       if (convActiveOption === 'DOLAR') {
-        return (modoTasaSeleccionada === 'NUEVA' && hayTasaNueva && tasaNuevaBCV > 0) ? tasaNuevaBCV : globalTasaBCV;
+        return getActiveBcvUsdRate();
       } else if (convActiveOption === 'EURO') {
-        return (modoTasaSeleccionada === 'NUEVA' && hayTasaNueva && tasaNuevaEUR > 0) ? tasaNuevaEUR : globalTasaBcvEUR;
+        return getActiveBcvEurRate();
       } else if (convActiveOption === 'USDT') {
         return globalTasaUsdtP2P;
+      } else if (convActiveOption === 'PROMEDIO') {
+        return getTasaPromedio();
       } else if (convActiveOption === 'PROPIA') {
         return globalTasaPropia;
       }
@@ -2182,36 +2919,41 @@
       const btnDolar = $('convOptDolarBtn');
       const btnEuro = $('convOptEuroBtn');
       const btnUsdt = $('convOptUsdtBtn');
+      const btnPromedio = $('convOptPromedioBtn');
       const btnPropia = $('convOptPropiaBtn');
 
-      // Estilos de pestañas
-      [btnDolar, btnEuro, btnUsdt, btnPropia].forEach(btn => {
-        if (btn) {
-          btn.className = "flex-1 text-sm sm:text-base font-bold py-4 sm:py-4.5 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1.5";
+      const tabConfigs = [
+        { btn: btnDolar, opt: 'DOLAR', span: 'col-span-2 md:col-span-1 py-3.5 sm:py-4' },
+        { btn: btnEuro, opt: 'EURO', span: 'col-span-2 md:col-span-1 py-3.5 sm:py-4' },
+        { btn: btnUsdt, opt: 'USDT', span: 'col-span-2 md:col-span-1 py-3.5 sm:py-4' },
+        { btn: btnPromedio, opt: 'PROMEDIO', span: 'col-span-3 md:col-span-1 py-3 sm:py-4' },
+        { btn: btnPropia, opt: 'PROPIA', span: 'col-span-3 md:col-span-1 py-3 sm:py-4' }
+      ];
+
+      tabConfigs.forEach(({ btn, opt, span }) => {
+        if (!btn) return;
+        if (convActiveOption === opt) {
+          btn.className = `${span} text-xs sm:text-sm font-extrabold rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-md transition-all duration-200 flex items-center justify-center gap-1 whitespace-nowrap`;
+        } else {
+          btn.className = `${span} text-xs sm:text-sm font-bold rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap`;
         }
       });
 
-      let activeBtn = null;
       if (convActiveOption === 'DOLAR') {
-        activeBtn = btnDolar;
         $('convLabelDivisa').textContent = 'Dólares (USD)';
         $('convSimboloDivisa').textContent = '$';
       } else if (convActiveOption === 'EURO') {
-        activeBtn = btnEuro;
         $('convLabelDivisa').textContent = 'Euros (EUR)';
         $('convSimboloDivisa').textContent = '€';
       } else if (convActiveOption === 'USDT') {
-        activeBtn = btnUsdt;
         $('convLabelDivisa').textContent = 'USDT (Binance)';
         $('convSimboloDivisa').textContent = '₮';
+      } else if (convActiveOption === 'PROMEDIO') {
+        $('convLabelDivisa').textContent = 'Dólares (Tasa Promedio)';
+        $('convSimboloDivisa').textContent = '$';
       } else if (convActiveOption === 'PROPIA') {
-        activeBtn = btnPropia;
         $('convLabelDivisa').textContent = 'Divisas (USD/EUR)';
         $('convSimboloDivisa').textContent = '$';
-      }
-
-      if (activeBtn) {
-        activeBtn.className = "flex-1 text-sm sm:text-base font-extrabold py-4 sm:py-4.5 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-md transition-all duration-200 flex items-center justify-center gap-1.5";
       }
 
       // Toggle para el botón del buscador de tasas históricas
@@ -2438,6 +3180,17 @@
           } else {
             diffContainer.innerHTML = `<span class="text-slate-400">Con tasa USDT P2P, serían </span><span class="text-emerald-400 font-semibold">+${fmtBs(diffBs)}</span> <span class="text-slate-500 font-medium ml-1.5">(Spread: ${sign}${spreadPct.toFixed(2)}%)</span>`;
           }
+        } else if (convActiveOption === 'PROMEDIO') {
+          const usdRef = getActiveBcvUsdRate();
+          const promRate = getTasaPromedio();
+          const bsOficial = divisaAmount * usdRef;
+          const bsProm = divisaAmount * promRate;
+          const diffBs = Math.abs(bsProm - bsOficial);
+          const spreadPct = usdRef > 0 ? (((promRate - usdRef) / usdRef) * 100) : 0;
+          const sign = spreadPct >= 0 ? '+' : '';
+
+          diffContainer.classList.remove('hidden');
+          diffContainer.innerHTML = `<span class="text-slate-400">Media exacta BCV + USDT · Frente a BCV: </span><span class="text-blue-400 font-semibold">${sign}${fmtBs(diffBs)}</span> <span class="text-slate-500 font-medium ml-1">(${sign}${spreadPct.toFixed(2)}%)</span>`;
         } else {
           diffContainer.classList.add('hidden');
         }
@@ -2469,6 +3222,7 @@
     $('convOptDolarBtn').addEventListener('click', () => { resetTasaHistoricaConv(); convActiveOption = 'DOLAR'; updateConversorUI(); });
     $('convOptEuroBtn').addEventListener('click', () => { resetTasaHistoricaConv(); convActiveOption = 'EURO'; updateConversorUI(); });
     $('convOptUsdtBtn').addEventListener('click', () => { resetTasaHistoricaConv(); convActiveOption = 'USDT'; updateConversorUI(); });
+    $('convOptPromedioBtn')?.addEventListener('click', () => { resetTasaHistoricaConv(); convActiveOption = 'PROMEDIO'; updateConversorUI(); });
     $('convOptPropiaBtn').addEventListener('click', () => { resetTasaHistoricaConv(); convActiveOption = 'PROPIA'; updateConversorUI(); });
 
     $('convPropiaInput').addEventListener('input', (e) => {
@@ -2717,13 +3471,17 @@
       } else if (convActiveOption === 'USDT') {
         tipoTasa = 'USDT P2P';
         simbolo = '₮';
+      } else if (convActiveOption === 'PROMEDIO') {
+        tipoTasa = 'Tasa Promedio (BCV + USDT)';
+        simbolo = '$';
       } else if (convActiveOption === 'PROPIA') {
         tipoTasa = 'Tasa Personalizada';
         simbolo = '$';
       }
 
       const tasaFmt = tasa > 0 ? fmtBs(tasa) : 'N/A';
-      const textoCopiar = `Conversión: ${simbolo}${divisaVal}\nTasa aplicada: ${tasaFmt} (${tipoTasa})\nTotal: ${resText}`;
+      const entradaTexto = (lastEdited === 'BS') ? fmtBs(bsNum, 2) : `${simbolo}${divisaVal}`;
+      const textoCopiar = `Conversión: ${entradaTexto}\nTasa aplicada: ${tasaFmt} (${tipoTasa})\nTotal: ${resText}`;
 
       copiarAlPortapapeles(textoCopiar).then(ok => {
         if (ok) {
@@ -2737,30 +3495,39 @@
     });
 
     $('convCopyNumBtn').addEventListener('click', () => {
-      // Extraer el monto numérico efectivo a pagar o resultante
+      // Copiar el número del RESULTADO mostrado actualmente en pantalla (Divisa si editó Bs, o Bs si editó Divisa)
       let num = 0;
-      if (convInputBs.value.trim()) {
-        num = limpiarNumero(convInputBs.value);
-      } else if (convInputDivisa.value.trim()) {
-        const tasa = getTasaConvertidor();
+      const tasa = getTasaConvertidor();
+
+      if (lastEdited === 'BS') {
+        const bsNum = limpiarNumero(convInputBs.value);
+        if (bsNum > 0 && tasa > 0) {
+          num = bsNum / tasa;
+        } else if (convInputDivisa.value.trim()) {
+          num = limpiarNumero(convInputDivisa.value);
+        }
+      } else {
         const divisaNum = limpiarNumero(convInputDivisa.value);
-        if (divisaNum > 0 && tasa > 0) num = divisaNum * tasa;
+        if (divisaNum > 0 && tasa > 0) {
+          num = divisaNum * tasa;
+        } else if (convInputBs.value.trim()) {
+          num = limpiarNumero(convInputBs.value);
+        }
       }
 
       if (num <= 0) {
-        // Fallback: intentar extraer numéricamente de convResultadoFinal
+        // Fallback: extraer numéricamente de convResultadoFinal quitando separadores de miles
         const resText = $('convResultadoFinal').textContent;
-        const parseado = parseFloat(resText.replace(/[^\d,]/g, '').replace(',', '.'));
+        const parseado = parseFloat(resText.replace(/\./g, '').replace(/[^\d,]/g, '').replace(',', '.'));
         if (!isNaN(parseado) && parseado > 0) num = parseado;
       }
 
       if (!num || num <= 0) return;
 
-      // Formato Bancario VE estricto: 2 decimales con coma decimal y sin puntos de miles (ej. 162938,16)
-      // Esto previene que las apps bancarias reciban un 3er decimal que altere el valor por 10x
-      const limpioBanco = num.toFixed(2).replace('.', ',');
+      // Formato limpio a 2 decimales con coma decimal y sin puntos de miles (ej. 162938,16 o 25,50)
+      const limpio = num.toFixed(2).replace('.', ',');
 
-      copiarAlPortapapeles(limpioBanco).then(ok => {
+      copiarAlPortapapeles(limpio).then(ok => {
         if (ok) {
           const copyText = $('convCopyNumText');
           const original = copyText.textContent;
@@ -2810,6 +3577,9 @@
       } else if (convActiveOption === 'USDT') {
         tipoTasa = 'USDT P2P';
         simbolo = '₮';
+      } else if (convActiveOption === 'PROMEDIO') {
+        tipoTasa = 'Tasa Promedio (BCV + USDT)';
+        simbolo = '$';
       } else if (convActiveOption === 'PROPIA') {
         tipoTasa = 'Tasa Personalizada';
         simbolo = '$';
@@ -2944,6 +3714,10 @@
       const historial = obtenerHistorial();
       const item = historial.find(h => h.id === id);
       if (!item) return;
+
+      if (typeof switchMainTab === 'function') {
+        switchMainTab('calc');
+      }
 
       // Cambiar a la pestaña correspondiente
       convActiveOption = item.opcion || 'DOLAR';
@@ -3332,6 +4106,22 @@
       if (rateEuroEl) rateEuroEl.textContent = heroRateEuro > 0 ? fmtBs(heroRateEuro) : '---';
       if (rateUsdtEl) rateUsdtEl.textContent = globalTasaUsdtP2P > 0 ? fmtBs(globalTasaUsdtP2P) : '---';
 
+      // Actualizar Barra Compacta de Tasas (Herramientas e Historial)
+      const promRateHero = (heroRateDolar > 0 && globalTasaUsdtP2P > 0) ? ((heroRateDolar + globalTasaUsdtP2P) / 2) : heroRateDolar;
+      const cUsd = $('compactRateUsd');
+      const cEur = $('compactRateEur');
+      const cProm = $('compactRateProm');
+      const cUsdt = $('compactRateUsdt');
+      const cBadge = $('compactRateNewBadge');
+      if (cUsd) cUsd.textContent = heroRateDolar > 0 ? heroRateDolar.toFixed(2).replace('.', ',') : '--';
+      if (cEur) cEur.textContent = heroRateEuro > 0 ? heroRateEuro.toFixed(2).replace('.', ',') : '--';
+      if (cProm) cProm.textContent = promRateHero > 0 ? promRateHero.toFixed(2).replace('.', ',') : '--';
+      if (cUsdt) cUsdt.textContent = globalTasaUsdtP2P > 0 ? globalTasaUsdtP2P.toFixed(2).replace('.', ',') : '--';
+      if (cBadge) {
+        if (esNueva) cBadge.classList.remove('hidden');
+        else cBadge.classList.add('hidden');
+      }
+
       if (permanentSpreadEl) {
         if (heroRateDolar > 0 && globalTasaUsdtP2P > 0) {
           const diffRaw = globalTasaUsdtP2P - heroRateDolar;
@@ -3387,6 +4177,9 @@
       updateConversorUI();
       if (typeof actualizarModuloProyeccion === 'function') {
         actualizarModuloProyeccion();
+      }
+      if (typeof recalcularHerramientasV19 === 'function') {
+        recalcularHerramientasV19();
       }
     }
 
@@ -4045,8 +4838,10 @@
         tasaBase = globalTasaBcvEUR > 0 ? globalTasaBcvEUR : globalTasaBCV;
       } else if (convActiveOption === 'USDT') {
         tasaBase = globalTasaUsdtP2P > 0 ? globalTasaUsdtP2P : globalTasaBCV;
-      } else if (convActiveOption === 'PROPIA' && convTasaPropia > 0 && !convUsandoHistorico) {
-        tasaBase = convTasaPropia;
+      } else if (convActiveOption === 'PROMEDIO') {
+        tasaBase = getTasaPromedio();
+      } else if (convActiveOption === 'PROPIA' && globalTasaPropia > 0 && !convUsandoHistorico) {
+        tasaBase = globalTasaPropia;
       } else {
         tasaBase = globalTasaBCV > 0 ? globalTasaBCV : 870;
       }
@@ -4442,12 +5237,1083 @@
       globalTasaPropia = tasaProyectada;
       localStorage.setItem('globalTasaPropia', globalTasaPropia);
       resetTasaHistoricaConv();
+      if (typeof switchMainTab === 'function') {
+        switchMainTab('calc');
+      }
       updateConversorUI();
       calcularConversor(lastEdited);
 
       convInputDivisa.scrollIntoView({ behavior: 'smooth', block: 'center' });
       mostrarToastRed(`Tasa proyectada (${fmtBs(tasaProyectada)}) cargada en Tasa Personalizada`, '🔮', 3500);
     });
+
+    // ==========================================
+    // v1.9.0: NAVEGACIÓN, HUB DE 5 HERRAMIENTAS E HISTORIAL UNIFICADO
+    // ==========================================
+    let activeMainTab = 'calc'; // 'calc' | 'tools' | 'hist'
+    let activeToolKey = null;   // 'pagomovil' | 'comparador' | 'vuelto' | 'compras' | 'proyeccion'
+    let activeHistSubTab = 'rates'; // 'rates' | 'calcs'
+
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      const vCalc = $('viewConversor');
+      const vTools = $('viewHerramientas');
+      const vHist = $('viewHistorial');
+      const compactBar = $('compactRatesBar');
+
+      if (vCalc) vCalc.classList.toggle('hidden', tab !== 'calc');
+      if (vTools) vTools.classList.toggle('hidden', tab !== 'tools');
+      if (vHist) vHist.classList.toggle('hidden', tab !== 'hist');
+      if (compactBar) compactBar.classList.toggle('hidden', tab === 'calc');
+
+      const navMap = [
+        { btn: $('navTabCalcBtn'), key: 'calc' },
+        { btn: $('navTabToolsBtn'), key: 'tools' },
+        { btn: $('navTabHistBtn'), key: 'hist' }
+      ];
+
+      navMap.forEach(({ btn, key }) => {
+        if (!btn) return;
+        if (key === tab) {
+          btn.className = "valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/35 font-extrabold transition-all duration-200 text-center";
+        } else {
+          btn.className = "valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent font-semibold transition-all duration-200 text-center";
+        }
+      });
+
+      if (tab === 'hist') {
+        switchHistSubTab(activeHistSubTab);
+      } else if (tab === 'tools' && activeToolKey === 'proyeccion') {
+        requestAnimationFrame(() => {
+          if (!bcvHistoryCache['DOLAR_BCV']) {
+            cargarBcvHistory('DOLAR_BCV').then(() => actualizarModuloProyeccion());
+          } else {
+            actualizarModuloProyeccion();
+          }
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $('navTabCalcBtn')?.addEventListener('click', () => switchMainTab('calc'));
+    $('navTabToolsBtn')?.addEventListener('click', () => {
+      if (activeMainTab === 'tools' && activeToolKey !== null) {
+        closeActiveToolToHub();
+      } else {
+        switchMainTab('tools');
+      }
+    });
+    $('navTabHistBtn')?.addEventListener('click', () => switchMainTab('hist'));
+
+    function switchHistSubTab(sub) {
+      activeHistSubTab = sub;
+      const pRates = $('histSubPanelRates');
+      const pCalcs = $('histSubPanelCalcs');
+      const bRates = $('histSubTabRatesBtn');
+      const bCalcs = $('histSubTabCalcsBtn');
+
+      if (pRates) pRates.classList.toggle('hidden', sub !== 'rates');
+      if (pCalcs) pCalcs.classList.toggle('hidden', sub !== 'calcs');
+
+      const activeCls = "flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition flex items-center justify-center gap-1.5";
+      const inactiveCls = "flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5";
+      if (bRates) bRates.className = sub === 'rates' ? activeCls : inactiveCls;
+      if (bCalcs) bCalcs.className = sub === 'calcs' ? activeCls : inactiveCls;
+
+      if (sub === 'rates') {
+        requestAnimationFrame(() => {
+          expandirHistorial();
+        });
+      } else {
+        renderizarHistorial();
+      }
+    }
+
+    $('histSubTabRatesBtn')?.addEventListener('click', () => switchHistSubTab('rates'));
+    $('histSubTabCalcsBtn')?.addEventListener('click', () => switchHistSubTab('calcs'));
+
+    // Hub de Herramientas (Abrir / Volver)
+    const TOOL_TITLES = {
+      pagomovil: '📲 Datos de Pago Móvil',
+      comparador: '⚖️ Comparador de Precios',
+      vuelto: '💵 Calculadora de Vuelto Mixto',
+      compras: '🛒 Lista de Compras y Presupuesto',
+      proyeccion: '🔮 Proyección Cambiaria e Inflación'
+    };
+
+    function openToolFromHub(toolKey) {
+      activeToolKey = toolKey;
+      $('toolsHubContainer')?.classList.add('hidden');
+      $('activeToolContainer')?.classList.remove('hidden');
+
+      const titleBadge = $('activeToolBadgeTitle');
+      if (titleBadge) titleBadge.textContent = TOOL_TITLES[toolKey] || '';
+
+      const panels = {
+        pagomovil: $('toolPanelPagoMovil'),
+        comparador: $('toolPanelComparador'),
+        vuelto: $('toolPanelVuelto'),
+        compras: $('toolPanelCompras'),
+        proyeccion: $('toolPanelProyeccion')
+      };
+
+      Object.entries(panels).forEach(([k, el]) => {
+        if (el) el.classList.toggle('hidden', k !== toolKey);
+      });
+
+      if (toolKey === 'pagomovil') {
+        syncPmAmountFromCalcIfPositive();
+        renderPagoMovilUI();
+      } else if (toolKey === 'comparador') {
+        calcularComparadorPrecios();
+      } else if (toolKey === 'vuelto') {
+        calcularVueltoMixto();
+      } else if (toolKey === 'compras') {
+        renderShoppingList();
+      } else if (toolKey === 'proyeccion') {
+        requestAnimationFrame(() => {
+          if (!bcvHistoryCache['DOLAR_BCV']) {
+            cargarBcvHistory('DOLAR_BCV').then(() => actualizarModuloProyeccion());
+          } else {
+            actualizarModuloProyeccion();
+          }
+        });
+      }
+    }
+
+    function closeActiveToolToHub() {
+      activeToolKey = null;
+      $('activeToolContainer')?.classList.add('hidden');
+      $('toolsHubContainer')?.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('[data-open-tool]').forEach(card => {
+      card.addEventListener('click', () => openToolFromHub(card.dataset.openTool));
+    });
+    $('backToToolsHubBtn')?.addEventListener('click', closeActiveToolToHub);
+
+    // ==========================================
+    // HERRAMIENTA 1: GESTOR Y COMPARTIDOR DE PAGO MÓVIL (27 BANCOS SUDEBAN / BCV)
+    // ==========================================
+    const VENEZUELA_PAGO_MOVIL_BANKS = [
+      { code: '0102', name: 'Banco de Venezuela (BDV)' },
+      { code: '0134', name: 'Banesco' },
+      { code: '0105', name: 'Banco Mercantil' },
+      { code: '0108', name: 'BBVA Provincial' },
+      { code: '0172', name: 'Bancamiga' },
+      { code: '0191', name: 'Banco Nacional de Crédito (BNC)' },
+      { code: '0175', name: 'Banco Digital de los Trabajadores (BDT)' },
+      { code: '0114', name: 'Bancaribe' },
+      { code: '0163', name: 'Banco del Tesoro' },
+      { code: '0115', name: 'Banco Exterior' },
+      { code: '0174', name: 'Banplus' },
+      { code: '0151', name: 'BFC Banco Fondo Común' },
+      { code: '0138', name: 'Banco Plaza' },
+      { code: '0104', name: 'Banco Venezolano de Crédito (BVC)' },
+      { code: '0137', name: 'Banco Sofitasa' },
+      { code: '0168', name: 'Bancrecer' },
+      { code: '0169', name: 'R4 Banco Microfinanciero' },
+      { code: '0171', name: 'Banco Activo' },
+      { code: '0156', name: '100% Banco' },
+      { code: '0157', name: 'DelSur Banco Universal' },
+      { code: '0128', name: 'Banco Caroní' },
+      { code: '0177', name: 'BANFANB' },
+      { code: '0166', name: 'Banco Agrícola de Venezuela (BAV)' },
+      { code: '0146', name: 'Bangente' },
+      { code: '0178', name: 'N58 Banco Digital' },
+      { code: '0173', name: 'Banco Internacional de Desarrollo (BID)' },
+      { code: '0601', name: 'Instituto Municipal de Crédito Popular (IMCP)' }
+    ];
+
+    const PM_ACCOUNTS_KEY = 'valo_pago_movil_accounts_v1';
+    const PM_ACTIVE_ID_KEY = 'valo_pago_movil_active_id';
+    let pmIncludeAmount = false;
+
+    function populateBankSelect() {
+      const sel = $('pmBankSelect');
+      if (!sel) return;
+      sel.innerHTML = VENEZUELA_PAGO_MOVIL_BANKS.map(b =>
+        `<option value="${b.code}">${b.code} - ${b.name}</option>`
+      ).join('');
+    }
+
+    function getPmAccounts() {
+      try {
+        const raw = localStorage.getItem(PM_ACCOUNTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePmAccounts(list) {
+      localStorage.setItem(PM_ACCOUNTS_KEY, JSON.stringify(list));
+    }
+
+    function getBankNameByCode(code) {
+      const found = VENEZUELA_PAGO_MOVIL_BANKS.find(b => b.code === code);
+      return found ? found.name : 'Banco';
+    }
+
+    function getActivePmAccount() {
+      const accounts = getPmAccounts();
+      if (accounts.length === 0) return null;
+      const savedId = localStorage.getItem(PM_ACTIVE_ID_KEY);
+      const found = accounts.find(a => a.id === savedId);
+      return found || accounts[0];
+    }
+
+    function getCurrentCalcBsAmount() {
+      if (convInputBs.value.trim()) {
+        const n = limpiarNumero(convInputBs.value);
+        if (n > 0) return n;
+      }
+      if (convInputDivisa.value.trim()) {
+        const div = limpiarNumero(convInputDivisa.value);
+        const t = getTasaConvertidor();
+        if (div > 0 && t > 0) return div * t;
+      }
+      return 0;
+    }
+
+    function syncPmAmountFromCalcIfPositive() {
+      const bsCalc = getCurrentCalcBsAmount();
+      const inputAmt = $('pmCustomAmountBs');
+      if (bsCalc > 0 && inputAmt) {
+        inputAmt.value = bsCalc.toFixed(2).replace('.', ',');
+      }
+    }
+
+    function getFormattedPmOutputs(acc, includeAmt) {
+      if (!acc) return { readable: '', bankPlain: '' };
+      const cleanDoc = `${acc.docType}${String(acc.docNumber).replace(/\D/g, '')}`;
+      const readableDoc = `${acc.docType}-${String(acc.docNumber).replace(/\D/g, '')}`;
+      const cleanPhone = `${acc.phonePrefix}${String(acc.phoneNumber).replace(/\D/g, '')}`;
+      const readablePhone = `${acc.phonePrefix}-${String(acc.phoneNumber).replace(/\D/g, '')}`;
+      const bankFull = `${acc.bankCode} - ${acc.bankName || getBankNameByCode(acc.bankCode)}`;
+
+      const amtVal = limpiarNumero($('pmCustomAmountBs')?.value || '') || getCurrentCalcBsAmount();
+      const amtBankStr = amtVal > 0 ? amtVal.toFixed(2).replace('.', ',') : '';
+
+      const readableLines = [
+        `Datos de Pago Móvil`,
+        `Banco: ${bankFull}`,
+        `Cédula/RIF: ${readableDoc}`,
+        `Teléfono: ${readablePhone}`
+      ];
+      const plainLines = [
+        acc.bankCode,
+        cleanDoc,
+        cleanPhone
+      ];
+
+      if (includeAmt && amtBankStr) {
+        readableLines.push(`Monto: ${amtBankStr} Bs`);
+        plainLines.push(amtBankStr);
+      }
+
+      return {
+        readable: readableLines.join('\n'),
+        bankPlain: plainLines.join('\n')
+      };
+    }
+
+    function setPmMode(includeAmount) {
+      pmIncludeAmount = includeAmount;
+      const activeCls = "flex-1 py-2 px-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition flex items-center justify-center gap-1.5";
+      const inactiveCls = "flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5";
+
+      if ($('pmModeOnlyDataBtn')) $('pmModeOnlyDataBtn').className = !includeAmount ? activeCls : inactiveCls;
+      if ($('pmModeWithAmountBtn')) $('pmModeWithAmountBtn').className = includeAmount ? activeCls : inactiveCls;
+      if ($('quickPmModeOnlyDataBtn')) $('quickPmModeOnlyDataBtn').className = !includeAmount ? activeCls : inactiveCls;
+      if ($('quickPmModeWithAmountBtn')) $('quickPmModeWithAmountBtn').className = includeAmount ? activeCls : inactiveCls;
+
+      $('pmAmountInputWrapper')?.classList.toggle('hidden', !includeAmount);
+      updatePmPreviews();
+    }
+
+    function updatePmPreviews() {
+      const acc = getActivePmAccount();
+      const badge = $('pmActiveBankBadge');
+      const prevMain = $('pmPreviewText');
+      const prevQuick = $('quickPmPreviewText');
+
+      if (!acc) {
+        if (badge) badge.textContent = 'Sin cuenta';
+        const msg = 'Agrega una cuenta de Pago Móvil para generar el formato listo para copiar o compartir.';
+        if (prevMain) prevMain.textContent = msg;
+        if (prevQuick) prevQuick.textContent = msg;
+        return;
+      }
+
+      if (badge) badge.textContent = `${acc.bankCode} · ${acc.alias || acc.bankName}`;
+      const { readable } = getFormattedPmOutputs(acc, pmIncludeAmount);
+      if (prevMain) prevMain.textContent = readable;
+      if (prevQuick) prevQuick.textContent = readable;
+    }
+
+    function renderPagoMovilUI() {
+      const accounts = getPmAccounts();
+      const activeAcc = getActivePmAccount();
+      const hubBadge = $('hubBadgePagoMovil');
+      if (hubBadge) hubBadge.textContent = `${accounts.length} ${accounts.length === 1 ? 'cuenta' : 'cuentas'}`;
+
+      const listEl = $('pmAccountsList');
+      if (listEl) {
+        if (accounts.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-4 rounded-xl glass-segment border border-white/5 text-center text-xs text-slate-400">
+              Aún no tienes cuentas guardadas. Pulsa <strong>+ Agregar</strong> para registrar tu primer banco.
+            </div>
+          `;
+          $('pmAccountForm')?.classList.remove('hidden');
+        } else {
+          listEl.innerHTML = accounts.map(a => {
+            const isSel = activeAcc && activeAcc.id === a.id;
+            const bankName = a.bankName || getBankNameByCode(a.bankCode);
+            return `
+              <div class="pm-account-card p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${isSel ? 'bg-blue-500/15 border-blue-400/50' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'}" data-select-pm="${a.id}">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-400/30">${a.bankCode}</span>
+                    <span class="text-xs font-extrabold text-slate-100 truncate">${bankName}</span>
+                    ${a.alias ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-semibold">${a.alias}</span>` : ''}
+                  </div>
+                  <div class="text-[11px] text-slate-400 font-mono mt-1">
+                    ${a.docType}-${a.docNumber} · ${a.phonePrefix}-${a.phoneNumber}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-blue-400 text-xs" data-edit-pm="${a.id}" title="Editar">✏️</button>
+                  <button type="button" class="p-1.5 rounded-lg hover:bg-red-500/15 text-slate-400 hover:text-red-400 text-xs" data-del-pm="${a.id}" title="Eliminar">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-select-pm]').forEach(el => {
+            el.addEventListener('click', (e) => {
+              if (e.target.closest('[data-edit-pm]') || e.target.closest('[data-del-pm]')) return;
+              localStorage.setItem(PM_ACTIVE_ID_KEY, el.dataset.selectPm);
+              renderPagoMovilUI();
+            });
+          });
+
+          listEl.querySelectorAll('[data-edit-pm]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const target = accounts.find(x => x.id === btn.dataset.editPm);
+              if (!target) return;
+              $('pmEditId').value = target.id;
+              $('pmFormTitle').textContent = 'Editar cuenta de Pago Móvil';
+              $('pmBankSelect').value = target.bankCode;
+              $('pmDocType').value = target.docType;
+              $('pmDocNumber').value = target.docNumber;
+              $('pmPhonePrefix').value = target.phonePrefix;
+              $('pmPhoneNumber').value = target.phoneNumber;
+              $('pmAliasInput').value = target.alias || '';
+              $('pmAccountForm')?.classList.remove('hidden');
+            });
+          });
+
+          listEl.querySelectorAll('[data-del-pm]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const updated = accounts.filter(x => x.id !== btn.dataset.delPm);
+              savePmAccounts(updated);
+              renderPagoMovilUI();
+            });
+          });
+        }
+      }
+
+      // Renderizar selector en Modal Rápido
+      const quickSel = $('quickPmAccountsSelector');
+      const quickActions = $('quickPmActionsArea');
+      if (quickSel) {
+        if (accounts.length === 0) {
+          quickSel.innerHTML = `
+            <div class="p-4 rounded-2xl glass-segment border border-white/10 text-center space-y-2">
+              <p class="text-xs font-bold text-slate-200">Aún no has registrado tus datos de Pago Móvil</p>
+              <p class="text-[11px] text-slate-400">Registra tus bancos una sola vez para compartirlos en segundos.</p>
+            </div>
+          `;
+          quickActions?.classList.add('hidden');
+        } else {
+          quickActions?.classList.remove('hidden');
+          quickSel.innerHTML = `
+            <label class="block text-[11px] font-bold text-slate-400 mb-1">Selecciona el banco a utilizar:</label>
+            <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              ${accounts.map(a => {
+                const isSel = activeAcc && activeAcc.id === a.id;
+                const bankName = a.bankName || getBankNameByCode(a.bankCode);
+                return `
+                  <button type="button" data-quick-pm="${a.id}" class="w-full p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2 ${isSel ? 'bg-blue-500/20 border-blue-400/50 text-slate-100' : 'glass-input border-white/10 text-slate-300'}">
+                    <div class="min-w-0 truncate text-xs font-bold">
+                      <span class="font-mono text-blue-400 mr-1">${a.bankCode}</span> ${bankName} ${a.alias ? `(${a.alias})` : ''}
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400 shrink-0">${a.phonePrefix}-${a.phoneNumber}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+          quickSel.querySelectorAll('[data-quick-pm]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              localStorage.setItem(PM_ACTIVE_ID_KEY, btn.dataset.quickPm);
+              renderPagoMovilUI();
+            });
+          });
+        }
+      }
+
+      updatePmPreviews();
+    }
+
+    $('pmToggleNewFormBtn')?.addEventListener('click', () => {
+      $('pmEditId').value = '';
+      $('pmFormTitle').textContent = 'Nueva cuenta de Pago Móvil';
+      $('pmDocNumber').value = '';
+      $('pmPhoneNumber').value = '';
+      $('pmAliasInput').value = '';
+      $('pmAccountForm')?.classList.toggle('hidden');
+    });
+    $('pmCancelFormBtn')?.addEventListener('click', () => $('pmAccountForm')?.classList.add('hidden'));
+
+    $('pmAccountForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bankCode = $('pmBankSelect').value;
+      const bankName = getBankNameByCode(bankCode);
+      const docType = $('pmDocType').value;
+      const docNumber = $('pmDocNumber').value.replace(/\D/g, '');
+      const phonePrefix = $('pmPhonePrefix').value;
+      const phoneNumber = $('pmPhoneNumber').value.replace(/\D/g, '');
+      const alias = $('pmAliasInput').value.trim();
+
+      if (docNumber.length < 5) {
+        mostrarGeneralToast('⚠️ Ingresa un número de Cédula o RIF válido.');
+        return;
+      }
+      if (phoneNumber.length !== 7) {
+        mostrarGeneralToast('⚠️ El número de teléfono debe tener 7 dígitos después de la operadora.');
+        return;
+      }
+
+      const accounts = getPmAccounts();
+      const editId = $('pmEditId').value;
+      if (editId) {
+        const idx = accounts.findIndex(a => a.id === editId);
+        if (idx !== -1) {
+          accounts[idx] = { ...accounts[idx], bankCode, bankName, docType, docNumber, phonePrefix, phoneNumber, alias };
+          localStorage.setItem(PM_ACTIVE_ID_KEY, editId);
+        }
+      } else {
+        const newId = 'pm_' + Date.now();
+        accounts.push({ id: newId, bankCode, bankName, docType, docNumber, phonePrefix, phoneNumber, alias });
+        localStorage.setItem(PM_ACTIVE_ID_KEY, newId);
+      }
+
+      savePmAccounts(accounts);
+      $('pmAccountForm')?.classList.add('hidden');
+      renderPagoMovilUI();
+      mostrarGeneralToast('✅ Cuenta de Pago Móvil guardada.');
+    });
+
+    $('pmModeOnlyDataBtn')?.addEventListener('click', () => setPmMode(false));
+    $('pmModeWithAmountBtn')?.addEventListener('click', () => {
+      syncPmAmountFromCalcIfPositive();
+      setPmMode(true);
+    });
+    $('quickPmModeOnlyDataBtn')?.addEventListener('click', () => setPmMode(false));
+    $('quickPmModeWithAmountBtn')?.addEventListener('click', () => {
+      syncPmAmountFromCalcIfPositive();
+      setPmMode(true);
+    });
+    $('pmPullCalcAmountBtn')?.addEventListener('click', () => {
+      syncPmAmountFromCalcIfPositive();
+      updatePmPreviews();
+    });
+    $('pmCustomAmountBs')?.addEventListener('input', updatePmPreviews);
+
+    async function handlePmCopyBank() {
+      const acc = getActivePmAccount();
+      if (!acc) {
+        mostrarGeneralToast('⚠️ Agrega primero una cuenta de Pago Móvil.');
+        return;
+      }
+      const { bankPlain } = getFormattedPmOutputs(acc, pmIncludeAmount);
+      const ok = await copiarAlPortapapeles(bankPlain);
+      if (ok) mostrarGeneralToast('📋 Datos copiados listos para pegar en tu App Bancaria.');
+    }
+
+    async function handlePmShareReadable() {
+      const acc = getActivePmAccount();
+      if (!acc) {
+        mostrarGeneralToast('⚠️ Agrega primero una cuenta de Pago Móvil.');
+        return;
+      }
+      const { readable } = getFormattedPmOutputs(acc, pmIncludeAmount);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Datos de Pago Móvil', text: readable });
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      const ok = await copiarAlPortapapeles(readable);
+      if (ok) mostrarGeneralToast('📋 Mensaje de Pago Móvil copiado al portapapeles.');
+    }
+
+    $('pmCopyBankFormatBtn')?.addEventListener('click', handlePmCopyBank);
+    $('quickPmCopyBankBtn')?.addEventListener('click', handlePmCopyBank);
+    $('pmShareReadableBtn')?.addEventListener('click', handlePmShareReadable);
+    $('quickPmShareBtn')?.addEventListener('click', handlePmShareReadable);
+
+    // Abrir Modal Rápido desde Calculadora
+    $('openQuickPagoMovilBtn')?.addEventListener('click', () => {
+      const bsCalc = getCurrentCalcBsAmount();
+      if (bsCalc > 0) {
+        if ($('pmCustomAmountBs')) $('pmCustomAmountBs').value = bsCalc.toFixed(2).replace('.', ',');
+        setPmMode(true);
+      } else {
+        setPmMode(false);
+      }
+      renderPagoMovilUI();
+      const modal = $('quickPagoMovilModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    });
+
+    $('closeQuickPagoMovilModalBtn')?.addEventListener('click', () => {
+      const modal = $('quickPagoMovilModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    $('quickPmGoManageBtn')?.addEventListener('click', () => {
+      const modal = $('quickPagoMovilModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      switchMainTab('tools');
+      openToolFromHub('pagomovil');
+      if (getPmAccounts().length === 0) {
+        $('pmAccountForm')?.classList.remove('hidden');
+      }
+    });
+
+    // ==========================================
+    // HERRAMIENTA 2: COMPARADOR DE PRECIOS (DIVISAS VS BCV / EURO / BS)
+    // ==========================================
+    let compModeB = 'USD_BCV'; // 'USD_BCV' | 'EUR_BCV' | 'BS_DIRECTO'
+
+    document.querySelectorAll('.comp-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        compModeB = btn.dataset.compMode;
+        document.querySelectorAll('.comp-mode-btn').forEach(b => {
+          if (b.dataset.compMode === compModeB) {
+            b.className = "comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition";
+          } else {
+            b.className = "comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+          }
+        });
+        const sym = $('compOfertaBSymbol');
+        if (sym) sym.textContent = compModeB === 'EUR_BCV' ? '€' : (compModeB === 'BS_DIRECTO' ? 'Bs' : '$');
+        calcularComparadorPrecios();
+      });
+    });
+
+    function calcularComparadorPrecios() {
+      const valA = limpiarNumero($('compOfertaAInput')?.value || '');
+      const valB = limpiarNumero($('compOfertaBInput')?.value || '');
+      const usdBcv = getActiveBcvUsdRate();
+      const eurBcv = getActiveBcvEurRate();
+      const usdtRate = globalTasaUsdtP2P > 0 ? globalTasaUsdtP2P : usdBcv;
+
+      let bsB = 0;
+      if (compModeB === 'USD_BCV') bsB = valB * usdBcv;
+      else if (compModeB === 'EUR_BCV') bsB = valB * eurBcv;
+      else bsB = valB;
+
+      const subInfo = $('compOfertaBSubInfo');
+      if (subInfo) {
+        subInfo.textContent = `Total a desembolsar en banco: ${fmtBs(bsB, 2)}`;
+      }
+
+      const realUsdtB = usdtRate > 0 ? (bsB / usdtRate) : 0;
+      if ($('compRealUsdtCostB')) {
+        $('compRealUsdtCostB').textContent = `$${realUsdtB.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      // Breakeven cuando hay Oferta A
+      const breakEl = $('compBreakevenText');
+      if (breakEl) {
+        if (valA > 0 && usdtRate > 0) {
+          const maxBs = valA * usdtRate;
+          if (compModeB === 'USD_BCV' && usdBcv > 0) {
+            breakEl.textContent = `Máx. $${(maxBs / usdBcv).toFixed(2).replace('.', ',')} BCV`;
+          } else if (compModeB === 'EUR_BCV' && eurBcv > 0) {
+            breakEl.textContent = `Máx. €${(maxBs / eurBcv).toFixed(2).replace('.', ',')} BCV`;
+          } else {
+            breakEl.textContent = `Máx. ${fmtBs(maxBs, 2)}`;
+          }
+        } else {
+          breakEl.textContent = '--';
+        }
+      }
+
+      const badge = $('compVerdictBadge');
+      const title = $('compVerdictTitle');
+      const sub = $('compVerdictSubtitle');
+      const savingsEl = $('compNetSavings');
+
+      if (valA <= 0 || valB <= 0 || usdtRate <= 0) {
+        if (badge) { badge.textContent = 'Esperando montos'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300'; }
+        if (title) title.textContent = 'Ingresa ambas ofertas para comparar';
+        if (sub) sub.textContent = 'Calcularemos el costo real al valor de reposición USDT P2P.';
+        if (savingsEl) savingsEl.textContent = '$0,00 (0%)';
+        return;
+      }
+
+      const diffUsd = Math.abs(valA - realUsdtB);
+      const diffBs = diffUsd * usdtRate;
+      const maxCost = Math.max(valA, realUsdtB);
+      const pct = maxCost > 0 ? ((diffUsd / maxCost) * 100) : 0;
+
+      if (savingsEl) {
+        savingsEl.textContent = `$${diffUsd.toFixed(2).replace('.', ',')} (${pct.toFixed(1)}%)`;
+      }
+
+      if (Math.abs(valA - realUsdtB) < 0.02) {
+        if (badge) { badge.textContent = '⚖️ Empate Técnico'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30'; }
+        if (title) title.textContent = 'Ambas ofertas cuestan prácticamente lo mismo';
+        if (sub) sub.textContent = 'Elige la opción que te resulte más cómoda de pagar.';
+      } else if (realUsdtB < valA) {
+        if (badge) { badge.textContent = '🏛️ Conviene Oferta B (Pagar en Bs)'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/25 text-blue-300 border border-blue-400/40'; }
+        if (title) title.textContent = `Ahorras $${diffUsd.toFixed(2).replace('.', ',')} pagando en Bolívares`;
+        if (sub) sub.textContent = `Equivale a ahorrar ${fmtBs(diffBs, 2)} (${pct.toFixed(1)}% menos que pagar $${valA.toFixed(2)} en divisas).`;
+      } else {
+        if (badge) { badge.textContent = '💵 Conviene Oferta A (Pagar en Divisas)'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'; }
+        if (title) title.textContent = `Ahorras $${diffUsd.toFixed(2).replace('.', ',')} pagando en Divisas / USDT`;
+        if (sub) sub.textContent = `Pagar la Oferta B equivale realmente a $${realUsdtB.toFixed(2).replace('.', ',')} (${fmtBs(diffBs, 2)} más caro).`;
+      }
+    }
+
+    $('compOfertaAInput')?.addEventListener('input', calcularComparadorPrecios);
+    $('compOfertaBInput')?.addEventListener('input', calcularComparadorPrecios);
+    $('compClearBtn')?.addEventListener('click', () => {
+      if ($('compOfertaAInput')) $('compOfertaAInput').value = '';
+      if ($('compOfertaBInput')) $('compOfertaBInput').value = '';
+      calcularComparadorPrecios();
+    });
+    $('compCopySummaryBtn')?.addEventListener('click', async () => {
+      const title = $('compVerdictTitle')?.textContent || '';
+      const sub = $('compVerdictSubtitle')?.textContent || '';
+      const ok = await copiarAlPortapapeles(`Comparativa de Precios (Valo)\n${title}\n${sub}`);
+      if (ok) mostrarGeneralToast('📋 Resumen de comparativa copiado.');
+    });
+
+    // ==========================================
+    // HERRAMIENTA 3: CALCULADORA DE VUELTO MIXTO
+    // ==========================================
+    let vueltoRateMode = 'DOLAR'; // 'DOLAR' | 'PROMEDIO' | 'USDT'
+    let vueltoLastEdited = 'USD';
+
+    function getVueltoRate() {
+      if (vueltoRateMode === 'PROMEDIO') return getTasaPromedio();
+      if (vueltoRateMode === 'USDT') return globalTasaUsdtP2P;
+      return getActiveBcvUsdRate();
+    }
+
+    document.querySelectorAll('.vuelto-rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        vueltoRateMode = btn.dataset.vueltoRate;
+        document.querySelectorAll('.vuelto-rate-btn').forEach(b => {
+          if (b.dataset.vueltoRate === vueltoRateMode) {
+            b.className = "vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition";
+          } else {
+            b.className = "vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+          }
+        });
+        calcularVueltoMixto(vueltoLastEdited);
+      });
+    });
+
+    function calcularVueltoMixto(source = vueltoLastEdited) {
+      vueltoLastEdited = source;
+      const tasa = getVueltoRate();
+      if (tasa <= 0) return;
+
+      const inpTotalUsd = $('vueltoTotalUsd');
+      const inpTotalBs = $('vueltoTotalBs');
+      let cuentaUsd = 0;
+
+      if (source === 'USD') {
+        cuentaUsd = limpiarNumero(inpTotalUsd?.value || '');
+        if (inpTotalBs) inpTotalBs.value = cuentaUsd > 0 ? (cuentaUsd * tasa).toFixed(2).replace('.', ',') : '';
+      } else {
+        const cuentaBs = limpiarNumero(inpTotalBs?.value || '');
+        cuentaUsd = cuentaBs / tasa;
+        if (inpTotalUsd) inpTotalUsd.value = cuentaBs > 0 ? cuentaUsd.toFixed(2) : '';
+      }
+
+      const recibidoUsd = limpiarNumero($('vueltoRecibidoUsd')?.value || '');
+      const recibidoBs = limpiarNumero($('vueltoRecibidoBs')?.value || '');
+      const totalRecibidoEquivUsd = recibidoUsd + (recibidoBs / tasa);
+      const diffUsd = totalRecibidoEquivUsd - cuentaUsd;
+
+      const lbl = $('vueltoStatusLabel');
+      const eqUsd = $('vueltoTotalEquivUsd');
+      const eqBs = $('vueltoTotalEquivBs');
+      const restoSub = $('vueltoRestoUsdSub');
+      const restoBsEl = $('vueltoRestoBsFinal');
+
+      if (cuentaUsd <= 0 && totalRecibidoEquivUsd <= 0) {
+        if (lbl) lbl.textContent = 'Vuelto total a entregar';
+        if (eqUsd) { eqUsd.textContent = '$0,00'; eqUsd.className = 'text-2xl sm:text-3xl font-black text-emerald-400 font-mono'; }
+        if (eqBs) eqBs.textContent = 'Equivalente a Bs 0,00';
+        if (restoSub) restoSub.textContent = '($0,00 restantes)';
+        if (restoBsEl) restoBsEl.textContent = 'Bs 0,00';
+        return;
+      }
+
+      if (diffUsd < -0.004) {
+        const faltaUsd = Math.abs(diffUsd);
+        const faltaBs = faltaUsd * tasa;
+        if (lbl) lbl.textContent = '⚠️ Falta por cobrar al cliente';
+        if (eqUsd) { eqUsd.textContent = `-$${faltaUsd.toFixed(2).replace('.', ',')}`; eqUsd.className = 'text-2xl sm:text-3xl font-black text-rose-400 font-mono'; }
+        if (eqBs) eqBs.textContent = `Faltan ${fmtBs(faltaBs, 2)}`;
+        if (restoSub) restoSub.textContent = '(Pago incompleto)';
+        if (restoBsEl) restoBsEl.textContent = 'Bs 0,00';
+        return;
+      }
+
+      const vueltoUsd = Math.max(0, diffUsd);
+      const vueltoBs = vueltoUsd * tasa;
+      if (lbl) lbl.textContent = 'Vuelto total a entregar';
+      if (eqUsd) { eqUsd.textContent = `$${vueltoUsd.toFixed(2).replace('.', ',')}`; eqUsd.className = 'text-2xl sm:text-3xl font-black text-emerald-400 font-mono'; }
+      if (eqBs) eqBs.textContent = `Equivalente a ${fmtBs(vueltoBs, 2)}`;
+
+      const entregaEfectivoUsd = limpiarNumero($('vueltoEntregaUsdInput')?.value || '');
+      const restoUsd = vueltoUsd - entregaEfectivoUsd;
+
+      if (restoUsd < -0.004) {
+        if (restoSub) restoSub.textContent = `⚠️ Excedes el vuelto por $${Math.abs(restoUsd).toFixed(2)}`;
+        if (restoBsEl) restoBsEl.textContent = 'Bs 0,00';
+      } else {
+        const restoPosUsd = Math.max(0, restoUsd);
+        const restoPosBs = restoPosUsd * tasa;
+        if (restoSub) restoSub.textContent = `($${restoPosUsd.toFixed(2).replace('.', ',')} en Bs a ${fmtBs(tasa, 2)})`;
+        if (restoBsEl) restoBsEl.textContent = fmtBs(restoPosBs, 2);
+      }
+    }
+
+    $('vueltoTotalUsd')?.addEventListener('input', () => calcularVueltoMixto('USD'));
+    $('vueltoTotalBs')?.addEventListener('input', () => calcularVueltoMixto('BS'));
+    $('vueltoRecibidoUsd')?.addEventListener('input', () => calcularVueltoMixto(vueltoLastEdited));
+    $('vueltoRecibidoBs')?.addEventListener('input', () => calcularVueltoMixto(vueltoLastEdited));
+    $('vueltoEntregaUsdInput')?.addEventListener('input', () => calcularVueltoMixto(vueltoLastEdited));
+
+    document.querySelectorAll('.vuelto-bill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if ($('vueltoRecibidoUsd')) $('vueltoRecibidoUsd').value = btn.dataset.bill;
+        calcularVueltoMixto(vueltoLastEdited);
+      });
+    });
+    document.querySelectorAll('.vuelto-give-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if ($('vueltoEntregaUsdInput')) $('vueltoEntregaUsdInput').value = btn.dataset.giveUsd;
+        calcularVueltoMixto(vueltoLastEdited);
+      });
+    });
+    $('vueltoResetCashBtn')?.addEventListener('click', () => {
+      if ($('vueltoEntregaUsdInput')) $('vueltoEntregaUsdInput').value = '0';
+      calcularVueltoMixto(vueltoLastEdited);
+    });
+    $('vueltoClearBtn')?.addEventListener('click', () => {
+      ['vueltoTotalUsd', 'vueltoTotalBs', 'vueltoRecibidoUsd', 'vueltoRecibidoBs'].forEach(id => {
+        if ($(id)) $(id).value = '';
+      });
+      if ($('vueltoEntregaUsdInput')) $('vueltoEntregaUsdInput').value = '0';
+      calcularVueltoMixto('USD');
+    });
+    $('vueltoCopyBsBtn')?.addEventListener('click', async () => {
+      const tasa = getVueltoRate();
+      const cuentaUsd = limpiarNumero($('vueltoTotalUsd')?.value || '');
+      const recibidoUsd = limpiarNumero($('vueltoRecibidoUsd')?.value || '');
+      const recibidoBs = limpiarNumero($('vueltoRecibidoBs')?.value || '');
+      const entregaUsd = limpiarNumero($('vueltoEntregaUsdInput')?.value || '');
+      const restoUsd = (recibidoUsd + (tasa > 0 ? recibidoBs / tasa : 0) - cuentaUsd) - entregaUsd;
+      if (restoUsd <= 0 || tasa <= 0) {
+        mostrarGeneralToast('⚠️ No hay monto en Bs pendiente por devolver.');
+        return;
+      }
+      const limpio = (restoUsd * tasa).toFixed(2).replace('.', ',');
+      const ok = await copiarAlPortapapeles(limpio);
+      if (ok) mostrarGeneralToast(`🔢 Monto ${limpio} copiado para Pago Móvil.`);
+    });
+
+    // ==========================================
+    // HERRAMIENTA 4: LISTA DE COMPRAS Y PRESUPUESTO
+    // ==========================================
+    const SHOP_STORAGE_KEY = 'valo_shopping_list_v1';
+
+    function loadShopState() {
+      try {
+        const raw = localStorage.getItem(SHOP_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { rateMode: 'DOLAR', budget: '', items: [] };
+    }
+
+    let shopState = loadShopState();
+
+    function saveShopState() {
+      localStorage.setItem(SHOP_STORAGE_KEY, JSON.stringify(shopState));
+    }
+
+    function getShopRate() {
+      if (shopState.rateMode === 'EURO') return getActiveBcvEurRate();
+      if (shopState.rateMode === 'PROMEDIO') return getTasaPromedio();
+      if (shopState.rateMode === 'USDT') return globalTasaUsdtP2P;
+      return getActiveBcvUsdRate();
+    }
+
+    function getShopSymbol() {
+      return shopState.rateMode === 'EURO' ? '€' : '$';
+    }
+
+    function renderShoppingList() {
+      const tasa = getShopRate();
+      const sym = getShopSymbol();
+
+      document.querySelectorAll('.shop-rate-btn').forEach(b => {
+        if (b.dataset.shopRate === shopState.rateMode) {
+          b.className = "shop-rate-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition";
+        } else {
+          b.className = "shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+        }
+      });
+
+      const budgetInp = $('shopBudgetInput');
+      if (budgetInp && document.activeElement !== budgetInp) {
+        budgetInp.value = shopState.budget || '';
+      }
+
+      const hubBadge = $('hubBadgeCompras');
+      if (hubBadge) hubBadge.textContent = `${shopState.items.length} ${shopState.items.length === 1 ? 'artículo' : 'artículos'}`;
+
+      let totalDivisa = 0;
+      let totalBs = 0;
+
+      shopState.items.forEach(item => {
+        const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+        const unit = parseFloat(item.price) || 0;
+        if (item.currency === 'BS') {
+          const subBs = unit * qty;
+          totalBs += subBs;
+          totalDivisa += tasa > 0 ? (subBs / tasa) : 0;
+        } else {
+          const subDiv = unit * qty;
+          totalDivisa += subDiv;
+          totalBs += subDiv * tasa;
+        }
+      });
+
+      if ($('shopTotalBsText')) $('shopTotalBsText').textContent = fmtBs(totalBs, 2);
+      if ($('shopTotalDivisaText')) $('shopTotalDivisaText').textContent = `${sym}${totalDivisa.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      // Presupuesto
+      const budgetMax = limpiarNumero(shopState.budget || '');
+      const barWrap = $('shopBudgetBarWrap');
+      const barFill = $('shopBudgetBarFill');
+      const statusTxt = $('shopBudgetStatusText');
+
+      if (budgetMax > 0) {
+        barWrap?.classList.remove('hidden');
+        const pct = Math.min(100, (totalDivisa / budgetMax) * 100);
+        if (barFill) {
+          barFill.style.width = `${pct}%`;
+          barFill.className = totalDivisa > budgetMax
+            ? 'h-full bg-rose-500 transition-all duration-300'
+            : (pct >= 85 ? 'h-full bg-amber-400 transition-all duration-300' : 'h-full bg-emerald-400 transition-all duration-300');
+        }
+        if (statusTxt) {
+          if (totalDivisa > budgetMax) {
+            statusTxt.textContent = `⚠️ Excedido por ${sym}${(totalDivisa - budgetMax).toFixed(2).replace('.', ',')}`;
+            statusTxt.className = 'text-[10px] font-extrabold text-rose-400';
+          } else {
+            statusTxt.textContent = `Disponible: ${sym}${(budgetMax - totalDivisa).toFixed(2).replace('.', ',')}`;
+            statusTxt.className = 'text-[10px] font-extrabold text-emerald-400';
+          }
+        }
+      } else {
+        barWrap?.classList.add('hidden');
+        if (statusTxt) {
+          statusTxt.textContent = 'Sin límite';
+          statusTxt.className = 'text-[10px] font-bold text-slate-400';
+        }
+      }
+
+      const listContainer = $('shopItemsContainer');
+      if (!listContainer) return;
+
+      if (shopState.items.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-8 text-center text-xs text-slate-500">
+            <span class="text-2xl block mb-1">🛒</span>
+            <p class="font-semibold text-slate-400">Tu lista de compras está vacía</p>
+            <p class="text-[11px] mt-0.5">Agrega productos en dólares o bolívares para calcular tu cuenta en vivo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = shopState.items.map((item, idx) => {
+        const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+        const unit = parseFloat(item.price) || 0;
+        const subDiv = item.currency === 'BS' ? (tasa > 0 ? (unit * qty) / tasa : 0) : (unit * qty);
+        const subBs = item.currency === 'BS' ? (unit * qty) : (unit * qty * tasa);
+        const title = item.name || `Artículo #${idx + 1}`;
+        return `
+          <div class="shopping-item-card p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2 text-xs ${item.done ? 'opacity-60' : ''}">
+            <button type="button" data-shop-toggle="${item.id}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${item.done ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-black' : 'border-slate-600 text-transparent'}">✓</button>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-slate-200 truncate ${item.done ? 'line-through' : ''}">${title}</p>
+              <p class="text-[10px] text-slate-400 font-mono">${sym}${subDiv.toFixed(2).replace('.', ',')} · ${fmtBs(subBs, 2)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-shop-dec="${item.id}" class="w-6 h-6 rounded-lg glass-input font-bold text-slate-300">−</button>
+              <span class="w-6 text-center font-extrabold font-mono text-slate-200">${qty}</span>
+              <button type="button" data-shop-inc="${item.id}" class="w-6 h-6 rounded-lg glass-input font-bold text-slate-300">+</button>
+              <button type="button" data-shop-del="${item.id}" class="w-6 h-6 rounded-lg text-slate-500 hover:text-red-400 ml-0.5">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listContainer.querySelectorAll('[data-shop-toggle]').forEach(b => {
+        b.addEventListener('click', () => {
+          const it = shopState.items.find(x => x.id === b.dataset.shopToggle);
+          if (it) { it.done = !it.done; saveShopState(); renderShoppingList(); }
+        });
+      });
+      listContainer.querySelectorAll('[data-shop-inc]').forEach(b => {
+        b.addEventListener('click', () => {
+          const it = shopState.items.find(x => x.id === b.dataset.shopInc);
+          if (it) { it.qty = (parseInt(it.qty, 10) || 1) + 1; saveShopState(); renderShoppingList(); }
+        });
+      });
+      listContainer.querySelectorAll('[data-shop-dec]').forEach(b => {
+        b.addEventListener('click', () => {
+          const it = shopState.items.find(x => x.id === b.dataset.shopDec);
+          if (it && it.qty > 1) { it.qty -= 1; saveShopState(); renderShoppingList(); }
+        });
+      });
+      listContainer.querySelectorAll('[data-shop-del]').forEach(b => {
+        b.addEventListener('click', () => {
+          shopState.items = shopState.items.filter(x => x.id !== b.dataset.shopDel);
+          saveShopState();
+          renderShoppingList();
+        });
+      });
+    }
+
+    document.querySelectorAll('.shop-rate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        shopState.rateMode = btn.dataset.shopRate;
+        saveShopState();
+        renderShoppingList();
+      });
+    });
+
+    $('shopBudgetInput')?.addEventListener('input', (e) => {
+      shopState.budget = e.target.value;
+      saveShopState();
+      renderShoppingList();
+    });
+
+    $('shopAddItemForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const price = limpiarNumero($('shopItemPrice')?.value || '');
+      if (price <= 0) {
+        mostrarGeneralToast('⚠️ Ingresa un precio mayor a 0.');
+        return;
+      }
+      const name = ($('shopItemName')?.value || '').trim();
+      const currency = $('shopItemCurrency')?.value || 'DIVISA';
+      const qty = Math.max(1, parseInt($('shopItemQty')?.value, 10) || 1);
+
+      shopState.items.push({
+        id: 'it_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        price,
+        currency,
+        qty,
+        done: false
+      });
+      saveShopState();
+      if ($('shopItemName')) $('shopItemName').value = '';
+      if ($('shopItemPrice')) $('shopItemPrice').value = '';
+      if ($('shopItemQty')) $('shopItemQty').value = '1';
+      renderShoppingList();
+    });
+
+    $('shopCopyBsBtn')?.addEventListener('click', async () => {
+      const tasa = getShopRate();
+      let totalBs = 0;
+      shopState.items.forEach(it => {
+        const q = Math.max(1, parseInt(it.qty, 10) || 1);
+        totalBs += it.currency === 'BS' ? (it.price * q) : (it.price * q * tasa);
+      });
+      if (totalBs <= 0) return;
+      const limpio = totalBs.toFixed(2).replace('.', ',');
+      const ok = await copiarAlPortapapeles(limpio);
+      if (ok) mostrarGeneralToast(`🔢 Total ${limpio} copiado en formato bancario.`);
+    });
+
+    $('shopCopyListBtn')?.addEventListener('click', async () => {
+      if (shopState.items.length === 0) return;
+      const tasa = getShopRate();
+      const sym = getShopSymbol();
+      let totalDiv = 0;
+      let totalBs = 0;
+      const lines = shopState.items.map((it, i) => {
+        const q = Math.max(1, parseInt(it.qty, 10) || 1);
+        const sDiv = it.currency === 'BS' ? (tasa > 0 ? (it.price * q) / tasa : 0) : (it.price * q);
+        const sBs = it.currency === 'BS' ? (it.price * q) : (it.price * q * tasa);
+        totalDiv += sDiv;
+        totalBs += sBs;
+        return `• ${it.name || `Artículo #${i + 1}`} (x${q}): ${sym}${sDiv.toFixed(2).replace('.', ',')} (${fmtBs(sBs, 2)})`;
+      });
+      const summary = `Lista de Compras (Valo)\n${lines.join('\n')}\nTotal: ${sym}${totalDiv.toFixed(2).replace('.', ',')} | ${fmtBs(totalBs, 2)}`;
+      const ok = await copiarAlPortapapeles(summary);
+      if (ok) mostrarGeneralToast('📋 Lista de compras copiada.');
+    });
+
+    $('shopClearAllBtn')?.addEventListener('click', () => {
+      if (shopState.items.length === 0) return;
+      if (confirm('¿Deseas vaciar todos los artículos de la lista?')) {
+        shopState.items = [];
+        saveShopState();
+        renderShoppingList();
+      }
+    });
+
+    function recalcularHerramientasV19() {
+      calcularComparadorPrecios();
+      calcularVueltoMixto(vueltoLastEdited);
+      renderShoppingList();
+      updatePmPreviews();
+    }
+
+    populateBankSelect();
+    renderPagoMovilUI();
+    renderShoppingList();
 
     // ==========================================
     // INICIALIZACIÓN APP & MOBILE

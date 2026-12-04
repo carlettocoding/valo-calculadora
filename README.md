@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versión-v1.8.1-blue?style=for-the-badge&logo=semver" alt="Version">
+  <img src="https://img.shields.io/badge/Versión-v1.9.0-blue?style=for-the-badge&logo=semver" alt="Version">
   <img src="https://img.shields.io/badge/PWA-Soportado-brightgreen?style=for-the-badge&logo=progressive-web-apps" alt="PWA">
   <img src="https://img.shields.io/badge/Offline-100%25_Autónomo-success?style=for-the-badge" alt="Offline Ready">
 </p>
@@ -14,6 +14,11 @@
 
 ## ✨ Características Principales
 
+*   **🧭 Navegación Modular de 3 Vistas (v1.9.0)**: Dock flotante inferior en smartphones y pestañas superiores en escritorio (*Calculadora*, *Herramientas* e *Historial*), acompañado de una barra compacta de tasas en vivo de una sola línea en las vistas secundarias.
+*   **⚖️ Tasa Promedio Directa (v1.9.0)**: Nueva opción `⚖️ Promedio` en la calculadora que computa automáticamente la media exacta entre el **Dólar BCV** y **USDT P2P**, adaptando la botonera de 5 tasas para máxima comodidad táctil en móviles.
+*   **📲 Gestor y Compartidor de Pago Móvil (v1.9.0)**: Registro local multi-cuenta con catálogo completo de los **27 bancos venezolanos afiliados** (código oficial `01XX` + nombre, diferenciando `0102` BDV y `0175` BDT), selector entre *Solo mis datos* (en líneas claramente separadas para banco, cédula/RIF y teléfono) y *Datos + Monto*, copiado plano para apps bancarias y envío directo por WhatsApp/Web Share.
+*   **🛠️ Centro de 5 Herramientas Financieras (v1.9.0)**: Hub en cuadrícula con vistas dedicadas para *Datos de Pago Móvil*, *Comparador de Precios (Divisas vs Dólar/Euro BCV)*, *Calculadora de Vuelto Mixto ($ + Bs)*, *Lista de Compras y Presupuesto* y *Proyección Cambiaria e Inflación*.
+*   **📊 Pestaña de Historial Unificada (v1.9.0)**: Integra en un solo lugar las sub-pestañas *Tasas Históricas* (curva SVG y filtro Mes a Mes) y *Mis Cálculos* (con botón `↩️ Cargar` que regresa automáticamente a la Calculadora).
 *   **📅 Filtro Mes a Mes en Tendencia Histórica (v1.8.1)**: Botón amplio y desplegable interactivo con selector de año y mes específico para analizar la evolución cambiaria con métricas de inicio, cierre y variación porcentual neta.
 *   **🔮 Base de Análisis Configurable en Proyección (v1.8.1)**: Selector de base histórica (30d, 60d, 90d, 180d, 1a) activo de forma dinámica e inteligente al seleccionar el Ritmo Real BCV.
 *   **☀️ Modo Claro en Historial de Cálculos (v1.8.1)**: Rediseño con fondos blancos puros, bordes claros (`#cbd5e1`), tipografía de alto contraste (`#1e293b`) y botones de acción perfectamente visibles.
@@ -28,7 +33,7 @@
 *   **🕒 Historial de Cálculos Integrado**: Sección desplegable que registra cronológicamente cada conversión efectuada (`localStorage`), detallando fecha/hora, divisa, tipo de tasa aplicada, monto de entrada y total resultante, con botones de un toque para copiar montos formateados a 2 decimales para bancos o recargar los valores en los campos de la calculadora.
 *   **🏦 Copiado Bancario Estricto a 2 Decimales**: El botón "Copiar número" normaliza estrictamente a dos cifras decimales con coma decimal y sin separadores de miles (ej. `162938,16`), evitando que se trasladen 3 o más decimales que multipliquen por 10 el importe en apps bancarias móviles (Pago Móvil / Transferencias).
 *   **✍️ Solución a Copiado en Tasa Personalizada y Montos Redondos**: Eliminación de bloqueos silenciosos al copiar cifras con `0,00` y reconocimiento pleno de etiquetas y símbolos para tasas personalizadas.
-*   **📶 Blindaje 100% Offline y Estilos Autónomos**: Hoja de estilos autónoma local (`styles.css`) precacheada en `sw.js` (`valo-v35`), tipografía de sistema de alta fidelidad y contrastes oscuros reforzados para erradicar la pérdida de diseño y textos ilegibles ante fallos de CDN o sesiones offline prolongadas.
+*   **📶 Blindaje 100% Offline y Estilos Autónomos**: Hoja de estilos autónoma local (`styles.css`) precacheada en la PWA, tipografía de sistema de alta fidelidad y contrastes oscuros reforzados para erradicar la pérdida de diseño y textos ilegibles ante fallos de CDN o sesiones offline prolongadas.
 *   **⚡ Modo de Prueba Offline por URL (`?test_offline=true`)**: Parámetro especial para auditar y verificar el comportamiento y renderizado completamente offline de la app directamente desde el smartphone sin apagar el Wi-Fi.
 *   **🔢 Calculadora Aritmética Integrada (+, −, ×, ÷)**: Posibilidad de escribir y resolver operaciones matemáticas directamente en los campos de entrada de Divisa y Bolívares con barra táctil de operadores rápidos especialmente diseñada para su uso en smartphones.
 *   **🏛️ Sincronización en Vivo de Tasa Emitida (Próximo Día / Lunes)**: Aviso informativo y selector unificados entre el cuadro principal y los selectores; al seleccionar `[ ✨ Nueva ]`, el cuadro principal de tasas (Hero Rates) y los diferenciales se actualizan de forma instantánea.
