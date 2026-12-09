@@ -911,16 +911,16 @@
           </div>
         </div>
 
-        <!-- Contenedor Responsivo: 2 columnas en móvil (USDT abajo) y 3 columnas en fila en ordenador -->
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 mb-2.5">
+        <!-- Contenedor Responsivo: 2x2 en móvil (igual que Valo iOS) y 4 columnas en fila en ordenador -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-2.5">
           <!-- Dólar BCV -->
           <div
             class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
-            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">
+            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
               <span>💵</span> Dólar BCV
             </div>
             <span id="convQuickRateDolar"
-              class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
               Cargando...
             </span>
           </div>
@@ -928,23 +928,36 @@
           <!-- Euro BCV -->
           <div
             class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
-            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">
+            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
               <span>💶</span> Euro BCV
             </div>
             <span id="convQuickRateEuro"
-              class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
               Cargando...
             </span>
           </div>
 
-          <!-- USDT P2P (Binance): En móvil col-span-2 para ocupar fila inferior, en PC md:col-span-1 para fila de 3 -->
+          <!-- Promedio (BCV + USDT) -->
+          <div id="cardQuickRatePromedio"
+            class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group"
+            title="Promedio exacto entre Dólar BCV y USDT P2P">
+            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
+              <span>⚖️</span> Promedio
+            </div>
+            <span id="convQuickRatePromedio"
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              Cargando...
+            </span>
+          </div>
+
+          <!-- USDT P2P -->
           <div id="cardQuickRateUsdt"
-            class="col-span-2 md:col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
-            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">
-              <span>🪙</span> USDT P2P (Binance)
+            class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
+            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
+              <span>🪙</span> USDT P2P
             </div>
             <span id="convQuickRateUsdt"
-              class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
               Cargando...
             </span>
           </div>
@@ -2265,9 +2278,10 @@
             <span
               class="text-[9px] bg-sky-500/15 text-sky-400 px-1.5 py-0.5 rounded-full border border-sky-500/30 font-bold">Actual</span>
           </div>
-          <p class="text-xs font-semibold text-sky-400/90 mb-2">Cabecera Compacta en Modo Instalado (PWA)</p>
+          <p class="text-xs font-semibold text-sky-400/90 mb-2">Tarjeta de Tasa Promedio en Panel Principal y Cabecera Compacta en PWA</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
-            <li><strong>Optimización de Espaciado Superior en PWA:</strong> Eliminado el exceso de margen superior ("frente") entre la barra de estado del teléfono y la fila del título y botones de acción cuando la app se abre desde el ícono de inicio (modo standalone), aprovechando mejor la pantalla vertical sin comprometer el área segura del dispositivo.</li>
+            <li><strong>Tarjeta de Tasa Promedio en Panel Hero:</strong> Incorporada la cuarta tarjeta dedicada <code>⚖️ Promedio</code> directamente en el módulo superior de Tasas Oficiales y de Mercado (cuadrícula simétrica 2×2 en móvil y 4 columnas en escritorio, unificada con Valo iOS), mostrando en vivo la media entre Dólar BCV y USDT P2P tanto para la tasa del día como al previsualizar la Tasa Nueva.</li>
+            <li><strong>Optimización de Espaciado Superior en PWA:</strong> Eliminado el exceso de margen superior ("frente") entre la barra de estado del teléfono y la fila del título y botones de acción cuando la app se abre desde el ícono de inicio (modo standalone), manteniendo nitidez total debajo del borde superior del sistema.</li>
           </ul>
         </div>
 
@@ -4109,18 +4123,22 @@
         }
       }
 
-      // Actualizar Panel de Tasas Rápidas
+      // Actualizar Panel de Tasas Rápidas (Dólar BCV, Euro BCV, Promedio y USDT P2P)
+      const promRateHero = (heroRateDolar > 0 && globalTasaUsdtP2P > 0)
+        ? ((heroRateDolar + globalTasaUsdtP2P) / 2)
+        : (heroRateDolar > 0 ? heroRateDolar : globalTasaUsdtP2P);
       const rateDolarEl = $('convQuickRateDolar');
       const rateEuroEl = $('convQuickRateEuro');
+      const ratePromedioEl = $('convQuickRatePromedio');
       const rateUsdtEl = $('convQuickRateUsdt');
       const permanentSpreadEl = $('convPermanentSpread');
 
       if (rateDolarEl) rateDolarEl.textContent = heroRateDolar > 0 ? fmtBs(heroRateDolar) : '---';
       if (rateEuroEl) rateEuroEl.textContent = heroRateEuro > 0 ? fmtBs(heroRateEuro) : '---';
+      if (ratePromedioEl) ratePromedioEl.textContent = promRateHero > 0 ? fmtBs(promRateHero) : '---';
       if (rateUsdtEl) rateUsdtEl.textContent = globalTasaUsdtP2P > 0 ? fmtBs(globalTasaUsdtP2P) : '---';
 
       // Actualizar Barra Compacta de Tasas (Herramientas e Historial)
-      const promRateHero = (heroRateDolar > 0 && globalTasaUsdtP2P > 0) ? ((heroRateDolar + globalTasaUsdtP2P) / 2) : heroRateDolar;
       const cUsd = $('compactRateUsd');
       const cEur = $('compactRateEur');
       const cProm = $('compactRateProm');
