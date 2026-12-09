@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versión-v1.9.0-blue?style=for-the-badge&logo=semver" alt="Version">
+  <img src="https://img.shields.io/badge/Versión-v1.9.1-blue?style=for-the-badge&logo=semver" alt="Version">
   <img src="https://img.shields.io/badge/PWA-Soportado-brightgreen?style=for-the-badge&logo=progressive-web-apps" alt="PWA">
   <img src="https://img.shields.io/badge/Offline-100%25_Autónomo-success?style=for-the-badge" alt="Offline Ready">
 </p>
@@ -14,6 +14,7 @@
 
 ## ✨ Características Principales
 
+*   **📱 Cabecera Compacta en Modo Instalado PWA (v1.9.1)**: Reducción calibrada del espaciado superior ("frente") e inferior de la fila del título y botones de acción cuando Valo se ejecuta desde el ícono de inicio del teléfono (`standalone`), maximizando el área útil sin invadir el área segura de la barra de estado.
 *   **🧭 Navegación Modular de 3 Vistas (v1.9.0)**: Dock flotante inferior en smartphones y pestañas superiores en escritorio (*Calculadora*, *Herramientas* e *Historial*), acompañado de una barra compacta de tasas en vivo de una sola línea en las vistas secundarias.
 *   **⚖️ Tasa Promedio Directa (v1.9.0)**: Nueva opción `⚖️ Promedio` en la calculadora que computa automáticamente la media exacta entre el **Dólar BCV** y **USDT P2P**, adaptando la botonera de 5 tasas para máxima comodidad táctil en móviles.
 *   **📲 Gestor y Compartidor de Pago Móvil (v1.9.0)**: Registro local multi-cuenta con catálogo completo de los **27 bancos venezolanos afiliados** (código oficial `01XX` + nombre, diferenciando `0102` BDV y `0175` BDT), selector entre *Solo mis datos* (en líneas claramente separadas para banco, cédula/RIF y teléfono) y *Datos + Monto*, copiado plano para apps bancarias y envío directo por WhatsApp/Web Share.
