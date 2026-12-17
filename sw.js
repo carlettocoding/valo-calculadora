@@ -1,8 +1,9 @@
-const CACHE_NAME = 'valo-v41';
+const CACHE_NAME = 'valo-v44';
 const ASSETS = [
   './',
   'index.html',
   'styles.css',
+  'translations.js',
   'manifest.json',
   'icon.png',
   'favicon.png'
@@ -38,6 +39,9 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || e.request.url.includes('/api/push/')) {
+    return;
+  }
   const isNavigation = e.request.mode === 'navigate' ||
     e.request.url.endsWith('index.html') ||
     e.request.url.endsWith('/valo/') ||
@@ -80,4 +84,58 @@ self.addEventListener('fetch', (e) => {
       })
     );
   }
+});
+
+self.addEventListener('push', (event) => {
+  let payload = {
+    title: '✨ Nueva Tasa BCV Publicada',
+    body: 'Toca para ver la cotización actualizada en Valo.',
+    tag: 'valo-bcv-rate',
+    url: './'
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = { ...payload, ...parsed };
+    } catch {
+      const txt = event.data.text();
+      if (txt) payload.body = txt;
+    }
+  }
+
+  const scopeBase = (self.registration && self.registration.scope) || self.location.href;
+  const iconUrl = new URL('icon.png', scopeBase).href;
+  const targetUrl = new URL(payload.url || './', scopeBase).href;
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: iconUrl,
+      badge: iconUrl,
+      tag: payload.tag,
+      renotify: true,
+      data: { url: targetUrl }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const scopeBase = (self.registration && self.registration.scope) || self.location.href;
+  const targetUrl = event.notification?.data?.url || new URL('./', scopeBase).href;
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
+      for (const client of windowClients) {
+        if ('focus' in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
+  );
 });

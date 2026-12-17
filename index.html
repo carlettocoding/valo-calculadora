@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Valo v1.9.1 - Conversor y Herramientas Cambiarias</title>
+  <title>Valo v1.10.0 - Conversor y Herramientas Cambiarias</title>
 
   <!-- Icono y PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,6 +17,9 @@
 
   <!-- Local Standalone Stylesheet (100% Offline Resilience) -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Diccionario y Motor Declarativo i18n (es / en / pt — 100% Offline) -->
+  <script src="translations.js"></script>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,6 +247,30 @@
 
     html.light .border-white\/10 {
       border-color: rgba(0, 0, 0, 0.14) !important;
+    }
+
+    html.light #pushStatusBadge.push-badge-muted {
+      background-color: #e2e8f0 !important;
+      color: #475569 !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    html.light #pushStatusBadge.push-badge-ok {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+      color: #047857 !important;
+      border-color: rgba(16, 185, 129, 0.4) !important;
+    }
+
+    html.light #pushStatusBadge.push-badge-warn {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+      color: #b45309 !important;
+      border-color: rgba(245, 158, 11, 0.45) !important;
+    }
+
+    html.light #pushTestBtn {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      color: #047857 !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
     }
 
     /* Accent overrides utilizing dynamic accent-color */
@@ -622,7 +649,7 @@
     <header id="appHeader" class="mb-4 md:mb-5 flex items-center justify-between gap-1 select-none h-10 relative">
       <button id="settingsToggleBtn" type="button" aria-label="Personalización de diseño"
         class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-blue-400 hover:scale-105 active:scale-95 transition shrink-0"
-        title="Personalizar diseño">
+        title="Personalizar diseño" data-i18n-title="header.settingsTitle" data-i18n-aria="header.settingsTitle">
         <span>🎨</span>
       </button>
       <div
@@ -631,7 +658,7 @@
           class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight cursor-pointer hover:text-blue-300 transition-colors inline-flex items-center justify-center gap-1.5 py-1 text-slate-100 truncate max-w-full">
           Valo
           <span
-            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.9.1</span>
+            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.10.0</span>
           <span id="offlineTestBadge"
             class="hidden text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40 items-center gap-1 shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>⚡ Offline
@@ -641,17 +668,17 @@
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="refreshRatesBtn" type="button" aria-label="Actualizar tasas"
           class="fixed bottom-24 right-5 z-40 w-12 h-12 md:w-9 md:h-9 rounded-full bg-slate-800/90 md:bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-blue-400 shadow-2xl md:shadow-none hover:scale-105 active:scale-95 transition flex items-center justify-center text-lg md:text-base md:relative md:bottom-auto md:right-auto md:z-auto"
-          title="Actualizar tasas ahora">
+          title="Actualizar tasas ahora" data-i18n-title="header.refreshTitle" data-i18n-aria="header.refreshTitle">
           <span id="refreshIcon" class="inline-block transition-transform duration-300">🔄</span>
         </button>
         <button id="shareAppBtn" type="button" aria-label="Compartir aplicación"
           class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-blue-400 hover:scale-105 active:scale-95 transition"
-          title="Compartir aplicación">
+          title="Compartir aplicación" data-i18n-title="header.shareTitle" data-i18n-aria="header.shareTitle">
           <i class="fa-solid fa-arrow-up-from-bracket text-sm"></i>
         </button>
         <button id="themeToggleBtn" type="button" aria-label="Cambiar tema"
           class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-800/80 border border-slate-700/80 text-slate-300 hover:text-blue-400 hover:scale-105 active:scale-95 transition"
-          title="Cambiar tema claro/oscuro">
+          title="Cambiar tema claro/oscuro" data-i18n-title="header.themeTitle" data-i18n-aria="header.themeTitle">
           <span id="themeIcon">🌙</span>
         </button>
       </div>
@@ -664,17 +691,17 @@
       <button id="navTabCalcBtn" type="button" data-tab="calc"
         class="valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/35 font-extrabold transition-all duration-200 text-center">
         <i class="fa-solid fa-calculator text-sm md:text-xs"></i>
-        <span class="text-[10px] md:text-xs whitespace-nowrap">Calculadora</span>
+        <span class="text-[10px] md:text-xs whitespace-nowrap" data-i18n="nav.calc">Calculadora</span>
       </button>
       <button id="navTabToolsBtn" type="button" data-tab="tools"
         class="valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent font-semibold transition-all duration-200 text-center">
         <i class="fa-solid fa-screwdriver-wrench text-sm md:text-xs"></i>
-        <span class="text-[10px] md:text-xs whitespace-nowrap">Herramientas</span>
+        <span class="text-[10px] md:text-xs whitespace-nowrap" data-i18n="nav.tools">Herramientas</span>
       </button>
       <button id="navTabHistBtn" type="button" data-tab="hist"
         class="valo-nav-btn flex-1 h-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent font-semibold transition-all duration-200 text-center">
         <i class="fa-solid fa-chart-line text-sm md:text-xs"></i>
-        <span class="text-[10px] md:text-xs whitespace-nowrap">Historial</span>
+        <span class="text-[10px] md:text-xs whitespace-nowrap" data-i18n="nav.hist">Historial</span>
       </button>
     </nav>
 
@@ -682,93 +709,143 @@
     <section id="settingsPanel" class="hidden glass-card rounded-2xl p-4 mb-6 shadow-2xl fade-in relative z-20">
       <div class="flex justify-between items-center mb-3">
         <h3 class="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-          🎨 Personalizar Interfaz
+          <span>🎨</span> <span data-i18n="settings.title">Personalizar Interfaz</span>
         </h3>
-        <button id="closeSettingsBtn" class="text-slate-500 hover:text-slate-300 text-xs transition">Cerrar</button>
+        <button id="closeSettingsBtn" class="text-slate-500 hover:text-slate-300 text-xs transition" data-i18n="common.close">Cerrar</button>
+      </div>
+
+      <!-- Selector de Idioma (es / en / pt) -->
+      <div class="mb-4">
+        <p class="text-[10px] text-slate-400 mb-2 font-medium flex items-center gap-1">
+          <span>🌐</span> <span data-i18n="settings.languageTitle">Idioma / Language</span>
+        </p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="window.setValoLang && window.setValoLang('es')"
+            class="lang-select-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition flex items-center justify-center gap-1"
+            data-lang="es">
+            <span>🇻🇪</span> Español
+          </button>
+          <button type="button" onclick="window.setValoLang && window.setValoLang('en')"
+            class="lang-select-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition flex items-center justify-center gap-1"
+            data-lang="en">
+            <span>🇺🇸</span> English
+          </button>
+          <button type="button" onclick="window.setValoLang && window.setValoLang('pt')"
+            class="lang-select-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition flex items-center justify-center gap-1"
+            data-lang="pt">
+            <span>🇧🇷</span> Português
+          </button>
+        </div>
       </div>
 
       <!-- Selector de Tamaño de Interfaz -->
       <div class="mb-4">
-        <p class="text-[10px] text-slate-400 mb-2 font-medium">Tamaño de la Interfaz</p>
+        <p class="text-[10px] text-slate-400 mb-2 font-medium" data-i18n="settings.uiSizeTitle">Tamaño de la Interfaz</p>
         <div class="grid grid-cols-3 gap-2">
           <button
             class="ui-size-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition flex items-center justify-center gap-1"
             data-size="size-sm">
-            <span>🔍</span> Compacto
+            <span>🔍</span> <span data-i18n="settings.sizeCompact">Compacto</span>
           </button>
           <button
             class="ui-size-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition flex items-center justify-center gap-1"
             data-size="size-md">
-            <span>📱</span> Normal
+            <span>📱</span> <span data-i18n="settings.sizeNormal">Normal</span>
           </button>
           <button
             class="ui-size-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition flex items-center justify-center gap-1"
             data-size="size-lg">
-            <span>🔍</span> Amplio
+            <span>🔍</span> <span data-i18n="settings.sizeLarge">Amplio</span>
           </button>
         </div>
       </div>
 
       <!-- Selector de Color de Acento -->
       <div class="mb-4">
-        <p class="text-[10px] text-slate-400 mb-2 font-medium">Color de Acento (Tema)</p>
+        <p class="text-[10px] text-slate-400 mb-2 font-medium" data-i18n="settings.accentTitle">Color de Acento (Tema)</p>
         <div class="grid grid-cols-5 gap-2">
           <button
             class="accent-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-white/10 hover:border-white/25 transition-all duration-200"
             data-color="blue" data-r="96" data-g="165" data-b="250">
             <span class="w-6 h-6 rounded-full bg-blue-400 shadow-lg shadow-blue-400/50 ring-2 ring-blue-300/30"></span>
-            <span class="text-[9px] text-slate-300 font-semibold">Azul</span>
+            <span class="text-[9px] text-slate-300 font-semibold" data-i18n="settings.accentBlue">Azul</span>
           </button>
           <button
             class="accent-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-white/10 hover:border-white/25 transition-all duration-200"
             data-color="emerald" data-r="52" data-g="211" data-b="153">
             <span
               class="w-6 h-6 rounded-full bg-emerald-400 shadow-lg shadow-emerald-400/50 ring-2 ring-emerald-300/30"></span>
-            <span class="text-[9px] text-slate-300 font-semibold">Verde</span>
+            <span class="text-[9px] text-slate-300 font-semibold" data-i18n="settings.accentGreen">Verde</span>
           </button>
           <button
             class="accent-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-white/10 hover:border-white/25 transition-all duration-200"
             data-color="amber" data-r="245" data-g="158" data-b="11">
             <span
               class="w-6 h-6 rounded-full bg-amber-400 shadow-lg shadow-amber-400/50 ring-2 ring-amber-300/30"></span>
-            <span class="text-[9px] text-slate-300 font-semibold">Oro</span>
+            <span class="text-[9px] text-slate-300 font-semibold" data-i18n="settings.accentGold">Oro</span>
           </button>
           <button
             class="accent-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-white/10 hover:border-white/25 transition-all duration-200"
             data-color="purple" data-r="192" data-g="132" data-b="252">
             <span
               class="w-6 h-6 rounded-full bg-purple-400 shadow-lg shadow-purple-400/50 ring-2 ring-purple-300/30"></span>
-            <span class="text-[9px] text-slate-300 font-semibold">Púrpura</span>
+            <span class="text-[9px] text-slate-300 font-semibold" data-i18n="settings.accentPurple">Púrpura</span>
           </button>
           <button
             class="accent-btn flex flex-col items-center gap-1.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border-2 border-white/10 hover:border-white/25 transition-all duration-200"
             data-color="rose" data-r="251" data-g="113" data-b="133">
             <span class="w-6 h-6 rounded-full bg-rose-400 shadow-lg shadow-rose-400/50 ring-2 ring-rose-300/30"></span>
-            <span class="text-[9px] text-slate-300 font-semibold">Coral</span>
+            <span class="text-[9px] text-slate-300 font-semibold" data-i18n="settings.accentRose">Coral</span>
           </button>
         </div>
       </div>
 
       <!-- Selector de Fondo -->
       <div>
-        <p class="text-[10px] text-slate-400 mb-2 font-medium">Estilo de Fondo Premium</p>
+        <p class="text-[10px] text-slate-400 mb-2 font-medium" data-i18n="settings.bgTitle">Estilo de Fondo Premium</p>
         <div class="grid grid-cols-3 gap-2">
           <button
             class="bg-style-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition"
             data-style="flat">
-            🌑 Simple
+            🌑 <span data-i18n="settings.bgSimple">Simple</span>
           </button>
           <button
             class="bg-style-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition"
             data-style="cosmic">
-            🌌 Aurora
+            🌌 <span data-i18n="settings.bgAurora">Aurora</span>
           </button>
           <button
             class="bg-style-btn text-[10px] font-medium bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-2.5 rounded-xl border border-white/5 transition"
             data-style="grid">
-            🌐 Rejilla
+            🌐 <span data-i18n="settings.bgGrid">Rejilla</span>
           </button>
         </div>
+      </div>
+
+      <!-- Alertas Instantáneas BCV (Web Push iOS + Android) -->
+      <div class="mt-4 pt-3.5 border-t border-white/10">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <p class="text-[10px] text-slate-300 font-semibold flex items-center gap-1.5">
+            <span>🔔</span> <span data-i18n="settings.pushTitle">Alertas Instantáneas BCV</span>
+          </p>
+          <span id="pushStatusBadge" data-i18n="settings.pushBadgeChecking"
+            class="push-badge-muted text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">
+            Verificando...
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="pushToggleBtn" type="button" data-i18n="settings.pushEnable"
+            class="flex-1 min-w-[140px] text-[11px] font-bold bg-blue-500/20 hover:bg-blue-500/20 text-blue-400 py-2 px-3 rounded-xl border border-blue-500/30 transition active:scale-95">
+            🔔 Activar alertas BCV
+          </button>
+          <button id="pushTestBtn" type="button" data-i18n="settings.pushTest"
+            class="hidden text-[11px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 py-2 px-3 rounded-xl border border-emerald-500/30 transition active:scale-95">
+            🧪 Probar alerta
+          </button>
+        </div>
+        <p id="pushHintText" data-i18n="settings.pushHintDefault" class="text-[10px] text-slate-400 mt-1.5 leading-relaxed">
+          Recibe la tasa nueva apenas el BCV la publique (iOS 16.4+ y Android).
+        </p>
       </div>
     </section>
 
@@ -789,12 +866,12 @@
         class="glass-card bg-slate-900/95 border-2 border-emerald-500/60 text-slate-100 text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
         <span class="text-base animate-bounce">🚀</span>
         <div>
-          <p class="font-extrabold text-emerald-400 text-xs">¡Nueva versión disponible!</p>
-          <p class="text-[10px] text-slate-400">Hay una actualización lista para instalar.</p>
+          <p class="font-extrabold text-emerald-400 text-xs" data-i18n="pwa.updateTitle">¡Nueva versión disponible!</p>
+          <p class="text-[10px] text-slate-400" data-i18n="pwa.updateSubtitle">Hay una actualización lista para instalar.</p>
         </div>
         <button id="updateAppBtn" type="button"
           class="ml-2 text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1.5 rounded-xl shadow-lg transition-all transform hover:scale-105 active:scale-95 shrink-0 flex items-center gap-1">
-          <span>Actualizar</span> 🔄
+          <span data-i18n="pwa.updateBtn">Actualizar</span> 🔄
         </button>
       </div>
     </div>
@@ -820,10 +897,10 @@
         <div class="flex items-center gap-3 min-w-0">
           <span class="text-2xl select-none shrink-0">📲</span>
           <div class="min-w-0">
-            <h3 class="font-extrabold text-slate-100 text-xs tracking-tight">
+            <h3 class="font-extrabold text-slate-100 text-xs tracking-tight" data-i18n="pwa.installTitle">
               Instala Valo como una APP
             </h3>
-            <p class="text-[10px] text-slate-400 mt-0.5 leading-snug truncate">
+            <p class="text-[10px] text-slate-400 mt-0.5 leading-snug truncate" data-i18n="pwa.installSubtitle">
               Acceso instantáneo sin conexión y a pantalla completa.
             </p>
           </div>
@@ -831,11 +908,13 @@
         <!-- Botonera adaptativa -->
         <div class="shrink-0">
           <button id="pwaNativeInstallBtn" type="button"
-            class="hidden text-[10px] font-extrabold bg-blue-500 hover:bg-blue-400 text-white px-3 py-1.5 rounded-xl shadow-md transition active:scale-95">
+            class="hidden text-[10px] font-extrabold bg-blue-500 hover:bg-blue-400 text-white px-3 py-1.5 rounded-xl shadow-md transition active:scale-95"
+            data-i18n="pwa.installBtn">
             Instalar App 🚀
           </button>
           <button id="pwaShowManualModalBtn" type="button"
-            class="hidden text-[10px] font-extrabold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/80 px-3 py-1.5 rounded-xl transition active:scale-95">
+            class="hidden text-[10px] font-extrabold bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/80 px-3 py-1.5 rounded-xl transition active:scale-95"
+            data-i18n="pwa.howToInstall">
             Cómo instalar
           </button>
         </div>
@@ -851,10 +930,10 @@
             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span id="syncDot" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
-        <span id="syncStatusTitle" class="text-slate-400 font-semibold">Sincronización Automática</span>
+        <span id="syncStatusTitle" class="text-slate-400 font-semibold" data-i18n="sync.autoTitle">Sincronización Automática</span>
       </div>
       <div class="text-right">
-        <span id="lastUpdateTime" class="text-[10px] text-slate-500 font-bold">Actualizando tasas...</span>
+        <span id="lastUpdateTime" class="text-[10px] text-slate-500 font-bold" data-i18n="sync.updating">Actualizando tasas...</span>
       </div>
     </section>
 
@@ -876,7 +955,7 @@
         <span class="text-slate-700">|</span>
         <div class="flex items-center gap-1.5 shrink-0">
           <span>⚖️</span>
-          <span class="text-slate-400 font-semibold">Prom:</span>
+          <span class="text-slate-400 font-semibold" data-i18n="hero.compactProm">Prom:</span>
           <span id="compactRateProm" class="font-extrabold text-blue-400 font-mono">--</span>
         </div>
         <span class="text-slate-700">|</span>
@@ -886,7 +965,7 @@
           <span id="compactRateUsdt" class="font-extrabold text-emerald-400 font-mono">--</span>
         </div>
         <span id="compactRateNewBadge"
-          class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">✨ Nueva</span>
+          class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0" data-i18n="hero.compactNew">✨ Nueva</span>
       </div>
     </section>
 
@@ -900,14 +979,14 @@
           <span
             class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-slate-400 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Tasas Oficiales y de Mercado
+            <span data-i18n="hero.title">Tasas Oficiales y de Mercado</span>
           </span>
           <div class="flex items-center gap-2 flex-wrap">
             <span id="heroRateModeBadge"
-              class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">✨
-              Tasa Nueva</span>
-            <span id="heroRateLiveText" class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">En tiempo
-              real</span>
+              class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap"
+              data-i18n="hero.newRateBadge">✨ Tasa Nueva</span>
+            <span id="heroRateLiveText" class="text-[10px] font-semibold text-slate-500 whitespace-nowrap"
+              data-i18n="hero.live">En tiempo real</span>
           </div>
         </div>
 
@@ -917,10 +996,11 @@
           <div
             class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
             <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
-              <span>💵</span> Dólar BCV
+              <span>💵</span> <span data-i18n="hero.dolarBcv">Dólar BCV</span>
             </div>
             <span id="convQuickRateDolar"
-              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200"
+              data-i18n="common.loading">
               Cargando...
             </span>
           </div>
@@ -929,10 +1009,11 @@
           <div
             class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
             <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
-              <span>💶</span> Euro BCV
+              <span>💶</span> <span data-i18n="hero.euroBcv">Euro BCV</span>
             </div>
             <span id="convQuickRateEuro"
-              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200"
+              data-i18n="common.loading">
               Cargando...
             </span>
           </div>
@@ -940,12 +1021,13 @@
           <!-- Promedio (BCV + USDT) -->
           <div id="cardQuickRatePromedio"
             class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group"
-            title="Promedio exacto entre Dólar BCV y USDT P2P">
+            title="Promedio exacto entre Dólar BCV y USDT P2P" data-i18n-title="hero.promedioTitle">
             <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
-              <span>⚖️</span> Promedio
+              <span>⚖️</span> <span data-i18n="hero.promedio">Promedio</span>
             </div>
             <span id="convQuickRatePromedio"
-              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200"
+              data-i18n="common.loading">
               Cargando...
             </span>
           </div>
@@ -954,10 +1036,11 @@
           <div id="cardQuickRateUsdt"
             class="col-span-1 flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 hover:border-blue-500/40 transition-all duration-200 shadow-inner group">
             <div class="flex items-center gap-1.5 text-xs text-slate-400 font-bold uppercase tracking-wider mb-1 whitespace-nowrap">
-              <span>🪙</span> USDT P2P
+              <span>🪙</span> <span data-i18n="hero.usdtP2p">USDT P2P</span>
             </div>
             <span id="convQuickRateUsdt"
-              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200">
+              class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight whitespace-nowrap group-hover:scale-105 transition-transform duration-200"
+              data-i18n="common.loading">
               Cargando...
             </span>
           </div>
@@ -971,10 +1054,11 @@
             <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
               <span
                 class="w-5 h-5 rounded-md bg-blue-500/25 text-blue-300 border border-blue-400/40 flex items-center justify-center font-black text-[11px] shrink-0 shadow-sm">$</span>
-              <span class="text-[11px] sm:text-xs text-slate-200 font-bold whitespace-nowrap">USD BCV vs USDT:</span>
+              <span class="text-[11px] sm:text-xs text-slate-200 font-bold whitespace-nowrap" data-i18n="hero.spreadUsd">USD BCV vs USDT:</span>
             </div>
             <div id="convPermanentSpread"
-              class="font-extrabold text-blue-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end">
+              class="font-extrabold text-blue-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end"
+              data-i18n="common.loading">
               Cargando...
             </div>
           </div>
@@ -984,10 +1068,11 @@
             <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
               <span
                 class="w-5 h-5 rounded-md bg-purple-500/25 text-purple-300 border border-purple-400/40 flex items-center justify-center font-black text-[11px] shrink-0 shadow-sm">€</span>
-              <span class="text-[11px] sm:text-xs text-slate-200 font-bold whitespace-nowrap">EUR BCV vs USDT:</span>
+              <span class="text-[11px] sm:text-xs text-slate-200 font-bold whitespace-nowrap" data-i18n="hero.spreadEur">EUR BCV vs USDT:</span>
             </div>
             <div id="convEurSpread"
-              class="font-extrabold text-purple-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end">
+              class="font-extrabold text-purple-300 text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap justify-end"
+              data-i18n="common.loading">
               Cargando...
             </div>
           </div>
@@ -999,12 +1084,12 @@
           <div id="nuevaTasaToggleRow" class="p-1.5 glass-segment rounded-2xl flex gap-1.5 border border-white/10">
             <button id="toggleTasaHoyBtn" type="button"
               class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-sm active:scale-95">
-              <span>📅 Tasa Hoy</span>
+              <span data-i18n="hero.tasaHoy">📅 Tasa Hoy</span>
               <span id="toggleTasaHoyMonto" class="text-[10px] font-normal opacity-85"></span>
             </button>
             <button id="toggleTasaNuevaBtn" type="button"
               class="flex-1 py-2 px-2 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent active:scale-95">
-              <span>✨ Tasa Nueva</span>
+              <span data-i18n="hero.tasaNueva">✨ Tasa Nueva</span>
               <span id="toggleTasaNuevaMonto" class="text-[10px] font-normal opacity-85"></span>
             </button>
           </div>
@@ -1015,15 +1100,16 @@
             <div class="flex items-center gap-2 text-slate-100 min-w-0">
               <span class="text-base shrink-0">✨</span>
               <div class="min-w-0">
-                <div class="font-bold text-amber-300 truncate">¡Nueva Tasa BCV Emitida!</div>
+                <div class="font-bold text-amber-300 truncate" data-i18n="hero.newRateTitle">¡Nueva Tasa BCV Emitida!</div>
                 <div class="text-slate-300 text-[11px]">
-                  Valor <span id="nuevaTasaTagDate" class="font-bold text-slate-100">--</span>:
+                  <span data-i18n="hero.valuePrefix">Valor</span> <span id="nuevaTasaTagDate" class="font-bold text-slate-100">--</span>:
                   <span id="nuevaTasaMontoTexto" class="font-extrabold text-slate-100">Bs --,--</span>
                 </div>
               </div>
             </div>
             <span
-              class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30"
+              data-i18n="hero.available">
               Disponible
             </span>
           </div>
@@ -1041,41 +1127,42 @@
             <div class="grid grid-cols-6 md:grid-cols-5 glass-segment rounded-2xl p-2 mb-4 border border-white/10 gap-1.5 select-none">
               <button id="convOptDolarBtn" type="button"
                 class="col-span-2 md:col-span-1 text-xs sm:text-sm font-extrabold py-3.5 sm:py-4 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-md transition-all duration-200 flex items-center justify-center gap-1 whitespace-nowrap">
-                <span>💵</span> <span>Dólar</span>
+                <span>💵</span> <span data-i18n="calc.tabDolar">Dólar</span>
               </button>
               <button id="convOptEuroBtn" type="button"
                 class="col-span-2 md:col-span-1 text-xs sm:text-sm font-bold py-3.5 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap">
-                <span>💶</span> <span>Euro</span>
+                <span>💶</span> <span data-i18n="calc.tabEuro">Euro</span>
               </button>
               <button id="convOptUsdtBtn" type="button"
                 class="col-span-2 md:col-span-1 text-xs sm:text-sm font-bold py-3.5 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap">
-                <span>🪙</span> <span>USDT</span>
+                <span>🪙</span> <span data-i18n="calc.tabUsdt">USDT</span>
               </button>
               <button id="convOptPromedioBtn" type="button"
                 class="col-span-3 md:col-span-1 text-xs sm:text-sm font-bold py-3 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap"
-                title="Promedio entre Dólar BCV y USDT P2P">
-                <span>⚖️</span> <span>Promedio</span>
+                title="Promedio entre Dólar BCV y USDT P2P" data-i18n-title="hero.promedioTitle">
+                <span>⚖️</span> <span data-i18n="calc.tabPromedio">Promedio</span>
               </button>
               <button id="convOptPropiaBtn" type="button"
                 class="col-span-3 md:col-span-1 text-xs sm:text-sm font-bold py-3 sm:py-4 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200 border border-transparent flex items-center justify-center gap-1 whitespace-nowrap">
-                <span>✍️</span> <span>Propia</span>
+                <span>✍️</span> <span data-i18n="calc.tabPropia">Propia</span>
               </button>
             </div>
 
             <!-- Contenedor Tasa Propia -->
             <div id="convPropiaInputContainer"
               class="hidden mb-3 glass-input border border-white/10 rounded-xl p-3 space-y-2">
-              <label for="convPropiaInput" class="block text-[11px] font-semibold text-slate-400">Ingresa tu Tasa
+              <label for="convPropiaInput" class="block text-[11px] font-semibold text-slate-400" data-i18n="calc.customRateLabel">Ingresa tu Tasa
                 Personalizada (Bs)</label>
               <div class="relative">
                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-semibold text-sm">Bs</span>
-                <input type="text" id="convPropiaInput" inputmode="decimal" placeholder="Ej. 45,50"
+                <input type="text" id="convPropiaInput" inputmode="decimal" placeholder="Ej. 45,50" data-i18n-placeholder="calc.customRatePlaceholder"
                   class="w-full glass-input rounded-lg pl-9 pr-3 py-2 text-xs font-bold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition">
               </div>
             </div>
 
             <button type="button" id="toggleHistoricoConvBtn"
-              class="text-[11px] text-slate-500 hover:text-blue-400 underline decoration-dotted underline-offset-2 transition mb-3 block">
+              class="text-[11px] text-slate-500 hover:text-blue-400 underline decoration-dotted underline-offset-2 transition mb-3 block"
+              data-i18n="calc.histBtnDolar">
               ¿Quieres usar el Dólar BCV de otro día? Buscar histórica
             </button>
 
@@ -1083,18 +1170,20 @@
             <div id="historicoConvContainer"
               class="hidden mb-4 glass-input border border-white/10 rounded-xl p-3 space-y-2">
               <label id="fechaHistoricaConvLabel" for="fechaHistoricaConv"
-                class="block text-[11px] font-semibold text-slate-400">Fecha de la tasa Dólar BCV</label>
+                class="block text-[11px] font-semibold text-slate-400" data-i18n="calc.histLabelDolar">Fecha de la tasa Dólar BCV</label>
               <div class="flex gap-2">
                 <input type="date" id="fechaHistoricaConv"
                   class="flex-1 glass-input rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition">
                 <button type="button" id="buscarHistoricoConvBtn"
-                  class="shrink-0 text-xs font-semibold bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 px-3 py-2 rounded-lg transition">
+                  class="shrink-0 text-xs font-semibold bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 px-3 py-2 rounded-lg transition"
+                  data-i18n="common.search">
                   Buscar
                 </button>
               </div>
               <!-- Nota USDT -->
               <div id="usdtHistoricoNota"
-                class="hidden p-2.5 bg-yellow-500/5 border border-yellow-500/35 text-[10px] text-yellow-400/90 rounded-xl leading-relaxed">
+                class="hidden p-2.5 bg-yellow-500/5 border border-yellow-500/35 text-[10px] text-yellow-400/90 rounded-xl leading-relaxed"
+                data-i18n-html="calc.usdtHistNote">
                 ℹ️ <strong>Nota sobre USDT:</strong> Binance P2P no posee registro histórico diario en la API. Se
                 consulta la tasa del Dólar Paralelo como referencia histórica de mercado.
               </div>
@@ -1104,7 +1193,7 @@
             <!-- Campos de Entrada Divisa ⇄ Bolívares -->
             <div class="flex items-center justify-between gap-3 relative">
               <div class="flex-1">
-                <label id="convLabelDivisa" class="block text-xs font-medium text-slate-400 mb-1.5">Dólares
+                <label id="convLabelDivisa" class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="calc.labelUsd">Dólares
                   (USD)</label>
                 <div class="relative">
                   <span id="convSimboloDivisa"
@@ -1119,7 +1208,7 @@
               </div>
 
               <div class="flex-1">
-                <label class="block text-xs font-medium text-slate-400 mb-1.5">Bolívares (Bs)</label>
+                <label class="block text-xs font-medium text-slate-400 mb-1.5" data-i18n="calc.labelBs">Bolívares (Bs)</label>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-semibold text-sm">Bs</span>
                   <input type="text" id="convInputBs" inputmode="decimal" placeholder="0,00"
@@ -1174,8 +1263,8 @@
               class="hidden mt-4 p-3 rounded-xl glass-segment border border-white/5 text-center text-xs"></div>
 
             <p class="text-center text-[11px] text-slate-500 mt-4 flex flex-col items-center gap-1">
-              <span>Tasa aplicada: <span id="convTasaAplicada"
-                  class="font-semibold text-slate-300">Cargando...</span></span>
+              <span><span data-i18n="calc.appliedRate">Tasa aplicada:</span> <span id="convTasaAplicada"
+                  class="font-semibold text-slate-300" data-i18n="common.loading">Cargando...</span></span>
               <span id="convLastUpdateTime" class="text-[10px]"></span>
             </p>
 
@@ -1189,7 +1278,7 @@
           <section
             class="glass-card border-blue-500/30 rounded-2xl p-6 shadow-lg text-center relative overflow-hidden bg-white/5">
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-blue-400"></div>
-            <p class="text-xs text-slate-400 mb-1 font-semibold">Equivale a</p>
+            <p class="text-xs text-slate-400 mb-1 font-semibold" data-i18n="calc.equalsTo">Equivale a</p>
             <p id="convResultadoFinal" class="text-4xl font-extrabold text-slate-100 tracking-tight break-words">Bs 0,00
             </p>
 
@@ -1197,22 +1286,22 @@
               <div class="grid grid-cols-2 gap-2">
                 <button id="convCopyNumBtn"
                   class="text-xs font-semibold glass-input hover:bg-white/10 text-slate-300 hover:text-blue-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
-                  title="Copiar solo el número del resultado">
-                  🔢 <span id="convCopyNumText">Copiar número</span>
+                  title="Copiar solo el número del resultado" data-i18n-title="calc.copyNumTitle">
+                  🔢 <span id="convCopyNumText" data-i18n="calc.copyNum">Copiar número</span>
                 </button>
                 <button id="convCopyBtn"
                   class="text-xs font-semibold glass-input hover:bg-white/10 text-slate-300 hover:text-blue-400 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
-                  title="Copiar resumen detallado de la conversión">
-                  📋 <span id="convCopyText">Copiar detalle</span>
+                  title="Copiar resumen detallado de la conversión" data-i18n-title="calc.copyDetailTitle">
+                  📋 <span id="convCopyText" data-i18n="calc.copyDetail">Copiar detalle</span>
                 </button>
               </div>
               <button id="openQuickPagoMovilBtn" type="button"
                 class="text-xs font-extrabold bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/40 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
-                <span>📲</span> <span>Datos de Pago Móvil / Cobrar</span>
+                <span>📲</span> <span data-i18n="calc.quickPmBtn">Datos de Pago Móvil / Cobrar</span>
               </button>
               <button id="clearConversorBtn"
                 class="text-xs font-semibold glass-input hover:bg-red-500/15 text-slate-300 hover:text-red-400 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-trash-can"></i> <span>Borrar todo</span>
+                <i class="fa-solid fa-trash-can"></i> <span data-i18n="common.clearAll">Borrar todo</span>
               </button>
             </div>
           </section>
@@ -1227,9 +1316,9 @@
       <div id="toolsHubContainer" class="space-y-4">
         <div class="px-1">
           <h2 class="text-sm sm:text-base font-extrabold text-slate-100 flex items-center gap-2">
-            <span>🛠️</span> <span>Herramientas Financieras</span>
+            <span>🛠️</span> <span data-i18n="tools.hubTitle">Herramientas Financieras</span>
           </h2>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5" data-i18n="tools.hubSubtitle">
             Utilidades prácticas para cobros, compras, vuelto mixto y análisis cambiario.
           </p>
         </div>
@@ -1248,8 +1337,8 @@
               </span>
             </div>
             <div>
-              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Datos de Pago Móvil</h3>
-              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition" data-i18n="tools.cardPmTitle">Datos de Pago Móvil</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed" data-i18n="tools.cardPmDesc">
                 Guarda tus bancos afiliados y comparte o copia tus datos con o sin monto en formato bancario.
               </p>
             </div>
@@ -1262,13 +1351,13 @@
               <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-xl shrink-0">
                 ⚖️
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-400/30">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-400/30" data-i18n="tools.cardCompBadge">
                 Divisas vs BCV
               </span>
             </div>
             <div>
-              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Comparador de Precios</h3>
-              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition" data-i18n="tools.cardCompTitle">Comparador de Precios</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed" data-i18n="tools.cardCompDesc">
                 Descubre si te conviene más pagar en divisas/USDT o en Bolívares a tasa Dólar/Euro BCV.
               </p>
             </div>
@@ -1281,13 +1370,13 @@
               <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-xl shrink-0">
                 💵
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30" data-i18n="tools.cardVueltoBadge">
                 Efectivo + Bs
               </span>
             </div>
             <div>
-              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Vuelto Mixto</h3>
-              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition" data-i18n="tools.cardVueltoTitle">Vuelto Mixto</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed" data-i18n="tools.cardVueltoDesc">
                 Calcula el cambio exacto combinando billetes en dólares y el resto en Bs para Pago Móvil.
               </p>
             </div>
@@ -1306,8 +1395,8 @@
               </span>
             </div>
             <div>
-              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Lista de Compras y Presupuesto</h3>
-              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition" data-i18n="tools.cardShopTitle">Lista de Compras y Presupuesto</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed" data-i18n="tools.cardShopDesc">
                 Suma productos con cantidades y controla tu límite de presupuesto en Divisa y Bs en vivo.
               </p>
             </div>
@@ -1320,13 +1409,13 @@
               <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/30 flex items-center justify-center text-xl shrink-0">
                 🔮
               </div>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30" data-i18n="tools.cardProyBadge">
                 Simulador SVG
               </span>
             </div>
             <div>
-              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition">Proyección Cambiaria e Inflación</h3>
-              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+              <h3 class="text-sm font-extrabold text-slate-100 group-hover:text-blue-400 transition" data-i18n="tools.cardProyTitle">Proyección Cambiaria e Inflación</h3>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed" data-i18n="tools.cardProyDesc">
                 Proyecta la evolución del tipo de cambio a 7, 15, 30, 60 o 90 días según el ritmo real del BCV o escenarios personalizados.
               </p>
             </div>
@@ -1340,7 +1429,7 @@
         <div class="flex items-center justify-between gap-2 select-none">
           <button id="backToToolsHubBtn" type="button"
             class="text-xs font-bold px-3 py-2 rounded-xl glass-card border border-white/10 text-slate-300 hover:text-blue-400 flex items-center gap-1.5 transition active:scale-95">
-            <i class="fa-solid fa-arrow-left text-[11px]"></i> <span>Volver a Herramientas</span>
+            <i class="fa-solid fa-arrow-left text-[11px]"></i> <span data-i18n="tools.backToHub">Volver a Herramientas</span>
           </button>
           <span id="activeToolBadgeTitle" class="text-xs font-extrabold text-slate-300 truncate"></span>
         </div>
@@ -1354,12 +1443,13 @@
                 <div class="flex items-center justify-between gap-2">
                   <div>
                     <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
-                      <span>🏦</span> <span>Mis Cuentas de Pago Móvil</span>
+                      <span>🏦</span> <span data-i18n="pm.myAccounts">Mis Cuentas de Pago Móvil</span>
                     </h3>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Toca una cuenta para seleccionarla y compartir o copiar.</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="pm.tapAccountHint">Toca una cuenta para seleccionarla y compartir o copiar.</p>
                   </div>
                   <button id="pmToggleNewFormBtn" type="button"
-                    class="text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/40 transition active:scale-95 shrink-0">
+                    class="text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/40 transition active:scale-95 shrink-0"
+                    data-i18n="pm.addBtn">
                     + Agregar
                   </button>
                 </div>
@@ -1373,12 +1463,12 @@
                 <form id="pmAccountForm" class="hidden pt-3 border-t border-white/10 space-y-3">
                   <input type="hidden" id="pmEditId" value="">
                   <div class="flex items-center justify-between">
-                    <span id="pmFormTitle" class="text-xs font-extrabold text-blue-400">Nueva cuenta de Pago Móvil</span>
-                    <button id="pmCancelFormBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-200">Cancelar</button>
+                    <span id="pmFormTitle" class="text-xs font-extrabold text-blue-400" data-i18n="pm.newAccountTitle">Nueva cuenta de Pago Móvil</span>
+                    <button id="pmCancelFormBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-200" data-i18n="common.cancel">Cancelar</button>
                   </div>
 
                   <div>
-                    <label for="pmBankSelect" class="block text-[11px] font-semibold text-slate-400 mb-1">Banco afiliado (Código + Nombre)</label>
+                    <label for="pmBankSelect" class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="pm.bankLabel">Banco afiliado (Código + Nombre)</label>
                     <select id="pmBankSelect" required
                       class="w-full glass-input rounded-xl px-3 py-2.5 text-xs font-bold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                       <!-- Poblado con los 27 bancos oficiales SUDEBAN/BCV -->
@@ -1387,7 +1477,7 @@
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Cédula / RIF</label>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="pm.docLabel">Cédula / RIF</label>
                       <div class="flex gap-1.5">
                         <select id="pmDocType"
                           class="w-16 glass-input rounded-xl px-2 py-2.5 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
@@ -1403,7 +1493,7 @@
                     </div>
 
                     <div>
-                      <label class="block text-[11px] font-semibold text-slate-400 mb-1">Teléfono afiliado</label>
+                      <label class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="pm.phoneLabel">Teléfono afiliado</label>
                       <div class="flex gap-1.5">
                         <select id="pmPhonePrefix"
                           class="w-20 glass-input rounded-xl px-2 py-2.5 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
@@ -1421,13 +1511,14 @@
                   </div>
 
                   <div>
-                    <label for="pmAliasInput" class="block text-[11px] font-semibold text-slate-400 mb-1">Alias opcional (para identificarla rápido)</label>
-                    <input type="text" id="pmAliasInput" maxlength="28" placeholder="Ej. Personal, Tienda, Principal..."
+                    <label for="pmAliasInput" class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="pm.aliasLabel">Alias opcional (para identificarla rápido)</label>
+                    <input type="text" id="pmAliasInput" maxlength="28" placeholder="Ej. Personal, Tienda, Principal..." data-i18n-placeholder="pm.aliasPlaceholder"
                       class="w-full glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
 
                   <button type="submit"
-                    class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition active:scale-95">
+                    class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition active:scale-95"
+                    data-i18n="pm.saveAccountBtn">
                     💾 Guardar Cuenta
                   </button>
                 </form>
@@ -1439,31 +1530,31 @@
               <div class="glass-card rounded-2xl p-4 sm:p-5 border border-blue-500/30 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
-                    <span>📤</span> <span>Enviar o Copiar Pago Móvil</span>
+                    <span>📤</span> <span data-i18n="pm.sendOrCopyTitle">Enviar o Copiar Pago Móvil</span>
                   </h3>
-                  <span id="pmActiveBankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-400/30">Sin cuenta</span>
+                  <span id="pmActiveBankBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-400/30" data-i18n="pm.noAccountBadge">Sin cuenta</span>
                 </div>
 
                 <!-- Selector: Solo mis datos vs Datos + Monto -->
                 <div class="space-y-2.5">
-                  <label class="block text-[11px] font-bold text-slate-400">¿Qué deseas compartir o copiar?</label>
+                  <label class="block text-[11px] font-bold text-slate-400" data-i18n="pm.whatToShare">¿Qué deseas compartir o copiar?</label>
                   <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
                     <button type="button" id="pmModeOnlyDataBtn"
                       class="flex-1 py-2 px-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition flex items-center justify-center gap-1.5">
-                      <span>📄</span> <span>Solo mis datos</span>
+                      <span>📄</span> <span data-i18n="pm.onlyData">Solo mis datos</span>
                     </button>
                     <button type="button" id="pmModeWithAmountBtn"
                       class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5">
-                      <span>💰</span> <span>Datos + Monto</span>
+                      <span>💰</span> <span data-i18n="pm.dataWithAmount">Datos + Monto</span>
                     </button>
                   </div>
 
                   <!-- Input de Monto en Bs (visible cuando está activo Datos + Monto) -->
                   <div id="pmAmountInputWrapper" class="hidden glass-input rounded-xl p-3 space-y-1.5">
                     <div class="flex items-center justify-between">
-                      <label for="pmCustomAmountBs" class="text-[11px] font-semibold text-slate-400">Monto a cobrar en Bolívares (Bs)</label>
+                      <label for="pmCustomAmountBs" class="text-[11px] font-semibold text-slate-400" data-i18n="pm.amountBsLabel">Monto a cobrar en Bolívares (Bs)</label>
                       <button type="button" id="pmPullCalcAmountBtn"
-                        class="text-[10px] font-bold text-blue-400 hover:underline">Traer de Calculadora</button>
+                        class="text-[10px] font-bold text-blue-400 hover:underline" data-i18n="pm.pullFromCalc">Traer de Calculadora</button>
                     </div>
                     <div class="relative">
                       <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Bs</span>
@@ -1475,23 +1566,23 @@
 
                 <!-- Vista Previa Multi-línea Claramente Diferenciada -->
                 <div class="space-y-1.5">
-                  <span class="block text-[10px] uppercase tracking-wider font-bold text-slate-400">Vista previa del mensaje (línea por línea)</span>
+                  <span class="block text-[10px] uppercase tracking-wider font-bold text-slate-400" data-i18n="pm.previewLabel">Vista previa del mensaje (línea por línea)</span>
                   <pre id="pmPreviewText"
-                    class="glass-input rounded-xl p-3.5 text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed border border-white/10 select-all">Agrega y selecciona una cuenta para previsualizar tus datos.</pre>
+                    class="glass-input rounded-xl p-3.5 text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed border border-white/10 select-all" data-i18n="pm.previewEmpty">Agrega y selecciona una cuenta para previsualizar tus datos.</pre>
                 </div>
 
                 <!-- Dos Botones Claros: Copiar para App Bancaria y Compartir por WhatsApp/Apps -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button type="button" id="pmCopyBankFormatBtn"
                     class="py-3 px-3 rounded-xl glass-input hover:bg-white/10 text-slate-200 hover:text-blue-400 border border-white/10 text-xs font-extrabold transition flex items-center justify-center gap-1.5 active:scale-95">
-                    <span>📋</span> <span id="pmCopyBankBtnLabel">Copiar para App Bancaria</span>
+                    <span>📋</span> <span id="pmCopyBankBtnLabel" data-i18n="pm.copyBankBtn">Copiar para App Bancaria</span>
                   </button>
                   <button type="button" id="pmShareReadableBtn"
                     class="py-3 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 active:scale-95">
-                    <span>📤</span> <span id="pmShareReadableBtnLabel">Compartir por WhatsApp / Apps</span>
+                    <span>📤</span> <span id="pmShareReadableBtnLabel" data-i18n="pm.shareAppsBtn">Compartir por WhatsApp / Apps</span>
                   </button>
                 </div>
-                <p class="text-[10px] text-slate-500 leading-snug text-center">
+                <p class="text-[10px] text-slate-500 leading-snug text-center" data-i18n-html="pm.bankHint">
                   <strong>Copiar para App Bancaria</strong> copia las líneas limpias (código 01XX, cédula, teléfono y monto con coma) listas para pegar en BDV, Banesco, Mercantil, Bancamiga, BDT, BNC y demás bancos.
                 </p>
               </div>
@@ -1505,20 +1596,20 @@
             <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
               <div>
                 <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
-                  <span>⚖️</span> <span>Comparar Oferta en Divisas vs Tasa Oficial</span>
+                  <span>⚖️</span> <span data-i18n="comp.title">Comparar Oferta en Divisas vs Tasa Oficial</span>
                 </h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Ingresa ambos precios para saber con cuál pagas menos realmente.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="comp.subtitle">Ingresa ambos precios para saber con cuál pagas menos realmente.</p>
               </div>
 
               <!-- Oferta A: En Divisas / Efectivo / USDT -->
               <div class="p-3.5 rounded-xl glass-segment border border-emerald-500/25 space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-emerald-400">💵 Oferta A — Pago en Divisas / USDT</span>
-                  <span class="text-[10px] text-slate-400 font-semibold">Efectivo / Zelle / P2P</span>
+                  <span class="text-xs font-extrabold text-emerald-400" data-i18n="comp.offerATitle">💵 Oferta A — Pago en Divisas / USDT</span>
+                  <span class="text-[10px] text-slate-400 font-semibold" data-i18n="comp.offerASub">Efectivo / Zelle / P2P</span>
                 </div>
                 <div class="relative">
                   <span class="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-extrabold text-sm">$</span>
-                  <input type="text" id="compOfertaAInput" inputmode="decimal" placeholder="Ej. 100"
+                  <input type="text" id="compOfertaAInput" inputmode="decimal" placeholder="Ej. 100" data-i18n-placeholder="comp.offerAPlaceholder"
                     class="w-full glass-input rounded-xl pl-8 pr-3 py-2.5 text-base font-extrabold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400">
                 </div>
               </div>
@@ -1526,25 +1617,28 @@
               <!-- Oferta B: A Tasa Oficial BCV (USD / EUR) o Monto directo en Bs -->
               <div class="p-3.5 rounded-xl glass-segment border border-blue-500/25 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-blue-400">🏛️ Oferta B — Pago en Bolívares (BCV)</span>
+                  <span class="text-xs font-extrabold text-blue-400" data-i18n="comp.offerBTitle">🏛️ Oferta B — Pago en Bolívares (BCV)</span>
                 </div>
                 <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
                   <button type="button" data-comp-mode="USD_BCV"
-                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
+                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition"
+                    data-i18n="comp.modeUsd">
                     💵 Dólar BCV
                   </button>
                   <button type="button" data-comp-mode="EUR_BCV"
-                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
+                    data-i18n="comp.modeEur">
                     💶 Euro BCV
                   </button>
                   <button type="button" data-comp-mode="BS_DIRECTO"
-                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
+                    data-i18n="comp.modeBs">
                     🇻🇪 Monto Bs
                   </button>
                 </div>
                 <div class="relative">
                   <span id="compOfertaBSymbol" class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 font-extrabold text-sm">$</span>
-                  <input type="text" id="compOfertaBInput" inputmode="decimal" placeholder="Ej. 120"
+                  <input type="text" id="compOfertaBInput" inputmode="decimal" placeholder="Ej. 120" data-i18n-placeholder="comp.offerBPlaceholder"
                     class="w-full glass-input rounded-xl pl-9 pr-3 py-2.5 text-base font-extrabold text-slate-100 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-400">
                 </div>
                 <p id="compOfertaBSubInfo" class="text-[10px] text-slate-400 font-mono">Equivalente en Bs: Bs 0,00</p>
@@ -1561,27 +1655,29 @@
 
               <div class="grid grid-cols-2 gap-2.5 text-xs">
                 <div class="p-3 rounded-xl glass-segment border border-white/5">
-                  <span class="text-[10px] text-slate-400 block font-semibold">Costo real Oferta B (en USDT)</span>
+                  <span class="text-[10px] text-slate-400 block font-semibold" data-i18n="comp.realCostB">Costo real Oferta B (en USDT)</span>
                   <span id="compRealUsdtCostB" class="text-sm sm:text-base font-extrabold text-slate-100 font-mono mt-0.5 block">$0,00</span>
                 </div>
                 <div class="p-3 rounded-xl glass-segment border border-white/5">
-                  <span class="text-[10px] text-slate-400 block font-semibold">Ahorro neto estimado</span>
+                  <span class="text-[10px] text-slate-400 block font-semibold" data-i18n="comp.netSavings">Ahorro neto estimado</span>
                   <span id="compNetSavings" class="text-sm sm:text-base font-extrabold text-emerald-400 font-mono mt-0.5 block">$0,00 (0%)</span>
                 </div>
               </div>
 
               <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs flex items-center justify-between gap-2">
-                <span class="text-slate-300 font-semibold">🎯 Punto de equilibrio (Breakeven BCV):</span>
+                <span class="text-slate-300 font-semibold" data-i18n="comp.breakeven">🎯 Punto de equilibrio (Breakeven BCV):</span>
                 <span id="compBreakevenText" class="font-mono font-extrabold text-blue-400">--</span>
               </div>
 
               <div class="flex gap-2">
                 <button type="button" id="compCopySummaryBtn"
-                  class="flex-1 py-2.5 rounded-xl glass-input hover:bg-white/10 text-xs font-bold text-slate-200 hover:text-blue-400 transition">
+                  class="flex-1 py-2.5 rounded-xl glass-input hover:bg-white/10 text-xs font-bold text-slate-200 hover:text-blue-400 transition"
+                  data-i18n="comp.copySummary">
                   📋 Copiar comparativa
                 </button>
                 <button type="button" id="compClearBtn"
-                  class="px-4 py-2.5 rounded-xl glass-input hover:bg-red-500/15 text-xs font-bold text-slate-300 hover:text-red-400 transition">
+                  class="px-4 py-2.5 rounded-xl glass-input hover:bg-red-500/15 text-xs font-bold text-slate-300 hover:text-red-400 transition"
+                  data-i18n="common.clear">
                   Borrar
                 </button>
               </div>
@@ -1595,14 +1691,14 @@
             <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
               <div>
                 <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
-                  <span>💵</span> <span>Calculadora de Vuelto Mixto ($ + Bs)</span>
+                  <span>💵</span> <span data-i18n="vuelto.title">Calculadora de Vuelto Mixto ($ + Bs)</span>
                 </h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Ideal cuando pagan con un billete grande en dólares y devuelves parte en efectivo y parte en Pago Móvil.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="vuelto.subtitle">Ideal cuando pagan con un billete grande en dólares y devuelves parte en efectivo y parte en Pago Móvil.</p>
               </div>
 
               <!-- Tasa del Comercio -->
               <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Tasa aplicada a la cuenta</label>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5" data-i18n="vuelto.rateLabel">Tasa aplicada a la cuenta</label>
                 <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
                   <button type="button" data-vuelto-rate="DOLAR"
                     class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
@@ -1610,7 +1706,7 @@
                   </button>
                   <button type="button" data-vuelto-rate="PROMEDIO"
                     class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
-                    ⚖️ Promedio
+                    ⚖️ <span data-i18n="hero.promedio">Promedio</span>
                   </button>
                   <button type="button" data-vuelto-rate="USDT"
                     class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
@@ -1622,7 +1718,7 @@
               <!-- Total a Cobrar (sincronizado $ y Bs) -->
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label for="vueltoTotalUsd" class="block text-[11px] font-semibold text-slate-400 mb-1">Total cuenta ($)</label>
+                  <label for="vueltoTotalUsd" class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="vuelto.totalUsdLabel">Total cuenta ($)</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">$</span>
                     <input type="text" id="vueltoTotalUsd" inputmode="decimal" placeholder="13,50"
@@ -1630,7 +1726,7 @@
                   </div>
                 </div>
                 <div>
-                  <label for="vueltoTotalBs" class="block text-[11px] font-semibold text-slate-400 mb-1">Total cuenta (Bs)</label>
+                  <label for="vueltoTotalBs" class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="vuelto.totalBsLabel">Total cuenta (Bs)</label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold text-xs">Bs</span>
                     <input type="text" id="vueltoTotalBs" inputmode="decimal" placeholder="0,00"
@@ -1641,15 +1737,15 @@
 
               <!-- Pago Entregado por el Cliente -->
               <div class="p-3.5 rounded-xl glass-segment border border-white/10 space-y-2.5">
-                <span class="text-xs font-bold text-slate-200 block">🙌 Lo que entrega el cliente</span>
+                <span class="text-xs font-bold text-slate-200 block" data-i18n="vuelto.clientPaysTitle">🙌 Lo que entrega el cliente</span>
                 <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label for="vueltoRecibidoUsd" class="block text-[10px] font-semibold text-slate-400 mb-1">Billetes en USD ($)</label>
+                    <label for="vueltoRecibidoUsd" class="block text-[10px] font-semibold text-slate-400 mb-1" data-i18n="vuelto.billsUsdLabel">Billetes en USD ($)</label>
                     <input type="text" id="vueltoRecibidoUsd" inputmode="decimal" placeholder="20"
                       class="w-full glass-input rounded-xl px-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
                   <div>
-                    <label for="vueltoRecibidoBs" class="block text-[10px] font-semibold text-slate-400 mb-1">Pago adicional en Bs</label>
+                    <label for="vueltoRecibidoBs" class="block text-[10px] font-semibold text-slate-400 mb-1" data-i18n="vuelto.extraBsLabel">Pago adicional en Bs</label>
                     <input type="text" id="vueltoRecibidoBs" inputmode="decimal" placeholder="0,00"
                       class="w-full glass-input rounded-xl px-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
@@ -1676,8 +1772,8 @@
               <!-- Reparto Mixto: Billetes en $ dados de cambio -->
               <div class="p-3.5 rounded-xl glass-segment border border-white/10 space-y-2.5">
                 <div class="flex items-center justify-between">
-                  <label for="vueltoEntregaUsdInput" class="text-xs font-bold text-slate-200">💵 Billetes en $ que darás de vuelto</label>
-                  <button type="button" id="vueltoResetCashBtn" class="text-[10px] text-blue-400 font-bold hover:underline">Todo en Bs ($0)</button>
+                  <label for="vueltoEntregaUsdInput" class="text-xs font-bold text-slate-200" data-i18n="vuelto.giveUsdLabel">💵 Billetes en $ que darás de vuelto</label>
+                  <button type="button" id="vueltoResetCashBtn" class="text-[10px] text-blue-400 font-bold hover:underline" data-i18n="vuelto.allInBsBtn">Todo en Bs ($0)</button>
                 </div>
                 <input type="text" id="vueltoEntregaUsdInput" inputmode="decimal" placeholder="0" value="0"
                   class="w-full glass-input rounded-xl px-3 py-2 text-sm font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
@@ -1693,7 +1789,7 @@
               <!-- Resto exacto en Bolívares para Pago Móvil -->
               <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between gap-2">
                 <div>
-                  <span class="text-[11px] text-slate-300 font-bold block">📱 Resto exacto por Pago Móvil:</span>
+                  <span class="text-[11px] text-slate-300 font-bold block" data-i18n="vuelto.pmRestLabel">📱 Resto exacto por Pago Móvil:</span>
                   <span id="vueltoRestoUsdSub" class="text-[10px] text-slate-400 font-mono">($0,00 restantes)</span>
                 </div>
                 <span id="vueltoRestoBsFinal" class="text-lg sm:text-xl font-black text-blue-400 font-mono">Bs 0,00</span>
@@ -1701,11 +1797,13 @@
 
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="vueltoCopyBsBtn"
-                  class="py-2.5 px-3 rounded-xl glass-input hover:bg-white/10 text-xs font-extrabold text-slate-200 hover:text-blue-400 transition">
+                  class="py-2.5 px-3 rounded-xl glass-input hover:bg-white/10 text-xs font-extrabold text-slate-200 hover:text-blue-400 transition"
+                  data-i18n="vuelto.copyBsBtn">
                   🔢 Copiar monto Bs
                 </button>
                 <button type="button" id="vueltoClearBtn"
-                  class="py-2.5 px-3 rounded-xl glass-input hover:bg-red-500/15 text-xs font-bold text-slate-300 hover:text-red-400 transition">
+                  class="py-2.5 px-3 rounded-xl glass-input hover:bg-red-500/15 text-xs font-bold text-slate-300 hover:text-red-400 transition"
+                  data-i18n="vuelto.clearBtn">
                   🗑️ Limpiar
                 </button>
               </div>
@@ -1720,18 +1818,18 @@
             <div class="lg:col-span-5 glass-card rounded-2xl p-5 border border-white/10 space-y-4">
               <div>
                 <h3 class="text-sm font-extrabold text-slate-100 flex items-center gap-1.5">
-                  <span>🛒</span> <span>Lista de Compras y Presupuesto</span>
+                  <span>🛒</span> <span data-i18n="shop.title">Lista de Compras y Presupuesto</span>
                 </h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Se guarda automáticamente en tu teléfono mientras compras.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="shop.subtitle">Se guarda automáticamente en tu teléfono mientras compras.</p>
               </div>
 
               <!-- Selector de Tasa de la Lista -->
               <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5">Tasa de cálculo de la lista</label>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5" data-i18n="shop.rateLabel">Tasa de cálculo de la lista</label>
                 <div class="glass-segment rounded-xl p-1 grid grid-cols-4 gap-1 select-none">
                   <button type="button" data-shop-rate="DOLAR" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">💵 BCV</button>
                   <button type="button" data-shop-rate="EURO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">💶 EUR</button>
-                  <button type="button" data-shop-rate="PROMEDIO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">⚖️ Prom</button>
+                  <button type="button" data-shop-rate="PROMEDIO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">⚖️ <span data-i18n="hero.promedio">Prom</span></button>
                   <button type="button" data-shop-rate="USDT" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">🪙 USDT</button>
                 </div>
               </div>
@@ -1739,10 +1837,10 @@
               <!-- Límite de Presupuesto Opcional -->
               <div class="p-3 rounded-xl glass-segment border border-white/10 space-y-2">
                 <div class="flex items-center justify-between">
-                  <label for="shopBudgetInput" class="text-[11px] font-bold text-slate-300">🎯 Presupuesto máximo opcional (Divisa)</label>
-                  <span id="shopBudgetStatusText" class="text-[10px] font-bold text-slate-400">Sin límite</span>
+                  <label for="shopBudgetInput" class="text-[11px] font-bold text-slate-300" data-i18n="shop.budgetLabel">🎯 Presupuesto máximo opcional (Divisa)</label>
+                  <span id="shopBudgetStatusText" class="text-[10px] font-bold text-slate-400" data-i18n="shop.noLimit">Sin límite</span>
                 </div>
-                <input type="text" id="shopBudgetInput" inputmode="decimal" placeholder="Ej. 50,00 (dejar vacío si no aplica)"
+                <input type="text" id="shopBudgetInput" inputmode="decimal" placeholder="Ej. 50,00 (dejar vacío si no aplica)" data-i18n-placeholder="shop.budgetPlaceholder"
                   class="w-full glass-input rounded-lg px-3 py-2 text-xs font-extrabold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
                 <div id="shopBudgetBarWrap" class="hidden w-full h-2 rounded-full bg-slate-800 overflow-hidden">
                   <div id="shopBudgetBarFill" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
@@ -1751,31 +1849,32 @@
 
               <!-- Formulario Rápido para Añadir Artículo -->
               <form id="shopAddItemForm" class="p-3.5 rounded-xl glass-segment border border-blue-500/25 space-y-2.5">
-                <span class="text-xs font-extrabold text-blue-400 block">+ Añadir producto</span>
-                <input type="text" id="shopItemName" maxlength="40" placeholder="Nombre opcional (ej. Café, Harina...)"
+                <span class="text-xs font-extrabold text-blue-400 block" data-i18n="shop.addItemTitle">+ Añadir producto</span>
+                <input type="text" id="shopItemName" maxlength="40" placeholder="Nombre opcional (ej. Café, Harina...)" data-i18n-placeholder="shop.itemNamePlaceholder"
                   class="w-full glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
                 <div class="grid grid-cols-12 gap-2">
                   <div class="col-span-5">
-                    <label class="block text-[10px] text-slate-400 mb-0.5">Precio unitario</label>
+                    <label class="block text-[10px] text-slate-400 mb-0.5" data-i18n="shop.unitPriceLabel">Precio unitario</label>
                     <input type="text" id="shopItemPrice" inputmode="decimal" placeholder="0,00" required
                       class="w-full glass-input rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
                   <div class="col-span-4">
-                    <label class="block text-[10px] text-slate-400 mb-0.5">Moneda</label>
+                    <label class="block text-[10px] text-slate-400 mb-0.5" data-i18n="shop.currencyLabel">Moneda</label>
                     <select id="shopItemCurrency"
                       class="w-full glass-input rounded-xl px-2 py-2 text-xs font-extrabold text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
-                      <option value="DIVISA">Divisa ($/€)</option>
-                      <option value="BS">Bolívares (Bs)</option>
+                      <option value="DIVISA" data-i18n="shop.currDivisa">Divisa ($/€)</option>
+                      <option value="BS" data-i18n="shop.currBs">Bolívares (Bs)</option>
                     </select>
                   </div>
                   <div class="col-span-3">
-                    <label class="block text-[10px] text-slate-400 mb-0.5">Cant.</label>
+                    <label class="block text-[10px] text-slate-400 mb-0.5" data-i18n="shop.qtyLabel">Cant.</label>
                     <input type="number" id="shopItemQty" min="1" max="999" value="1"
                       class="w-full glass-input rounded-xl px-2 py-2 text-xs font-extrabold text-center text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
                   </div>
                 </div>
                 <button type="submit"
-                  class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition active:scale-95">
+                  class="w-full py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition active:scale-95"
+                  data-i18n="shop.addBtn">
                   Agregar a la lista
                 </button>
               </form>
@@ -1785,11 +1884,11 @@
             <div class="lg:col-span-7 glass-card rounded-2xl p-5 border border-purple-500/30 space-y-4">
               <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
-                  <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Total Acumulado</span>
+                  <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block" data-i18n="shop.totalAccumLabel">Total Acumulado</span>
                   <span id="shopTotalBsText" class="text-2xl sm:text-3xl font-black text-slate-100 font-mono">Bs 0,00</span>
                 </div>
                 <div class="text-right">
-                  <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">En Divisa</span>
+                  <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block" data-i18n="shop.inCurrencyLabel">En Divisa</span>
                   <span id="shopTotalDivisaText" class="text-lg font-extrabold text-emerald-400 font-mono">$0,00</span>
                 </div>
               </div>
@@ -1800,15 +1899,18 @@
 
               <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
                 <button type="button" id="shopCopyBsBtn"
-                  class="py-2 px-2 rounded-xl glass-input hover:bg-white/10 text-[11px] font-extrabold text-slate-200 hover:text-blue-400 transition">
+                  class="py-2 px-2 rounded-xl glass-input hover:bg-white/10 text-[11px] font-extrabold text-slate-200 hover:text-blue-400 transition"
+                  data-i18n="shop.copyBsBtn">
                   🔢 Copiar Bs
                 </button>
                 <button type="button" id="shopCopyListBtn"
-                  class="py-2 px-2 rounded-xl glass-input hover:bg-white/10 text-[11px] font-extrabold text-slate-200 hover:text-blue-400 transition">
+                  class="py-2 px-2 rounded-xl glass-input hover:bg-white/10 text-[11px] font-extrabold text-slate-200 hover:text-blue-400 transition"
+                  data-i18n="shop.copyListBtn">
                   📋 Copiar lista
                 </button>
                 <button type="button" id="shopClearAllBtn"
-                  class="py-2 px-2 rounded-xl glass-input hover:bg-red-500/15 text-[11px] font-bold text-slate-300 hover:text-red-400 transition">
+                  class="py-2 px-2 rounded-xl glass-input hover:bg-red-500/15 text-[11px] font-bold text-slate-300 hover:text-red-400 transition"
+                  data-i18n="shop.clearAllBtn">
                   🗑️ Vaciar
                 </button>
               </div>
@@ -1823,8 +1925,8 @@
             <div class="p-4 md:p-5 border-b border-white/5 flex items-center gap-3">
               <span class="text-blue-400 text-base md:text-lg">🔮</span>
               <div>
-                <p class="text-xs md:text-sm font-bold text-slate-200">Proyección Cambiaria e Inflación</p>
-                <p class="text-[10px] md:text-xs text-slate-400 mt-0.5">Simula la depreciación cambiaria y requerimiento en Bs</p>
+                <p class="text-xs md:text-sm font-bold text-slate-200" data-i18n="proy.title">Proyección Cambiaria e Inflación</p>
+                <p class="text-[10px] md:text-xs text-slate-400 mt-0.5" data-i18n="proy.subtitle">Simula la depreciación cambiaria y requerimiento en Bs</p>
               </div>
             </div>
 
@@ -1833,7 +1935,7 @@
                 <!-- Columna Izquierda (lg:col-span-5): Controles, Escenarios y Tarjetas -->
                 <div class="lg:col-span-5 space-y-4">
                   <div>
-                    <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">
+                    <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2" data-i18n="proy.horizonLabel">
                       Plazo de Proyección
                     </label>
                     <div class="glass-segment rounded-xl p-1 md:p-1.5 flex gap-1 select-none">
@@ -1856,7 +1958,7 @@
                   </div>
 
                   <div>
-                    <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2">
+                    <label class="block text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400 mb-2" data-i18n="proy.paceLabel">
                       Escenario de Variación Mensual Estimada
                     </label>
                     <div class="grid grid-cols-2 gap-2 select-none">
@@ -1864,49 +1966,49 @@
                         class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-blue-500/15 border-blue-400/40 text-blue-400 transition"
                         data-pace="trend">
                         <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                          <span>📈 Ritmo BCV Real</span>
+                          <span data-i18n="proy.paceTrend">📈 Ritmo BCV Real</span>
                           <span id="proyTrendPctLabel"
                             class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 font-bold">--%/m</span>
                         </div>
-                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Basado en histórico BCV</p>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5" data-i18n="proy.paceTrendSub">Basado en histórico BCV</p>
                       </button>
 
                       <button type="button" id="btnProyPaceConservative"
                         class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
                         data-pace="conservative">
                         <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                          <span>🛡️ Conservador</span>
+                          <span data-i18n="proy.paceCons">🛡️ Conservador</span>
                           <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+3.0%/m</span>
                         </div>
-                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Depreciación moderada</p>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5" data-i18n="proy.paceConsSub">Depreciación moderada</p>
                       </button>
 
                       <button type="button" id="btnProyPaceAccelerated"
                         class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
                         data-pace="accelerated">
                         <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                          <span>⚡ Acelerado</span>
+                          <span data-i18n="proy.paceAccel">⚡ Acelerado</span>
                           <span class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">+8.0%/m</span>
                         </div>
-                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Mayor presión cambiaria</p>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5" data-i18n="proy.paceAccelSub">Mayor presión cambiaria</p>
                       </button>
 
                       <button type="button" id="btnProyPaceCustom"
                         class="btn-proy-pace p-2.5 md:p-3 rounded-xl text-left border bg-white/5 border-white/5 text-slate-400 hover:text-slate-200 transition"
                         data-pace="custom">
                         <div class="text-[11px] md:text-xs font-bold flex items-center justify-between">
-                          <span>✍️ Personalizado</span>
+                          <span data-i18n="proy.paceCustom">✍️ Personalizado</span>
                           <span id="proyCustomBadge"
-                            class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold">% libre</span>
+                            class="text-[9px] md:text-[10px] px-1.5 py-0.5 rounded bg-white/10 font-bold" data-i18n="proy.paceCustomBadge">% libre</span>
                         </div>
-                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5">Define tu porcentaje</p>
+                        <p class="text-[9px] md:text-[10px] text-slate-400 mt-0.5" data-i18n="proy.paceCustomSub">Define tu porcentaje</p>
                       </button>
                     </div>
 
                     <div id="proyCustomInputContainer"
                       class="hidden mt-2 glass-input rounded-xl p-2.5 flex items-center gap-2">
                       <label for="proyCustomPctInput"
-                        class="text-[11px] md:text-xs font-semibold text-slate-400 shrink-0">Tasa mensual estimada:</label>
+                        class="text-[11px] md:text-xs font-semibold text-slate-400 shrink-0" data-i18n="proy.customMonthlyLabel">Tasa mensual estimada:</label>
                       <div class="relative flex-1">
                         <input type="number" id="proyCustomPctInput" step="0.1" min="0" max="100" placeholder="Ej. 5.5"
                           value="5.0"
@@ -1918,7 +2020,7 @@
 
                   <div id="proyBaselineContainer" class="mt-2.5 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
                     <div class="flex items-center justify-between">
-                      <label class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400">
+                      <label class="text-[10px] md:text-xs uppercase tracking-wider font-bold text-slate-400" data-i18n="proy.baselineLabel">
                         Base de Cálculo Histórico:
                       </label>
                       <span id="proyBaselineBadge" class="text-[9px] md:text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">
@@ -1932,14 +2034,14 @@
                       <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="180">180D</button>
                       <button type="button" class="btn-proy-baseline flex-1 text-[10px] md:text-xs font-semibold py-1 rounded-lg text-slate-400 hover:text-slate-200 transition-all border border-transparent" data-days="365">1A</button>
                     </div>
-                    <p id="proyBaselineDetail" class="text-[9px] md:text-[10px] text-slate-400 leading-tight">
+                    <p id="proyBaselineDetail" class="text-[9px] md:text-[10px] text-slate-400 leading-tight" data-i18n="proy.baselineDetail30">
                       Inercia reciente (30 días): Refleja la tendencia de depreciación mensual de las últimas semanas.
                     </p>
                   </div>
 
                   <div class="p-3.5 md:p-4 rounded-xl bg-slate-900/90 border border-slate-800 shadow-inner space-y-3">
                     <div class="flex items-center justify-between pb-2 border-b border-white/5">
-                      <span class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider">Tasa estimada al vencimiento</span>
+                      <span class="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider" data-i18n="proy.estRateTitle">Tasa estimada al vencimiento</span>
                       <span id="proyTasaResultBadge"
                         class="text-[10px] md:text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">+0.00%</span>
                     </div>
@@ -1950,7 +2052,7 @@
                         <span id="proyTasaActualComparativa" class="block text-[10px] md:text-xs text-slate-500 mt-0.5">Tasa actual: Bs --,--</span>
                       </div>
                       <div class="text-right">
-                        <span class="text-[10px] md:text-xs text-slate-400 font-semibold block">Pérdida de Poder Adquisitivo</span>
+                        <span class="text-[10px] md:text-xs text-slate-400 font-semibold block" data-i18n="proy.powerLossLabel">Pérdida de Poder Adquisitivo</span>
                         <span id="proyPoderAdquisitivoLoss"
                           class="text-xs md:text-sm font-extrabold text-red-400 font-mono">--%</span>
                       </div>
@@ -1960,19 +2062,19 @@
                   <div id="proySimulacionCard"
                     class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-slate-300 space-y-1.5">
                     <div class="flex items-center justify-between font-semibold text-[11px] md:text-xs text-blue-300">
-                      <span>💵 Requerimiento para tu cálculo:</span>
+                      <span data-i18n="proy.reqTitle">💵 Requerimiento para tu cálculo:</span>
                       <span id="proyMontoDivisaRef" class="font-bold">100 USD</span>
                     </div>
                     <div class="flex items-center justify-between text-[11px] md:text-xs">
-                      <span class="text-slate-400">Costo actual:</span>
+                      <span class="text-slate-400" data-i18n="proy.costToday">Costo actual:</span>
                       <span id="proyCostoHoyBs" class="font-mono font-bold text-slate-200">Bs --</span>
                     </div>
                     <div class="flex items-center justify-between text-[11px] md:text-xs">
-                      <span class="text-slate-400">Costo proyectado:</span>
+                      <span class="text-slate-400" data-i18n="proy.costProjected">Costo proyectado:</span>
                       <span id="proyCostoProyectadoBs" class="font-mono font-extrabold text-amber-300">Bs --</span>
                     </div>
                     <div class="flex items-center justify-between text-[10px] md:text-xs pt-1.5 border-t border-blue-400/20 text-slate-400">
-                      <span>Presupuesto adicional necesario:</span>
+                      <span data-i18n="proy.extraBudget">Presupuesto adicional necesario:</span>
                       <span id="proyDiferenciaBs" class="font-bold text-emerald-400">+Bs --</span>
                     </div>
                   </div>
@@ -1983,7 +2085,7 @@
                   <div class="space-y-2">
                     <div class="flex items-center justify-between text-[10px] md:text-xs">
                       <span class="text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
-                        <span>📊</span> Tendencia Real + Estimada
+                        <span>📊</span> <span data-i18n="proy.chartTitle">Tendencia Real + Estimada</span>
                       </span>
                       <span id="proyChartHorizonBadge"
                         class="text-[9px] md:text-[10px] px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold border border-blue-500/25">Histórico 30d ➔ +30d</span>
@@ -1995,13 +2097,13 @@
                       </div>
                       <div class="flex items-center justify-center gap-4 md:gap-6 text-[9px] md:text-xs text-slate-400 pt-2.5 border-t border-white/5 select-none">
                         <span class="flex items-center gap-1.5">
-                          <span class="w-3.5 h-0.5 bg-blue-400 rounded-full inline-block"></span> Histórico BCV
+                          <span class="w-3.5 h-0.5 bg-blue-400 rounded-full inline-block"></span> <span data-i18n="proy.legendHist">Histórico BCV</span>
                         </span>
                         <span class="flex items-center gap-1.5">
-                          <span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span> Proyección estimada
+                          <span class="w-3.5 h-0.5 border-t-2 border-dashed border-amber-400 inline-block"></span> <span data-i18n="proy.legendProj">Proyección estimada</span>
                         </span>
                         <span class="flex items-center gap-1.5">
-                          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Hoy
+                          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> <span data-i18n="proy.legendToday">Hoy</span>
                         </span>
                       </div>
                     </div>
@@ -2009,7 +2111,7 @@
 
                   <button type="button" id="btnAplicarProyeccionConv"
                     class="w-full py-2.5 md:py-3.5 px-4 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 border border-blue-400/30 text-xs md:text-sm font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-md">
-                    <span>✨ Simular esta tasa proyectada en la calculadora</span>
+                    <span data-i18n="proy.simulateBtn">✨ Simular esta tasa proyectada en la calculadora</span>
                   </button>
                 </div>
               </div>
@@ -2025,11 +2127,11 @@
       <div class="glass-segment rounded-2xl p-1.5 flex gap-1.5 border border-white/10 max-w-md mx-auto select-none">
         <button type="button" id="histSubTabRatesBtn"
           class="flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition flex items-center justify-center gap-1.5">
-          <span>📈</span> <span>Tasas Históricas</span>
+          <span>📈</span> <span data-i18n="hist.tabRates">Tasas Históricas</span>
         </button>
         <button type="button" id="histSubTabCalcsBtn"
           class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition flex items-center justify-center gap-1.5">
-          <span>🕒</span> <span>Mis Cálculos</span>
+          <span>🕒</span> <span data-i18n="hist.tabCalcs">Mis Cálculos</span>
           <span id="calcHistoryCountBadge"
             class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">0</span>
         </button>
@@ -2043,8 +2145,8 @@
             <div class="flex items-center gap-2.5">
               <span class="text-blue-400 text-sm">📈</span>
               <div>
-                <p class="text-xs sm:text-sm font-bold text-slate-200">Evolución de Tasas de Cambio</p>
-                <p id="bcvHistSummary" class="text-[10px] text-slate-400 mt-0.5">Consulta rangos rápidos o filtra mes a mes</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-200" data-i18n="hist.ratesTitle">Evolución de Tasas de Cambio</p>
+                <p id="bcvHistSummary" class="text-[10px] text-slate-400 mt-0.5" data-i18n="hist.ratesSub">Consulta rangos rápidos o filtra mes a mes</p>
               </div>
             </div>
           </div>
@@ -2052,15 +2154,18 @@
           <div id="bcvHistContent" class="p-4 sm:p-5 space-y-4">
             <div class="glass-segment rounded-xl p-1 flex gap-1">
               <button id="btnHistSourceDolarBcv" type="button"
-                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200">
+                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-400/30 transition-all duration-200"
+                data-i18n="hist.srcUsd">
                 💵 Dólar Oficial
               </button>
               <button id="btnHistSourceEuroBcv" type="button"
-                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent">
+                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                data-i18n="hist.srcEur">
                 💶 Euro Oficial
               </button>
               <button id="btnHistSourceDolarParalelo" type="button"
-                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent">
+                class="flex-1 text-[10px] sm:text-xs font-semibold py-2 rounded-lg text-slate-400 hover:text-slate-300 transition-all duration-200 border border-transparent"
+                data-i18n="hist.srcPar">
                 🪙 Paralelo
               </button>
             </div>
@@ -2087,25 +2192,25 @@
               <button id="btnBcvPeriodCustom" type="button"
                 class="bcv-range-btn w-full text-xs font-semibold py-2 px-3.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 transition-all flex items-center justify-center gap-2 shadow-sm"
                 data-dias="custom">
-                <span>📅</span> <span>Filtrar Mes Específico (Mes a Mes)</span>
+                <span>📅</span> <span data-i18n="hist.filterMonthBtn">Filtrar Mes Específico (Mes a Mes)</span>
               </button>
             </div>
 
             <div id="bcvHistCustomMonthContainer" class="hidden p-3 rounded-xl glass-segment border border-white/10 space-y-2.5">
               <div class="flex items-center justify-between text-xs text-slate-400">
                 <span class="font-bold text-slate-300 flex items-center gap-1.5">
-                  <span>🗓️</span> Selecciona el mes a consultar:
+                  <span>🗓️</span> <span data-i18n="hist.selectMonthLabel">Selecciona el mes a consultar:</span>
                 </span>
                 <span id="bcvHistCustomSelectedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-bold border border-blue-400/30">--</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div class="space-y-1">
-                  <label for="bcvHistCustomYearSelect" class="text-[10px] uppercase font-bold text-slate-400">Año</label>
+                  <label for="bcvHistCustomYearSelect" class="text-[10px] uppercase font-bold text-slate-400" data-i18n="hist.yearLabel">Año</label>
                   <select id="bcvHistCustomYearSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
                   </select>
                 </div>
                 <div class="space-y-1">
-                  <label for="bcvHistCustomMonthSelect" class="text-[10px] uppercase font-bold text-slate-400">Mes</label>
+                  <label for="bcvHistCustomMonthSelect" class="text-[10px] uppercase font-bold text-slate-400" data-i18n="hist.monthLabel">Mes</label>
                   <select id="bcvHistCustomMonthSelect" class="w-full glass-input text-xs font-bold rounded-lg px-2.5 py-1.5 text-slate-200 border border-white/10 focus:outline-none focus:ring-1 focus:ring-blue-400">
                   </select>
                 </div>
@@ -2114,15 +2219,15 @@
 
             <div class="grid grid-cols-3 gap-2 text-center glass-segment p-2.5 rounded-xl border border-white/5">
               <div>
-                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Tasa Inicial</p>
+                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold" data-i18n="hist.statInit">Tasa Inicial</p>
                 <p id="statBcvInicial" class="text-xs font-bold text-slate-300">Bs --</p>
               </div>
               <div>
-                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Tasa Final</p>
+                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold" data-i18n="hist.statFinal">Tasa Final</p>
                 <p id="statBcvFinal" class="text-xs font-bold text-slate-300">Bs --</p>
               </div>
               <div>
-                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold">Variación</p>
+                <p class="text-[9px] text-slate-500 uppercase tracking-wider font-semibold" data-i18n="hist.statVar">Variación</p>
                 <p id="statBcvVar" class="text-xs font-bold text-slate-300">--%</p>
               </div>
             </div>
@@ -2138,7 +2243,7 @@
                   class="text-slate-500 text-[10px] font-semibold block mt-0.5 whitespace-nowrap">-- diario</span>
               </div>
 
-              <div id="bcvHistLoading" class="text-xs text-slate-500 text-center py-10 animate-pulse">
+              <div id="bcvHistLoading" class="text-xs text-slate-500 text-center py-10 animate-pulse" data-i18n="hist.loadingRates">
                 Consultando cotizaciones históricas...
               </div>
 
@@ -2156,12 +2261,12 @@
           <div id="calcHistoryContent" class="p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between pb-2.5 border-b border-white/5">
               <div>
-                <span class="text-xs sm:text-sm font-bold text-slate-200 block">🕒 Historial de Cálculos</span>
-                <span class="text-[10px] text-slate-400">Toca «↩️ Cargar» para llevar cualquier conversión a la Calculadora</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-200 block" data-i18n="hist.calcsTitle">🕒 Historial de Cálculos</span>
+                <span class="text-[10px] text-slate-400" data-i18n="hist.calcsSub">Toca «↩️ Cargar» para llevar cualquier conversión a la Calculadora</span>
               </div>
               <button type="button" id="clearCalcHistoryBtn"
                 class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 transition px-2.5 py-1 rounded-lg hover:bg-red-500/10 active:scale-95">
-                <i class="fa-solid fa-trash-can text-[10px]"></i> <span>Limpiar</span>
+                <i class="fa-solid fa-trash-can text-[10px]"></i> <span data-i18n="common.clean">Limpiar</span>
               </button>
             </div>
 
@@ -2185,9 +2290,9 @@
 
       <div>
         <h3 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
-          <span>📲</span> <span>Datos de Pago Móvil</span>
+          <span>📲</span> <span data-i18n="tools.cardPmTitle">Datos de Pago Móvil</span>
         </h3>
-        <p class="text-[11px] text-slate-400 mt-0.5">Elige tu banco y envía o copia con o sin monto.</p>
+        <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="pm.quickModalSub">Elige tu banco y envía o copia con o sin monto.</p>
       </div>
 
       <div id="quickPmAccountsSelector" class="space-y-2">
@@ -2198,11 +2303,11 @@
         <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
           <button type="button" id="quickPmModeOnlyDataBtn"
             class="flex-1 py-2 px-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
-            📄 Solo mis datos
+            📄 <span data-i18n="pm.onlyData">Solo mis datos</span>
           </button>
           <button type="button" id="quickPmModeWithAmountBtn"
             class="flex-1 py-2 px-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
-            💰 Datos + Monto
+            💰 <span data-i18n="pm.dataWithAmount">Datos + Monto</span>
           </button>
         </div>
 
@@ -2212,17 +2317,19 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button type="button" id="quickPmCopyBankBtn"
             class="py-2.5 px-3 rounded-xl glass-input hover:bg-white/10 text-slate-200 hover:text-blue-400 text-xs font-extrabold transition">
-            📋 Copiar para App Bancaria
+            📋 <span data-i18n="pm.copyBankBtn">Copiar para App Bancaria</span>
           </button>
           <button type="button" id="quickPmShareBtn"
-            class="py-2.5 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition">
+            class="py-2.5 px-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold shadow-md transition"
+            data-i18n="pm.shareShortBtn">
             📤 Compartir datos / cobro
           </button>
         </div>
       </div>
 
       <button type="button" id="quickPmGoManageBtn"
-        class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-blue-400 transition">
+        class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-blue-400 transition"
+        data-i18n="pm.manageAccountsBtn">
         ⚙️ Gestionar o agregar cuentas de Pago Móvil
       </button>
     </div>
@@ -2242,17 +2349,18 @@
       <div class="text-center pb-4 mb-4 border-b border-white/5">
         <h3 class="text-xl font-bold tracking-tight text-slate-100 flex items-center justify-center gap-2">
           Valo <span
-            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.9.1</span>
+            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.10.0</span>
         </h3>
-        <p class="text-[11px] text-slate-400 mt-2 font-medium">Acerca de la Aplicación</p>
+        <p class="text-[11px] text-slate-400 mt-2 font-medium" data-i18n="about.subtitle">Acerca de la Aplicación</p>
         <div class="mt-2 text-[10px] text-slate-500 flex flex-col items-center gap-1.5 select-none">
-          <span class="font-medium text-slate-400">Hecho por Carlitos :p</span>
+          <span class="font-medium text-slate-400" data-i18n="about.author">Hecho por Carlitos :p</span>
           <a href="https://github.com/carlettocoding/valo-calculadora" target="_blank" rel="noopener noreferrer"
             class="text-blue-400 hover:text-blue-300 transition underline decoration-dotted underline-offset-4 flex items-center gap-1">
             💻 GitHub Repository
           </a>
           <button id="showPwaInstructionsBtn" type="button"
-            class="mt-1 text-xs text-blue-400 hover:text-blue-300 font-bold transition flex items-center gap-1 decoration-dotted underline underline-offset-4">
+            class="mt-1 text-xs text-blue-400 hover:text-blue-300 font-bold transition flex items-center gap-1 decoration-dotted underline underline-offset-4"
+            data-i18n="about.howToInstall">
             📲 ¿Cómo instalar la APP?
           </button>
         </div>
@@ -2261,24 +2369,38 @@
       <div
         class="bg-amber-500/5 rounded-xl border border-amber-500/25 p-3.5 mb-6 text-xs text-amber-400/90 leading-relaxed flex gap-2.5 items-start">
         <span class="text-base leading-none">⚠️</span>
-        <p><strong>Cálculo referencial.</strong> Verifica siempre las tasas oficiales en los portales autorizados antes
+        <p data-i18n-html="about.disclaimer"><strong>Cálculo referencial.</strong> Verifica siempre las tasas oficiales en los portales autorizados antes
           de realizar cualquier operación bancaria o de intercambio.</p>
       </div>
 
       <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-1.5">
-        <i class="fa-solid fa-clock-rotate-left text-blue-400"></i> Historial de Cambios y Versiones
+        <i class="fa-solid fa-clock-rotate-left text-blue-400"></i> <span data-i18n="about.changelogTitle">Historial de Cambios y Versiones</span>
       </h4>
 
       <div class="space-y-5 text-left max-h-[40vh] overflow-y-auto pr-2">
-        <!-- v1.9.1 (Actual) -->
+        <!-- v1.10.0 (Actual) -->
         <div class="border-l-2 border-sky-400 pl-4 relative">
           <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-sky-400"></div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="font-bold text-slate-100 text-sm">v1.9.1</span>
+            <span class="font-bold text-slate-100 text-sm">v1.10.0</span>
             <span
               class="text-[9px] bg-sky-500/15 text-sky-400 px-1.5 py-0.5 rounded-full border border-sky-500/30 font-bold">Actual</span>
           </div>
-          <p class="text-xs font-semibold text-sky-400/90 mb-2">Tarjeta de Tasa Promedio en Panel Principal y Cabecera Compacta en PWA</p>
+          <p class="text-xs font-semibold text-sky-400/90 mb-2">Alertas Instantáneas BCV vía Web Push y Soporte Multilenguaje (ES / EN / PT)</p>
+          <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
+            <li><strong>Notificaciones Push del BCV en Tiempo Real:</strong> Nueva opción en Ajustes (⚙️) para suscribirse a alertas instantáneas cuando el BCV publica la tasa del día siguiente, con variación porcentual y soporte para PWA instalada en iPhone (iOS 16.4+) y Android.</li>
+            <li><strong>Botón de Prueba Integrado:</strong> Permite enviar una notificación de prueba directamente al dispositivo suscrito para verificar la entrega al instante.</li>
+            <li><strong>Soporte Multilenguaje 100% Offline (Español, Inglés y Portugués):</strong> Selector de idioma en Ajustes (⚙️) con detección automática del navegador, persistencia local y traducción completa de la calculadora y herramientas.</li>
+          </ul>
+        </div>
+
+        <!-- v1.9.1 -->
+        <div class="border-l-2 border-slate-700 pl-4 relative">
+          <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-slate-700"></div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-bold text-slate-100 text-sm">v1.9.1</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Tarjeta de Tasa Promedio en Panel Principal y Cabecera Compacta en PWA</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
             <li><strong>Tarjeta de Tasa Promedio en Panel Hero:</strong> Incorporada la cuarta tarjeta dedicada <code>⚖️ Promedio</code> directamente en el módulo superior de Tasas Oficiales y de Mercado (cuadrícula simétrica 2×2 en móvil y 4 columnas en escritorio, unificada con Valo iOS), mostrando en vivo la media entre Dólar BCV y USDT P2P tanto para la tasa del día como al previsualizar la Tasa Nueva.</li>
             <li><strong>Optimización de Espaciado Superior en PWA:</strong> Eliminado el exceso de margen superior ("frente") entre la barra de estado del teléfono y la fila del título y botones de acción cuando la app se abre desde el ícono de inicio (modo standalone), manteniendo nitidez total debajo del borde superior del sistema.</li>
@@ -2619,10 +2741,10 @@
       </button>
 
       <div class="text-center pb-3 mb-4 border-b border-white/5">
-        <h3 class="text-lg font-bold tracking-tight text-slate-100 flex items-center justify-center gap-2 select-none">
+        <h3 class="text-lg font-bold tracking-tight text-slate-100 flex items-center justify-center gap-2 select-none" data-i18n="pwa.modalTitle">
           📲 Instalar como APP
         </h3>
-        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed" data-i18n="pwa.modalSubtitle">
           Disfruta de la mejor experiencia de usuario en tu dispositivo.
         </p>
       </div>
@@ -2634,7 +2756,8 @@
         </div>
 
         <button id="closeAppInstallModalBtn2" type="button"
-          class="w-full text-xs font-bold bg-blue-500 hover:bg-blue-400 text-white py-2.5 rounded-xl transition active:scale-95 shadow-md">
+          class="w-full text-xs font-bold bg-blue-500 hover:bg-blue-400 text-white py-2.5 rounded-xl transition active:scale-95 shadow-md"
+          data-i18n="common.understand">
           Entendido
         </button>
       </div>
@@ -2967,19 +3090,19 @@
       });
 
       if (convActiveOption === 'DOLAR') {
-        $('convLabelDivisa').textContent = 'Dólares (USD)';
+        $('convLabelDivisa').textContent = t('calc.labelUsd');
         $('convSimboloDivisa').textContent = '$';
       } else if (convActiveOption === 'EURO') {
-        $('convLabelDivisa').textContent = 'Euros (EUR)';
+        $('convLabelDivisa').textContent = t('calc.labelEur');
         $('convSimboloDivisa').textContent = '€';
       } else if (convActiveOption === 'USDT') {
-        $('convLabelDivisa').textContent = 'USDT (Binance)';
+        $('convLabelDivisa').textContent = t('calc.labelUsdt');
         $('convSimboloDivisa').textContent = '₮';
       } else if (convActiveOption === 'PROMEDIO') {
-        $('convLabelDivisa').textContent = 'Dólares (Tasa Promedio)';
+        $('convLabelDivisa').textContent = t('calc.labelProm');
         $('convSimboloDivisa').textContent = '$';
       } else if (convActiveOption === 'PROPIA') {
-        $('convLabelDivisa').textContent = 'Divisas (USD/EUR)';
+        $('convLabelDivisa').textContent = t('calc.labelPropia');
         $('convSimboloDivisa').textContent = '$';
       }
 
@@ -2991,19 +3114,19 @@
         if (convActiveOption === 'DOLAR' || convActiveOption === 'EURO' || convActiveOption === 'USDT') {
           toggleHistoricoConvBtn.classList.remove('hidden');
 
-          let labelBtnText = "¿Quieres usar la tasa de otro día? Buscar tasa histórica";
-          let labelDateText = "Fecha de la tasa";
+          let labelBtnText = t('calc.histBtnDolar');
+          let labelDateText = t('calc.histLabelDolar');
           if (convActiveOption === 'DOLAR') {
-            labelBtnText = "¿Quieres usar el Dólar BCV de otro día? Buscar histórica";
-            labelDateText = "Fecha de la tasa Dólar BCV";
+            labelBtnText = t('calc.histBtnDolar');
+            labelDateText = t('calc.histLabelDolar');
             if (usdtNota) usdtNota.classList.add('hidden');
           } else if (convActiveOption === 'EURO') {
-            labelBtnText = "¿Quieres usar el Euro BCV de otro día? Buscar histórica";
-            labelDateText = "Fecha de la tasa Euro BCV";
+            labelBtnText = t('calc.histBtnEuro');
+            labelDateText = t('calc.histLabelEuro');
             if (usdtNota) usdtNota.classList.add('hidden');
           } else if (convActiveOption === 'USDT') {
-            labelBtnText = "¿Quieres consultar la tasa histórica del Dólar Paralelo? (Referencial USDT)";
-            labelDateText = "Fecha de la tasa Dólar Paralelo (Referencial para USDT)";
+            labelBtnText = t('calc.histBtnUsdt');
+            labelDateText = t('calc.histLabelUsdt');
             if (usdtNota) usdtNota.classList.remove('hidden');
           }
           toggleHistoricoConvBtn.textContent = labelBtnText;
@@ -3119,8 +3242,8 @@
       const tasaActual = getTasaConvertidor();
       const simbolo = (convActiveOption === 'EURO') ? '€' : ((convActiveOption === 'USDT') ? '₮' : '$');
 
-      const notaHistorica = (convUsandoHistorico && convTasaHistorica) ? ` (Histórica ${convFechaHistoricaTexto})` : '';
-      $('convTasaAplicada').textContent = tasaActual > 0 ? fmtBs(tasaActual) + notaHistorica : (convActiveOption === 'PROPIA' ? 'Tasa no definida' : 'Sin conexión');
+      const notaHistorica = (convUsandoHistorico && convTasaHistorica) ? ` (${t('calc.historicalTag', { date: convFechaHistoricaTexto })})` : '';
+      $('convTasaAplicada').textContent = tasaActual > 0 ? fmtBs(tasaActual) + notaHistorica : (convActiveOption === 'PROPIA' ? t('calc.customRateUnset') : t('common.noConnection'));
       if (tasaActual <= 0) return;
 
       let divisaAmount = 0;
@@ -3873,8 +3996,8 @@
 
       if (pingDot) pingDot.classList.remove('hidden');
       if (dot) dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-emerald-500';
-      if (titleEl) titleEl.textContent = 'Sincronización Automática';
-      if (updateEl) updateEl.textContent = `Sincronizado ${timestampTexto}`;
+      if (titleEl) titleEl.textContent = t('sync.autoTitle');
+      if (updateEl) updateEl.textContent = t('sync.synced', { time: timestampTexto });
     }
 
     function setSyncStatusOffline(ultimaGuardada) {
@@ -3885,9 +4008,9 @@
 
       if (pingDot) pingDot.classList.add('hidden');
       if (dot) dot.className = 'relative inline-flex rounded-full h-2 w-2 bg-amber-500';
-      if (titleEl) titleEl.textContent = 'Modo Sin Conexión';
+      if (titleEl) titleEl.textContent = t('sync.offlineTitle');
       if (updateEl) {
-        updateEl.textContent = ultimaGuardada ? `Última tasa: ${ultimaGuardada}` : 'Sin conexión (Datos guardados)';
+        updateEl.textContent = ultimaGuardada ? t('sync.offlineSaved', { time: ultimaGuardada }) : t('sync.offlineLocal');
       }
     }
 
@@ -4161,8 +4284,8 @@
           const isHigher = diffRaw >= 0;
           const signSymbol = isHigher ? '+' : '−';
           const iconBadge = isHigher
-            ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/25 text-blue-300 font-extrabold border border-blue-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▲</span> + Mayor</span>'
-            : '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-300 font-extrabold border border-rose-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▼</span> − Menor</span>';
+            ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/25 text-blue-300 font-extrabold border border-blue-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▲</span> ${t('hero.higher')}</span>`
+            : `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-300 font-extrabold border border-rose-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▼</span> ${t('hero.lower')}</span>`;
           const colorClass = isHigher ? 'text-blue-300' : 'text-rose-400';
           const cardEl = $('cardSpreadDolarUsdt');
           if (cardEl) {
@@ -4188,8 +4311,8 @@
           const isHigherEur = diffEurRaw >= 0;
           const signSymbolEur = isHigherEur ? '+' : '−';
           const iconBadgeEur = isHigherEur
-            ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-purple-500/25 text-purple-300 font-extrabold border border-purple-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▲</span> + Mayor</span>'
-            : '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-300 font-extrabold border border-rose-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▼</span> − Menor</span>';
+            ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-purple-500/25 text-purple-300 font-extrabold border border-purple-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▲</span> ${t('hero.higher')}</span>`
+            : `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500/25 text-rose-300 font-extrabold border border-rose-400/40 inline-flex items-center gap-0.5 shadow-sm whitespace-nowrap leading-none shrink-0"><span class="text-[8px]">▼</span> ${t('hero.lower')}</span>`;
           const colorClassEur = isHigherEur ? 'text-purple-300' : 'text-rose-400';
           const cardEurEl = $('cardSpreadEuroUsdt');
           if (cardEurEl) {
@@ -4216,12 +4339,12 @@
 
     // Eventos de Red (Online / Offline)
     window.addEventListener('online', async () => {
-      mostrarToastRed('¡Conexión restablecida! Actualizando tasas...', '📶', 4000);
+      mostrarToastRed(t('sync.netRestored'), '📶', 4000);
       await consultarTasasEnTiempoReal();
     });
 
     window.addEventListener('offline', () => {
-      mostrarToastRed('Modo sin conexión. Usando datos guardados.', '⚠️', 3500);
+      mostrarToastRed(t('sync.netOffline'), '⚠️', 3500);
       const ultimaGuardada = localStorage.getItem('ratesLastSuccessfulUpdate');
       setSyncStatusOffline(ultimaGuardada);
     });
@@ -4395,7 +4518,7 @@
     let bcvHistCustomYear = null;
     let bcvHistCustomMonth = null; // 0 a 11
 
-    const mesesNombres = [
+    const mesesNombres = Array.isArray(t('common.months')) ? t('common.months') : [
       'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
       'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
     ];
@@ -5215,11 +5338,11 @@
 
     // Manejador de Base de Análisis Configurable en Proyección
     const baselineDetails = {
-      30: 'Inercia reciente (30 días): Refleja la tendencia de depreciación mensual de las últimas semanas.',
-      60: 'Tendencia bimensual (60 días): Suaviza picos temporales y considera dos meses de cotizaciones.',
-      90: 'Trimestre económico (90 días): Perspectiva macroeconómica trimestral de intervención cambiaria.',
-      180: 'Semestre (180 días): Absorbe ciclos estacionales y devaluación sostenida.',
-      365: 'Año completo (1A): Tasa anualizada histórica de deslizamiento cambiario del BCV.'
+      30: t('proy.baselineDetail30'),
+      60: t('proy.baselineDetail60'),
+      90: t('proy.baselineDetail90'),
+      180: t('proy.baselineDetail180'),
+      365: t('proy.baselineDetail365')
     };
 
     document.querySelectorAll('.btn-proy-baseline').forEach(btn => {
@@ -5233,7 +5356,7 @@
         proyBaselineDays = days;
 
         const badge = $('proyBaselineBadge');
-        if (badge) badge.textContent = days === 365 ? '1 Año' : `${days} Días`;
+        if (badge) badge.textContent = days === 365 ? t('proy.baselineYear') : t('proy.baselineDays', { d: days });
 
         const detail = $('proyBaselineDetail');
         if (detail && baselineDetails[days]) detail.textContent = baselineDetails[days];
@@ -5365,11 +5488,11 @@
 
     // Hub de Herramientas (Abrir / Volver)
     const TOOL_TITLES = {
-      pagomovil: '📲 Datos de Pago Móvil',
-      comparador: '⚖️ Comparador de Precios',
-      vuelto: '💵 Calculadora de Vuelto Mixto',
-      compras: '🛒 Lista de Compras y Presupuesto',
-      proyeccion: '🔮 Proyección Cambiaria e Inflación'
+      pagomovil: t('tools.toolTitlePm'),
+      comparador: t('tools.toolTitleComp'),
+      vuelto: t('tools.toolTitleVuelto'),
+      compras: t('tools.toolTitleShop'),
+      proyeccion: t('tools.toolTitleProy')
     };
 
     function openToolFromHub(toolKey) {
@@ -5587,14 +5710,14 @@
       const accounts = getPmAccounts();
       const activeAcc = getActivePmAccount();
       const hubBadge = $('hubBadgePagoMovil');
-      if (hubBadge) hubBadge.textContent = `${accounts.length} ${accounts.length === 1 ? 'cuenta' : 'cuentas'}`;
+      if (hubBadge) hubBadge.textContent = accounts.length === 1 ? t('tools.cardPmBadgeOne') : t('tools.cardPmBadge', { n: accounts.length });
 
       const listEl = $('pmAccountsList');
       if (listEl) {
         if (accounts.length === 0) {
           listEl.innerHTML = `
             <div class="p-4 rounded-xl glass-segment border border-white/5 text-center text-xs text-slate-400">
-              Aún no tienes cuentas guardadas. Pulsa <strong>+ Agregar</strong> para registrar tu primer banco.
+              ${t('pm.emptyList')}
             </div>
           `;
           $('pmAccountForm')?.classList.remove('hidden');
@@ -5885,12 +6008,13 @@
       if (breakEl) {
         if (valA > 0 && usdtRate > 0) {
           const maxBs = valA * usdtRate;
+          const maxLbl = t('comp.maxPrefix');
           if (compModeB === 'USD_BCV' && usdBcv > 0) {
-            breakEl.textContent = `Máx. $${(maxBs / usdBcv).toFixed(2).replace('.', ',')} BCV`;
+            breakEl.textContent = `${maxLbl} $${(maxBs / usdBcv).toFixed(2).replace('.', ',')} BCV`;
           } else if (compModeB === 'EUR_BCV' && eurBcv > 0) {
-            breakEl.textContent = `Máx. €${(maxBs / eurBcv).toFixed(2).replace('.', ',')} BCV`;
+            breakEl.textContent = `${maxLbl} €${(maxBs / eurBcv).toFixed(2).replace('.', ',')} BCV`;
           } else {
-            breakEl.textContent = `Máx. ${fmtBs(maxBs, 2)}`;
+            breakEl.textContent = `${maxLbl} ${fmtBs(maxBs, 2)}`;
           }
         } else {
           breakEl.textContent = '--';
@@ -5903,9 +6027,9 @@
       const savingsEl = $('compNetSavings');
 
       if (valA <= 0 || valB <= 0 || usdtRate <= 0) {
-        if (badge) { badge.textContent = 'Esperando montos'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300'; }
-        if (title) title.textContent = 'Ingresa ambas ofertas para comparar';
-        if (sub) sub.textContent = 'Calcularemos el costo real al valor de reposición USDT P2P.';
+        if (badge) { badge.textContent = t('comp.waitingBadge'); badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300'; }
+        if (title) title.textContent = t('comp.waitingTitle');
+        if (sub) sub.textContent = t('comp.waitingSub');
         if (savingsEl) savingsEl.textContent = '$0,00 (0%)';
         return;
       }
@@ -5919,18 +6043,19 @@
         savingsEl.textContent = `$${diffUsd.toFixed(2).replace('.', ',')} (${pct.toFixed(1)}%)`;
       }
 
+      const diffStr = diffUsd.toFixed(2).replace('.', ',');
       if (Math.abs(valA - realUsdtB) < 0.02) {
-        if (badge) { badge.textContent = '⚖️ Empate Técnico'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30'; }
-        if (title) title.textContent = 'Ambas ofertas cuestan prácticamente lo mismo';
-        if (sub) sub.textContent = 'Elige la opción que te resulte más cómoda de pagar.';
+        if (badge) { badge.textContent = t('comp.tieBadge'); badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30'; }
+        if (title) title.textContent = t('comp.tieTitle');
+        if (sub) sub.textContent = t('comp.tieSub');
       } else if (realUsdtB < valA) {
-        if (badge) { badge.textContent = '🏛️ Conviene Oferta B (Pagar en Bs)'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/25 text-blue-300 border border-blue-400/40'; }
-        if (title) title.textContent = `Ahorras $${diffUsd.toFixed(2).replace('.', ',')} pagando en Bolívares`;
-        if (sub) sub.textContent = `Equivale a ahorrar ${fmtBs(diffBs, 2)} (${pct.toFixed(1)}% menos que pagar $${valA.toFixed(2)} en divisas).`;
+        if (badge) { badge.textContent = t('comp.winBBadge'); badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/25 text-blue-300 border border-blue-400/40'; }
+        if (title) title.textContent = t('comp.winBTitle', { diff: diffStr });
+        if (sub) sub.textContent = t('comp.winBSub', { bs: fmtBs(diffBs, 2), pct: pct.toFixed(1), valA: valA.toFixed(2) });
       } else {
-        if (badge) { badge.textContent = '💵 Conviene Oferta A (Pagar en Divisas)'; badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'; }
-        if (title) title.textContent = `Ahorras $${diffUsd.toFixed(2).replace('.', ',')} pagando en Divisas / USDT`;
-        if (sub) sub.textContent = `Pagar la Oferta B equivale realmente a $${realUsdtB.toFixed(2).replace('.', ',')} (${fmtBs(diffBs, 2)} más caro).`;
+        if (badge) { badge.textContent = t('comp.winABadge'); badge.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'; }
+        if (title) title.textContent = t('comp.winATitle', { diff: diffStr });
+        if (sub) sub.textContent = t('comp.winASub', { realB: realUsdtB.toFixed(2).replace('.', ','), bs: fmtBs(diffBs, 2) });
       }
     }
 
@@ -6004,10 +6129,10 @@
       const restoBsEl = $('vueltoRestoBsFinal');
 
       if (cuentaUsd <= 0 && totalRecibidoEquivUsd <= 0) {
-        if (lbl) lbl.textContent = 'Vuelto total a entregar';
+        if (lbl) lbl.textContent = t('vuelto.changeTotalLabel');
         if (eqUsd) { eqUsd.textContent = '$0,00'; eqUsd.className = 'text-2xl sm:text-3xl font-black text-emerald-400 font-mono'; }
-        if (eqBs) eqBs.textContent = 'Equivalente a Bs 0,00';
-        if (restoSub) restoSub.textContent = '($0,00 restantes)';
+        if (eqBs) eqBs.textContent = t('vuelto.equivTo', { bs: 'Bs 0,00' });
+        if (restoSub) restoSub.textContent = t('vuelto.remainingZero');
         if (restoBsEl) restoBsEl.textContent = 'Bs 0,00';
         return;
       }
@@ -6015,30 +6140,30 @@
       if (diffUsd < -0.004) {
         const faltaUsd = Math.abs(diffUsd);
         const faltaBs = faltaUsd * tasa;
-        if (lbl) lbl.textContent = '⚠️ Falta por cobrar al cliente';
+        if (lbl) lbl.textContent = t('vuelto.missingLabel');
         if (eqUsd) { eqUsd.textContent = `-$${faltaUsd.toFixed(2).replace('.', ',')}`; eqUsd.className = 'text-2xl sm:text-3xl font-black text-rose-400 font-mono'; }
-        if (eqBs) eqBs.textContent = `Faltan ${fmtBs(faltaBs, 2)}`;
-        if (restoSub) restoSub.textContent = '(Pago incompleto)';
+        if (eqBs) eqBs.textContent = t('vuelto.missingBs', { bs: fmtBs(faltaBs, 2) });
+        if (restoSub) restoSub.textContent = t('vuelto.incompletePay');
         if (restoBsEl) restoBsEl.textContent = 'Bs 0,00';
         return;
       }
 
       const vueltoUsd = Math.max(0, diffUsd);
       const vueltoBs = vueltoUsd * tasa;
-      if (lbl) lbl.textContent = 'Vuelto total a entregar';
+      if (lbl) lbl.textContent = t('vuelto.changeTotalLabel');
       if (eqUsd) { eqUsd.textContent = `$${vueltoUsd.toFixed(2).replace('.', ',')}`; eqUsd.className = 'text-2xl sm:text-3xl font-black text-emerald-400 font-mono'; }
-      if (eqBs) eqBs.textContent = `Equivalente a ${fmtBs(vueltoBs, 2)}`;
+      if (eqBs) eqBs.textContent = t('vuelto.equivTo', { bs: fmtBs(vueltoBs, 2) });
 
       const entregaEfectivoUsd = limpiarNumero($('vueltoEntregaUsdInput')?.value || '');
       const restoUsd = vueltoUsd - entregaEfectivoUsd;
 
       if (restoUsd < -0.004) {
-        if (restoSub) restoSub.textContent = `⚠️ Excedes el vuelto por $${Math.abs(restoUsd).toFixed(2)}`;
+        if (restoSub) restoSub.textContent = t('vuelto.exceedsSub', { usd: Math.abs(restoUsd).toFixed(2) });
         if (restoBsEl) restoBsEl.textContent = 'Bs 0,00';
       } else {
         const restoPosUsd = Math.max(0, restoUsd);
         const restoPosBs = restoPosUsd * tasa;
-        if (restoSub) restoSub.textContent = `($${restoPosUsd.toFixed(2).replace('.', ',')} en Bs a ${fmtBs(tasa, 2)})`;
+        if (restoSub) restoSub.textContent = t('vuelto.remainingSub', { usd: restoPosUsd.toFixed(2).replace('.', ','), rate: fmtBs(tasa, 2) });
         if (restoBsEl) restoBsEl.textContent = fmtBs(restoPosBs, 2);
       }
     }
@@ -6136,7 +6261,7 @@
       }
 
       const hubBadge = $('hubBadgeCompras');
-      if (hubBadge) hubBadge.textContent = `${shopState.items.length} ${shopState.items.length === 1 ? 'artículo' : 'artículos'}`;
+      if (hubBadge) hubBadge.textContent = shopState.items.length === 1 ? t('tools.cardShopBadgeOne') : t('tools.cardShopBadge', { n: shopState.items.length });
 
       let totalDivisa = 0;
       let totalBs = 0;
@@ -6175,17 +6300,17 @@
         }
         if (statusTxt) {
           if (totalDivisa > budgetMax) {
-            statusTxt.textContent = `⚠️ Excedido por ${sym}${(totalDivisa - budgetMax).toFixed(2).replace('.', ',')}`;
+            statusTxt.textContent = t('shop.exceededBy', { sym, amt: (totalDivisa - budgetMax).toFixed(2).replace('.', ',') });
             statusTxt.className = 'text-[10px] font-extrabold text-rose-400';
           } else {
-            statusTxt.textContent = `Disponible: ${sym}${(budgetMax - totalDivisa).toFixed(2).replace('.', ',')}`;
+            statusTxt.textContent = t('shop.availableAmt', { sym, amt: (budgetMax - totalDivisa).toFixed(2).replace('.', ',') });
             statusTxt.className = 'text-[10px] font-extrabold text-emerald-400';
           }
         }
       } else {
         barWrap?.classList.add('hidden');
         if (statusTxt) {
-          statusTxt.textContent = 'Sin límite';
+          statusTxt.textContent = t('shop.noLimit');
           statusTxt.className = 'text-[10px] font-bold text-slate-400';
         }
       }
@@ -6197,8 +6322,8 @@
         listContainer.innerHTML = `
           <div class="py-8 text-center text-xs text-slate-500">
             <span class="text-2xl block mb-1">🛒</span>
-            <p class="font-semibold text-slate-400">Tu lista de compras está vacía</p>
-            <p class="text-[11px] mt-0.5">Agrega productos en dólares o bolívares para calcular tu cuenta en vivo.</p>
+            <p class="font-semibold text-slate-400">${t('shop.emptyTitle')}</p>
+            <p class="text-[11px] mt-0.5">${t('shop.emptySub')}</p>
           </div>
         `;
         return;
@@ -6209,7 +6334,7 @@
         const unit = parseFloat(item.price) || 0;
         const subDiv = item.currency === 'BS' ? (tasa > 0 ? (unit * qty) / tasa : 0) : (unit * qty);
         const subBs = item.currency === 'BS' ? (unit * qty) : (unit * qty * tasa);
-        const title = item.name || `Artículo #${idx + 1}`;
+        const title = item.name || t('shop.itemFallback', { n: idx + 1 });
         return `
           <div class="shopping-item-card p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2 text-xs ${item.done ? 'opacity-60' : ''}">
             <button type="button" data-shop-toggle="${item.id}" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${item.done ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-black' : 'border-slate-600 text-transparent'}">✓</button>
@@ -6386,17 +6511,17 @@
       if (isiOS) {
         instructionsHTML = `
           <ol class="text-xs text-slate-300 space-y-2.5 list-decimal list-inside glass-segment p-3.5 rounded-xl border border-white/5">
-            <li>Abre esta página en el navegador <strong>Safari</strong>.</li>
-            <li>Presiona el botón de <strong>Compartir</strong> (icono de cuadrado con flecha hacia arriba <i class="fa-solid fa-arrow-up-from-bracket text-blue-400"></i>).</li>
-            <li>Desliza hacia abajo y selecciona <strong>"Agregar al inicio"</strong>.</li>
+            <li>${t('pwa.iosStep1')}</li>
+            <li>${t('pwa.iosStep2')}</li>
+            <li>${t('pwa.iosStep3')}</li>
           </ol>
         `;
       } else {
         instructionsHTML = `
           <ol class="text-xs text-slate-300 space-y-2.5 list-decimal list-inside glass-segment p-3.5 rounded-xl border border-white/5">
-            <li>Abre esta página en tu navegador (e.g. <strong>Chrome</strong>).</li>
-            <li>Presiona los <strong>tres puntos</strong> en la esquina superior derecha.</li>
-            <li>Toca en <strong>"Instalar aplicación"</strong> o "Agregar a la pantalla de inicio".</li>
+            <li>${t('pwa.androidStep1')}</li>
+            <li>${t('pwa.androidStep2')}</li>
+            <li>${t('pwa.androidStep3')}</li>
           </ol>
         `;
       }
@@ -6557,6 +6682,226 @@
     renderNuevaTasaBannerUI();
     renderTasasRapidasYConversor();
     setTimeout(consultarTasasEnTiempoReal, 200);
+
+    // === Web Push BCV (iOS 16.4+ PWA Standalone & Android) ===
+    (() => {
+      const DEFAULT_PUSH_API_BASE = 'https://valo-push.carlettocoding.workers.dev';
+      const pushApiBase = () => (localStorage.getItem('valo_push_api_base') || DEFAULT_PUSH_API_BASE).replace(/\/+$/, '');
+
+      const badge = $('pushStatusBadge');
+      const toggleBtn = $('pushToggleBtn');
+      const testBtn = $('pushTestBtn');
+      const hintText = $('pushHintText');
+      if (!badge || !toggleBtn || !testBtn || !hintText) return;
+
+      const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = window.atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; ++i) {
+          outputArray[i] = rawData.charCodeAt(i);
+        }
+        return outputArray;
+      }
+
+      function detectPlatform() {
+        if (isIos) return 'ios-pwa';
+        if (/Android/i.test(navigator.userAgent)) return 'android-pwa';
+        return 'desktop-web';
+      }
+
+      function tr(key, fallback) {
+        if (typeof window.t === 'function') {
+          const val = window.t(key);
+          if (typeof val === 'string' && val !== key) return val;
+        }
+        return fallback;
+      }
+
+      function setBadge(text, tone) {
+        badge.textContent = text;
+        badge.className = 'text-[9px] font-bold px-2 py-0.5 rounded-full border ';
+        if (tone === 'ok') {
+          badge.className += 'push-badge-ok bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        } else if (tone === 'warn') {
+          badge.className += 'push-badge-warn bg-amber-500/20 text-amber-300 border-amber-500/40';
+        } else {
+          badge.className += 'push-badge-muted bg-slate-800 text-slate-400 border-white/10';
+        }
+      }
+
+      async function getReadyRegistration() {
+        if (!('serviceWorker' in navigator)) return null;
+        return navigator.serviceWorker.ready;
+      }
+
+      async function ensureBackendSynced(sub) {
+        try {
+          const subJson = sub.toJSON();
+          if (!subJson?.endpoint || !subJson?.keys) return;
+          const syncKey = 'valo_push_synced_ep';
+          if (sessionStorage.getItem(syncKey) === subJson.endpoint) return;
+          const res = await fetch(`${pushApiBase()}/api/push/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              endpoint: subJson.endpoint,
+              keys: subJson.keys,
+              platform: detectPlatform()
+            })
+          });
+          if (res.ok) sessionStorage.setItem(syncKey, subJson.endpoint);
+        } catch {}
+      }
+
+      async function syncPushUI() {
+        if (isIos && !isStandalone) {
+          setBadge(tr('settings.pushBadgeInstall', 'Instalar app primero'), 'warn');
+          toggleBtn.textContent = tr('settings.pushInstallBtn', '📲 Instalar en iPhone');
+          testBtn.classList.add('hidden');
+          hintText.textContent = tr('settings.pushHintIosInstall', 'En iPhone, toca Compartir → "Agregar a pantalla de inicio" y abre Valo desde el ícono para activar alertas.');
+          return;
+        }
+
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+          setBadge(tr('settings.pushBadgeUnsupported', 'No soportado'), 'warn');
+          toggleBtn.disabled = true;
+          toggleBtn.classList.add('opacity-50');
+          testBtn.classList.add('hidden');
+          hintText.textContent = tr('settings.pushHintUnsupported', 'Este navegador no soporta notificaciones Web Push.');
+          return;
+        }
+
+        if (Notification.permission === 'denied') {
+          setBadge(tr('settings.pushBadgeBlocked', 'Bloqueado'), 'warn');
+          toggleBtn.textContent = tr('settings.pushBlockedBtn', '🔒 Permiso denegado');
+          testBtn.classList.add('hidden');
+          hintText.textContent = tr('settings.pushHintBlocked', 'Habilita las notificaciones de Valo en los ajustes de tu navegador o sistema.');
+          return;
+        }
+
+        try {
+          const reg = await getReadyRegistration();
+          const sub = reg ? await reg.pushManager.getSubscription() : null;
+          if (sub) {
+            setBadge(tr('settings.pushBadgeActive', 'Activas'), 'ok');
+            toggleBtn.textContent = tr('settings.pushDisable', '🔕 Desactivar alertas');
+            toggleBtn.className = 'flex-1 min-w-[140px] text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 py-2 px-3 rounded-xl border border-white/10 transition active:scale-95';
+            testBtn.textContent = tr('settings.pushTest', '🧪 Probar alerta');
+            testBtn.classList.remove('hidden');
+            hintText.textContent = tr('settings.pushHintActive', 'Recibirás la alerta apenas el BCV publique la nueva tasa del día siguiente.');
+            ensureBackendSynced(sub);
+          } else {
+            setBadge(tr('settings.pushBadgeInactive', 'Desactivadas'), 'muted');
+            toggleBtn.textContent = tr('settings.pushEnable', '🔔 Activar alertas BCV');
+            toggleBtn.className = 'flex-1 min-w-[140px] text-[11px] font-bold bg-blue-500/20 hover:bg-blue-500/20 text-blue-400 py-2 px-3 rounded-xl border border-blue-500/30 transition active:scale-95';
+            testBtn.classList.add('hidden');
+            hintText.textContent = tr('settings.pushHintDefault', 'Recibe la tasa nueva apenas el BCV la publique (iOS 16.4+ y Android).');
+          }
+        } catch {
+          setBadge('Sin conexión SW', 'warn');
+        }
+      }
+
+      toggleBtn.addEventListener('click', async () => {
+        if (isIos && !isStandalone) {
+          hintText.textContent = 'Toca el botón Compartir de Safari (cuadro con flecha) → "Agregar a pantalla de inicio".';
+          return;
+        }
+
+        toggleBtn.disabled = true;
+        try {
+          const reg = await getReadyRegistration();
+          if (!reg) throw new Error('Service Worker no listo');
+
+          const existing = await reg.pushManager.getSubscription();
+          if (existing) {
+            await fetch(`${pushApiBase()}/api/push/unsubscribe`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ endpoint: existing.endpoint })
+            }).catch(() => {});
+            await existing.unsubscribe();
+            await syncPushUI();
+            return;
+          }
+
+          const permission = await Notification.requestPermission();
+          if (permission !== 'granted') {
+            await syncPushUI();
+            return;
+          }
+
+          const keyRes = await fetch(`${pushApiBase()}/api/push/vapid-public-key`);
+          if (!keyRes.ok) throw new Error('No se pudo obtener la clave VAPID');
+          const { publicKey } = await keyRes.json();
+
+          const subscription = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(publicKey)
+          });
+
+          const subJson = subscription.toJSON();
+          const saveRes = await fetch(`${pushApiBase()}/api/push/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              endpoint: subJson.endpoint,
+              keys: subJson.keys,
+              platform: detectPlatform()
+            })
+          });
+          if (!saveRes.ok) throw new Error('Error guardando suscripción');
+
+          await syncPushUI();
+        } catch (err) {
+          setBadge('Error', 'warn');
+          hintText.textContent = err?.message || 'No se pudo activar Web Push. Verifica la URL del Worker.';
+        } finally {
+          toggleBtn.disabled = false;
+        }
+      });
+
+      testBtn.addEventListener('click', async () => {
+        testBtn.disabled = true;
+        const originalText = tr('settings.pushTest', '🧪 Probar alerta');
+        testBtn.textContent = tr('settings.pushSending', '⏳ Enviando...');
+        try {
+          const reg = await getReadyRegistration();
+          const sub = reg ? await reg.pushManager.getSubscription() : null;
+          if (!sub) throw new Error('Primero activa las alertas');
+
+          const res = await fetch(`${pushApiBase()}/api/push/test`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ endpoint: sub.endpoint })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.sent) {
+            throw new Error(data.error || 'No se pudo enviar la prueba');
+          }
+          testBtn.textContent = tr('settings.pushSent', '✅ ¡Enviada!');
+          setTimeout(() => {
+            testBtn.textContent = originalText;
+          }, 2500);
+        } catch (err) {
+          testBtn.textContent = '⚠️ Error';
+          hintText.textContent = err?.message || 'Error al enviar notificación de prueba.';
+          setTimeout(() => {
+            testBtn.textContent = originalText;
+          }, 2500);
+        } finally {
+          testBtn.disabled = false;
+        }
+      });
+
+      window.addEventListener('load', syncPushUI);
+    })();
   </script>
 </body>
 
