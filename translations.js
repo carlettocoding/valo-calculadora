@@ -91,7 +91,13 @@
         pushHintActive: 'Recibirás la alerta apenas el BCV publique la nueva tasa del día siguiente.',
         pushHintIosInstall: 'En iPhone, toca Compartir → "Agregar a pantalla de inicio" y abre Valo desde el ícono para activar alertas.',
         pushHintBlocked: 'Habilita las notificaciones de Valo en los ajustes de tu navegador o sistema.',
-        pushHintUnsupported: 'Este navegador no soporta notificaciones Web Push.'
+        pushHintUnsupported: 'Este navegador no soporta notificaciones Web Push.',
+        pushBadgeUseChrome: 'Usar Chrome',
+        pushOpenChromeBtn: '🌐 Abrir en Google Chrome',
+        pushHintSamsung: 'Internet de Samsung presenta problemas de compatibilidad con alertas Web Push. Toca arriba para abrir e instalar Valo desde Google Chrome.',
+        samsungBannerTitle: 'Recomendamos usar Google Chrome',
+        samsungBannerSubtitle: 'Internet de Samsung limita funciones PWA y alertas Push del BCV.',
+        samsungBannerBtn: 'Abrir en Chrome 🌐'
       },
       sync: {
         autoTitle: 'Sincronización Automática',
@@ -455,7 +461,13 @@
         pushHintActive: 'You will receive an alert as soon as BCV publishes the next banking day rate.',
         pushHintIosInstall: 'On iPhone, tap Share → "Add to Home Screen" and open Valo from the icon to enable alerts.',
         pushHintBlocked: 'Enable notifications for Valo in your browser or system settings.',
-        pushHintUnsupported: 'This browser does not support Web Push notifications.'
+        pushHintUnsupported: 'This browser does not support Web Push notifications.',
+        pushBadgeUseChrome: 'Use Chrome',
+        pushOpenChromeBtn: '🌐 Open in Google Chrome',
+        pushHintSamsung: 'Samsung Internet has compatibility issues with Web Push alerts. Tap above to open and install Valo in Google Chrome.',
+        samsungBannerTitle: 'We recommend Google Chrome',
+        samsungBannerSubtitle: 'Samsung Internet limits PWA features and instant BCV Push alerts.',
+        samsungBannerBtn: 'Open in Chrome 🌐'
       },
       sync: {
         autoTitle: 'Auto Sync',
@@ -819,7 +831,13 @@
         pushHintActive: 'Você receberá o alerta assim que o BCV publicar a nova taxa do próximo dia útil.',
         pushHintIosInstall: 'No iPhone, toque em Compartilhar → "Adicionar à Tela de Início" e abra o Valo pelo ícone para ativar alertas.',
         pushHintBlocked: 'Ative as notificações do Valo nas configurações do seu navegador ou sistema.',
-        pushHintUnsupported: 'Este navegador não suporta notificações Web Push.'
+        pushHintUnsupported: 'Este navegador não suporta notificações Web Push.',
+        pushBadgeUseChrome: 'Usar Chrome',
+        pushOpenChromeBtn: '🌐 Abrir no Google Chrome',
+        pushHintSamsung: 'O Samsung Internet apresenta problemas de compatibilidade com alertas Web Push. Toque acima para abrir e instalar o Valo pelo Google Chrome.',
+        samsungBannerTitle: 'Recomendamos usar o Google Chrome',
+        samsungBannerSubtitle: 'O Samsung Internet limita recursos PWA e alertas Push do BCV.',
+        samsungBannerBtn: 'Abrir no Chrome 🌐'
       },
       sync: {
         autoTitle: 'Sincronização Automática',
