@@ -27,7 +27,7 @@
   const VALO_I18N = {
     es: {
       meta: {
-        title: 'Valo v1.10.0 - Conversor y Herramientas Cambiarias'
+        title: 'Valo v1.10.1 - Conversor y Herramientas Cambiarias'
       },
       common: {
         close: 'Cerrar',
@@ -391,7 +391,7 @@
 
     en: {
       meta: {
-        title: 'Valo v1.10.0 - Currency Converter & Financial Tools'
+        title: 'Valo v1.10.1 - Currency Converter & Financial Tools'
       },
       common: {
         close: 'Close',
@@ -755,7 +755,7 @@
 
     pt: {
       meta: {
-        title: 'Valo v1.10.0 - Conversor e Ferramentas Cambiais'
+        title: 'Valo v1.10.1 - Conversor e Ferramentas Cambiais'
       },
       common: {
         close: 'Fechar',

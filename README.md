@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versión-v1.10.0-blue?style=for-the-badge&logo=semver" alt="Version">
+  <img src="https://img.shields.io/badge/Versión-v1.10.1-blue?style=for-the-badge&logo=semver" alt="Version">
   <img src="https://img.shields.io/badge/PWA-Soportado-brightgreen?style=for-the-badge&logo=progressive-web-apps" alt="PWA">
   <img src="https://img.shields.io/badge/Offline-100%25_Autónomo-success?style=for-the-badge" alt="Offline Ready">
 </p>
@@ -14,6 +14,7 @@
 
 ## ✨ Características Principales
 
+*   **🤖 Compatibilidad Reforzada de Alertas Push en Android / Samsung One UI (v1.10.1)**: Solicitud síncrona del permiso de notificaciones en el gesto táctil, auto-recuperación al iniciar la suscripción en WebAPKs instaladas y guía integrada para dispositivos Samsung Galaxy.
 *   **🔔 Alertas Instantáneas del BCV vía Web Push (v1.10.0)**: Suscripción a notificaciones push en tiempo real (iOS 16.4+ PWA instalada y Android) con variación porcentual del BCV y botón de prueba integrado desde Ajustes.
 *   **🌐 Soporte Multilenguaje 100% Offline — ES / EN / PT (v1.10.0)**: Selector de idioma en Ajustes (Español, Inglés y Portugués) con detección automática del navegador y persistencia local sin depender de conexión.
 *   **⚖️ Tarjeta de Tasa Promedio en Panel Hero y Cabecera Compacta PWA (v1.9.1)**: Incorporación de la cuarta tarjeta dedicada `⚖️ Promedio` en el módulo principal de Tasas Oficiales y de Mercado (cuadrícula simétrica 2×2 en móvil y 4 en fila en escritorio, alineada con Valo iOS), además de la reducción calibrada del espaciado superior ("frente") del encabezado cuando Valo corre instalada desde el ícono de inicio (`standalone`).
