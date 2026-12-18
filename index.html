@@ -6735,9 +6735,23 @@
         }
       }
 
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isSamsungBrowser = /SamsungBrowser/i.test(navigator.userAgent);
+      let isCurrentlySubscribed = false;
+
       async function getReadyRegistration() {
         if (!('serviceWorker' in navigator)) return null;
-        return navigator.serviceWorker.ready;
+        let reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) {
+          reg = await navigator.serviceWorker.register('sw.js');
+        }
+        if (reg && reg.active) return reg;
+        return Promise.race([
+          navigator.serviceWorker.ready,
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('El Service Worker tardó en iniciar. Cierra y vuelve a abrir Valo.')), 6000)
+          )
+        ]);
       }
 
       async function ensureBackendSynced(sub) {
@@ -6778,16 +6792,20 @@
         }
 
         if (Notification.permission === 'denied') {
+          isCurrentlySubscribed = false;
           setBadge(tr('settings.pushBadgeBlocked', 'Bloqueado'), 'warn');
           toggleBtn.textContent = tr('settings.pushBlockedBtn', '🔒 Permiso denegado');
           testBtn.classList.add('hidden');
-          hintText.textContent = tr('settings.pushHintBlocked', 'Habilita las notificaciones de Valo en los ajustes de tu navegador o sistema.');
+          hintText.textContent = isAndroid
+            ? 'Permiso bloqueado en Android: mantén pulsado el ícono de Valo → ⓘ Info de la app → Notificaciones → Permitir (y revisa Configuración de sitios en tu navegador).'
+            : tr('settings.pushHintBlocked', 'Habilita las notificaciones de Valo en los ajustes de tu navegador o sistema.');
           return;
         }
 
         try {
           const reg = await getReadyRegistration();
           const sub = reg ? await reg.pushManager.getSubscription() : null;
+          isCurrentlySubscribed = Boolean(sub);
           if (sub) {
             setBadge(tr('settings.pushBadgeActive', 'Activas'), 'ok');
             toggleBtn.textContent = tr('settings.pushDisable', '🔕 Desactivar alertas');
@@ -6814,25 +6832,42 @@
           return;
         }
 
+        // CRÍTICO en Android (Chrome / Samsung Internet / One UI):
+        // Solicitar Notification.requestPermission() de primero, de forma síncrona dentro del gesto táctil,
+        // antes de cualquier await para que Android no descarte el diálogo de permiso.
+        let permissionPromise = null;
+        if (!isCurrentlySubscribed && 'Notification' in window && Notification.permission === 'default') {
+          permissionPromise = Notification.requestPermission();
+        }
+
         toggleBtn.disabled = true;
         try {
+          if (!isCurrentlySubscribed) {
+            const permission = permissionPromise ? await permissionPromise : Notification.permission;
+            if (permission !== 'granted') {
+              await syncPushUI();
+              if (isAndroid) {
+                setBadge(permission === 'denied' ? tr('settings.pushBadgeBlocked', 'Bloqueado') : 'Permiso pendiente', 'warn');
+                hintText.textContent = isSamsungBrowser
+                  ? 'Samsung Internet suele bloquear alertas en apps instaladas. Habilítalas en Ajustes → Aplicaciones → Valo → Notificaciones, o instala Valo desde Google Chrome.'
+                  : 'Android no concedió el permiso. Mantén pulsado el ícono de Valo → ⓘ Info de la app → Notificaciones → Permitir.';
+              }
+              return;
+            }
+          }
+
           const reg = await getReadyRegistration();
           if (!reg) throw new Error('Service Worker no listo');
 
           const existing = await reg.pushManager.getSubscription();
-          if (existing) {
+          if (existing && isCurrentlySubscribed) {
             await fetch(`${pushApiBase()}/api/push/unsubscribe`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ endpoint: existing.endpoint })
             }).catch(() => {});
             await existing.unsubscribe();
-            await syncPushUI();
-            return;
-          }
-
-          const permission = await Notification.requestPermission();
-          if (permission !== 'granted') {
+            sessionStorage.removeItem('valo_push_synced_ep');
             await syncPushUI();
             return;
           }
@@ -6841,7 +6876,7 @@
           if (!keyRes.ok) throw new Error('No se pudo obtener la clave VAPID');
           const { publicKey } = await keyRes.json();
 
-          const subscription = await reg.pushManager.subscribe({
+          const subscription = existing || await reg.pushManager.subscribe({
             userVisibleOnly: true,
             applicationServerKey: urlBase64ToUint8Array(publicKey)
           });
@@ -6853,15 +6888,21 @@
             body: JSON.stringify({
               endpoint: subJson.endpoint,
               keys: subJson.keys,
-              platform: detectPlatform()
+              platform: isSamsungBrowser ? 'android-samsung' : detectPlatform()
             })
           });
-          if (!saveRes.ok) throw new Error('Error guardando suscripción');
+          if (!saveRes.ok) {
+            const errData = await saveRes.json().catch(() => ({}));
+            throw new Error(errData.error || `Error guardando suscripción (${saveRes.status})`);
+          }
 
           await syncPushUI();
         } catch (err) {
           setBadge('Error', 'warn');
-          hintText.textContent = err?.message || 'No se pudo activar Web Push. Verifica la URL del Worker.';
+          const rawMsg = err?.message || 'No se pudo activar Web Push.';
+          hintText.textContent = (isAndroid && /denied|permission|notallowed|abort/i.test(rawMsg))
+            ? `${rawMsg} — En tu Galaxy: mantén pulsado el ícono de Valo → ⓘ → Notificaciones → Permitir.`
+            : rawMsg;
         } finally {
           toggleBtn.disabled = false;
         }
