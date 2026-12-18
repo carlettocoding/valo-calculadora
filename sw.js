@@ -1,4 +1,4 @@
-const CACHE_NAME = 'valo-v46';
+const CACHE_NAME = 'valo-v47';
 const ASSETS = [
   './',
   'index.html',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', (e) => {
     // Estrategia Network-First: Intentar red primero para obtener siempre el último despliegue o tasas reales al día.
     // Si falla (offline en iOS/Android), servir desde la caché guardada.
     e.respondWith(
-      fetch(e.request)
+      fetch(isNavigation ? new Request(e.request, { cache: 'no-cache' }) : e.request)
         .then((response) => {
           if (response.status === 200) {
             const copy = response.clone();

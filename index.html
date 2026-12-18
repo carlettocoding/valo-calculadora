@@ -6839,41 +6839,80 @@
         }
       }
 
+      function withTimeout(promise, ms, stepLabel) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error(`Tiempo agotado en ${stepLabel} (${Math.round(ms / 1000)}s)`)), ms)
+          )
+        ]);
+      }
+
+      function requestNotificationPermissionSafe() {
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (val) => {
+            if (!settled) {
+              settled = true;
+              resolve(val || Notification.permission);
+            }
+          };
+          const timer = setTimeout(() => finish('timeout'), 4500);
+          try {
+            const maybePromise = Notification.requestPermission((res) => {
+              clearTimeout(timer);
+              finish(res);
+            });
+            if (maybePromise && typeof maybePromise.then === 'function') {
+              maybePromise.then((res) => {
+                clearTimeout(timer);
+                finish(res);
+              }).catch(() => {
+                clearTimeout(timer);
+                finish(Notification.permission);
+              });
+            }
+          } catch {
+            clearTimeout(timer);
+            finish(Notification.permission);
+          }
+        });
+      }
+
       toggleBtn.addEventListener('click', async () => {
         if (isIos && !isStandalone) {
           hintText.textContent = 'Toca el botón Compartir de Safari (cuadro con flecha) → "Agregar a pantalla de inicio".';
           return;
         }
 
-        // CRÍTICO en Android (Chrome / Samsung Internet / One UI):
-        // Solicitar Notification.requestPermission() de primero, de forma síncrona dentro del gesto táctil,
-        // antes de cualquier await para que Android no descarte el diálogo de permiso.
+        // Solicitar permiso de forma síncrona dentro del gesto táctil (soporta callback y Promise + timeout 4.5s)
         let permissionPromise = null;
-        if (!isCurrentlySubscribed && 'Notification' in window && Notification.permission === 'default') {
-          permissionPromise = Notification.requestPermission();
+        if (!isCurrentlySubscribed && 'Notification' in window && Notification.permission !== 'granted') {
+          permissionPromise = requestNotificationPermissionSafe();
         }
 
         toggleBtn.disabled = true;
         try {
           if (!isCurrentlySubscribed) {
+            setBadge('1/4 Permiso...', 'warn');
+            toggleBtn.textContent = '⏳ 1/4 Solicitando permiso...';
             const permission = permissionPromise ? await permissionPromise : Notification.permission;
             if (permission !== 'granted') {
-              await syncPushUI();
-              if (isAndroid) {
-                setBadge(permission === 'denied' ? tr('settings.pushBadgeBlocked', 'Bloqueado') : 'Permiso pendiente', 'warn');
-                hintText.textContent = isSamsungBrowser
-                  ? 'Samsung Internet suele bloquear alertas en apps instaladas. Habilítalas en Ajustes → Aplicaciones → Valo → Notificaciones, o instala Valo desde Google Chrome.'
-                  : 'Android no concedió el permiso. Mantén pulsado el ícono de Valo → ⓘ Info de la app → Notificaciones → Permitir.';
-              }
+              setBadge(permission === 'denied' ? tr('settings.pushBadgeBlocked', 'Bloqueado') : 'Sin permiso', 'warn');
+              toggleBtn.textContent = tr('settings.pushEnable', '🔔 Activar alertas BCV');
+              hintText.textContent = `Estado del navegador: "${permission}". Toca el candado 🔒 en la barra de URL → Permisos → Notificaciones → selecciona "Permitir" (o quita carlettocoding.github.io de Sitios bloqueados en Samsung Internet) y recarga la página.`;
               return;
             }
           }
 
+          setBadge('2/4 Preparando...', 'warn');
+          toggleBtn.textContent = '⏳ 2/4 Iniciando SW...';
           const reg = await getReadyRegistration();
-          if (!reg) throw new Error('Service Worker no listo');
+          if (!reg) throw new Error('Service Worker no disponible');
 
-          const existing = await reg.pushManager.getSubscription();
+          const existing = await withTimeout(reg.pushManager.getSubscription(), 5000, 'lectura de suscripción');
           if (existing && isCurrentlySubscribed) {
+            setBadge('Desactivando...', 'warn');
             await fetch(`${pushApiBase()}/api/push/unsubscribe`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -6885,25 +6924,37 @@
             return;
           }
 
-          const keyRes = await fetch(`${pushApiBase()}/api/push/vapid-public-key`);
+          setBadge('3/4 Conectando...', 'warn');
+          toggleBtn.textContent = '⏳ 3/4 Registrando Push...';
+          const keyRes = await withTimeout(fetch(`${pushApiBase()}/api/push/vapid-public-key`), 7000, 'clave VAPID');
           if (!keyRes.ok) throw new Error('No se pudo obtener la clave VAPID');
           const { publicKey } = await keyRes.json();
 
-          const subscription = existing || await reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(publicKey)
-          });
+          const subscription = existing || await withTimeout(
+            reg.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(publicKey)
+            }),
+            10000,
+            'servicio Push de Android (FCM)'
+          );
 
+          setBadge('4/4 Guardando...', 'warn');
+          toggleBtn.textContent = '⏳ 4/4 Guardando...';
           const subJson = subscription.toJSON();
-          const saveRes = await fetch(`${pushApiBase()}/api/push/subscribe`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              endpoint: subJson.endpoint,
-              keys: subJson.keys,
-              platform: isSamsungBrowser ? 'android-samsung' : detectPlatform()
-            })
-          });
+          const saveRes = await withTimeout(
+            fetch(`${pushApiBase()}/api/push/subscribe`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                endpoint: subJson.endpoint,
+                keys: subJson.keys,
+                platform: isSamsungBrowser ? 'android-samsung' : detectPlatform()
+              })
+            }),
+            7000,
+            'registro en servidor'
+          );
           if (!saveRes.ok) {
             const errData = await saveRes.json().catch(() => ({}));
             throw new Error(errData.error || `Error guardando suscripción (${saveRes.status})`);
@@ -6912,10 +6963,8 @@
           await syncPushUI();
         } catch (err) {
           setBadge('Error', 'warn');
-          const rawMsg = err?.message || 'No se pudo activar Web Push.';
-          hintText.textContent = (isAndroid && /denied|permission|notallowed|abort/i.test(rawMsg))
-            ? `${rawMsg} — En tu Galaxy: mantén pulsado el ícono de Valo → ⓘ → Notificaciones → Permitir.`
-            : rawMsg;
+          toggleBtn.textContent = tr('settings.pushEnable', '🔔 Activar alertas BCV');
+          hintText.textContent = err?.message || 'No se pudo activar Web Push.';
         } finally {
           toggleBtn.disabled = false;
         }
