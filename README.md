@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versión-v1.10.1-blue?style=for-the-badge&logo=semver" alt="Version">
+  <img src="https://img.shields.io/badge/Versión-v1.10.2-blue?style=for-the-badge&logo=semver" alt="Version">
   <img src="https://img.shields.io/badge/PWA-Soportado-brightgreen?style=for-the-badge&logo=progressive-web-apps" alt="PWA">
   <img src="https://img.shields.io/badge/Offline-100%25_Autónomo-success?style=for-the-badge" alt="Offline Ready">
 </p>
@@ -14,6 +14,7 @@
 
 ## ✨ Características Principales
 
+*   **👤 Beneficiario en Pago Móvil, Tasa Personalizada Transversal y Fechas Exactas BCV (v1.10.2)**: Campo opcional de *Beneficiario / Titular* en cuentas de Pago Móvil para identificar quién recibe tanto al compartir como al pegar datos en apps bancarias; selector completo de tasas (*Dólar BCV, Euro BCV, Promedio, USDT y ✍️ Tasa Propia*) integrado en *Lista de Compras*, *Vuelto Mixto* y *Comparador de Precios*; y formato con día de la semana y fecha real de vigencia (ej. *Miércoles 30/12*, *Lunes 28/12*) en avisos y alertas BCV respaldado por calendario de feriados bancarios SUDEBAN.
 *   **🌐 Detección de Samsung Internet y Lanzador Directo a Chrome (v1.10.1)**: Banner de recomendación y botón de 1 toque (`intent://`) para abrir e instalar Valo directamente en Google Chrome cuando se accede desde Internet de Samsung, además de solicitud síncrona de permisos en Android.
 *   **🔔 Alertas Instantáneas del BCV vía Web Push (v1.10.0)**: Suscripción a notificaciones push en tiempo real (iOS 16.4+ PWA instalada y Android) con variación porcentual del BCV y botón de prueba integrado desde Ajustes.
 *   **🌐 Soporte Multilenguaje 100% Offline — ES / EN / PT (v1.10.0)**: Selector de idioma en Ajustes (Español, Inglés y Portugués) con detección automática del navegador y persistencia local sin depender de conexión.

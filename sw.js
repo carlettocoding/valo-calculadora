@@ -1,4 +1,4 @@
-const CACHE_NAME = 'valo-v48';
+const CACHE_NAME = 'valo-v49';
 const ASSETS = [
   './',
   'index.html',

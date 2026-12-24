@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Valo v1.10.1 - Conversor y Herramientas Cambiarias</title>
+  <title>Valo v1.10.2 - Conversor y Herramientas Cambiarias</title>
 
   <!-- Icono y PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -668,7 +668,7 @@
           class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight cursor-pointer hover:text-blue-300 transition-colors inline-flex items-center justify-center gap-1.5 py-1 text-slate-100 truncate max-w-full">
           Valo
           <span
-            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.10.1</span>
+            class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.10.2</span>
           <span id="offlineTestBadge"
             class="hidden text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40 items-center gap-1 shadow-sm">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>⚡ Offline
@@ -1551,6 +1551,12 @@
                   </div>
 
                   <div>
+                    <label for="pmBeneficiaryInput" class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="pm.beneficiaryLabel">Beneficiario / Titular opcional (quién recibe)</label>
+                    <input type="text" id="pmBeneficiaryInput" maxlength="42" placeholder="Ej. Carlos Pérez, Inversiones XYZ..." data-i18n-placeholder="pm.beneficiaryPlaceholder"
+                      class="w-full glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
+
+                  <div>
                     <label for="pmAliasInput" class="block text-[11px] font-semibold text-slate-400 mb-1" data-i18n="pm.aliasLabel">Alias opcional (para identificarla rápido)</label>
                     <input type="text" id="pmAliasInput" maxlength="28" placeholder="Ej. Personal, Tienda, Principal..." data-i18n-placeholder="pm.aliasPlaceholder"
                       class="w-full glass-input rounded-xl px-3 py-2 text-xs font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
@@ -1659,22 +1665,40 @@
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold text-blue-400" data-i18n="comp.offerBTitle">🏛️ Oferta B — Pago en Bolívares (BCV)</span>
                 </div>
-                <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+                <div class="glass-segment rounded-xl p-1 grid grid-cols-3 sm:grid-cols-5 gap-1 select-none">
                   <button type="button" data-comp-mode="USD_BCV"
-                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition"
+                    class="comp-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition"
                     data-i18n="comp.modeUsd">
                     💵 Dólar BCV
                   </button>
                   <button type="button" data-comp-mode="EUR_BCV"
-                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
+                    class="comp-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
                     data-i18n="comp.modeEur">
                     💶 Euro BCV
                   </button>
+                  <button type="button" data-comp-mode="PROMEDIO"
+                    class="comp-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
+                    data-i18n="comp.modeProm">
+                    ⚖️ Promedio
+                  </button>
+                  <button type="button" data-comp-mode="PROPIA"
+                    class="comp-mode-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
+                    data-i18n="comp.modeCustom">
+                    ✍️ Propia
+                  </button>
                   <button type="button" data-comp-mode="BS_DIRECTO"
-                    class="comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
+                    class="comp-mode-btn col-span-2 sm:col-span-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition"
                     data-i18n="comp.modeBs">
                     🇻🇪 Monto Bs
                   </button>
+                </div>
+                <div id="compCustomRateWrap" class="hidden pt-1">
+                  <label for="compCustomRateInput" class="block text-[10px] font-semibold text-blue-300 mb-1" data-i18n="comp.customRateLabel">Tasa personalizada Oferta B (Bs por $)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">Bs</span>
+                    <input type="text" id="compCustomRateInput" inputmode="decimal" placeholder="Ej. 980,00" data-i18n-placeholder="comp.customRatePlaceholder"
+                      class="w-full glass-input rounded-xl pl-8 pr-3 py-2 text-xs font-extrabold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
                 </div>
                 <div class="relative">
                   <span id="compOfertaBSymbol" class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 font-extrabold text-sm">$</span>
@@ -1737,21 +1761,37 @@
               </div>
 
               <!-- Tasa del Comercio -->
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5" data-i18n="vuelto.rateLabel">Tasa aplicada a la cuenta</label>
-                <div class="glass-segment rounded-xl p-1 flex gap-1 select-none">
+              <div class="space-y-2">
+                <label class="block text-[11px] font-semibold text-slate-400" data-i18n="vuelto.rateLabel">Tasa aplicada a la cuenta</label>
+                <div class="glass-segment rounded-xl p-1 grid grid-cols-3 sm:grid-cols-5 gap-1 select-none">
                   <button type="button" data-vuelto-rate="DOLAR"
-                    class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
+                    class="vuelto-rate-btn py-2 px-1 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">
                     💵 BCV
                   </button>
+                  <button type="button" data-vuelto-rate="EURO"
+                    class="vuelto-rate-btn py-2 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    💶 EUR
+                  </button>
                   <button type="button" data-vuelto-rate="PROMEDIO"
-                    class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    class="vuelto-rate-btn py-2 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
                     ⚖️ <span data-i18n="hero.promedio">Promedio</span>
                   </button>
                   <button type="button" data-vuelto-rate="USDT"
-                    class="vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    class="vuelto-rate-btn py-2 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
                     🪙 USDT
                   </button>
+                  <button type="button" data-vuelto-rate="PROPIA"
+                    class="vuelto-rate-btn col-span-2 sm:col-span-1 py-2 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">
+                    ✍️ <span data-i18n="calc.tabPropia">Propia</span>
+                  </button>
+                </div>
+                <div id="vueltoCustomRateWrap" class="hidden">
+                  <label for="vueltoCustomRateInput" class="block text-[10px] font-semibold text-blue-300 mb-1" data-i18n="vuelto.customRateLabel">Tasa personalizada del vuelto (Bs)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">Bs</span>
+                    <input type="text" id="vueltoCustomRateInput" inputmode="decimal" placeholder="Ej. 960,00" data-i18n-placeholder="vuelto.customRatePlaceholder"
+                      class="w-full glass-input rounded-xl pl-8 pr-3 py-2 text-xs font-extrabold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
                 </div>
               </div>
 
@@ -1864,13 +1904,22 @@
               </div>
 
               <!-- Selector de Tasa de la Lista -->
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1.5" data-i18n="shop.rateLabel">Tasa de cálculo de la lista</label>
-                <div class="glass-segment rounded-xl p-1 grid grid-cols-4 gap-1 select-none">
-                  <button type="button" data-shop-rate="DOLAR" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">💵 BCV</button>
-                  <button type="button" data-shop-rate="EURO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">💶 EUR</button>
-                  <button type="button" data-shop-rate="PROMEDIO" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">⚖️ <span data-i18n="hero.promedio">Prom</span></button>
-                  <button type="button" data-shop-rate="USDT" class="shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">🪙 USDT</button>
+              <div class="space-y-2">
+                <label class="block text-[11px] font-semibold text-slate-400" data-i18n="shop.rateLabel">Tasa de cálculo de la lista</label>
+                <div class="glass-segment rounded-xl p-1 grid grid-cols-3 sm:grid-cols-5 gap-1 select-none">
+                  <button type="button" data-shop-rate="DOLAR" class="shop-rate-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition">💵 BCV</button>
+                  <button type="button" data-shop-rate="EURO" class="shop-rate-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">💶 EUR</button>
+                  <button type="button" data-shop-rate="PROMEDIO" class="shop-rate-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">⚖️ <span data-i18n="hero.promedio">Prom</span></button>
+                  <button type="button" data-shop-rate="USDT" class="shop-rate-btn py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">🪙 USDT</button>
+                  <button type="button" data-shop-rate="PROPIA" class="shop-rate-btn col-span-2 sm:col-span-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition">✍️ <span data-i18n="calc.tabPropia">Propia</span></button>
+                </div>
+                <div id="shopCustomRateWrap" class="hidden">
+                  <label for="shopCustomRateInput" class="block text-[10px] font-semibold text-blue-300 mb-1" data-i18n="shop.customRateLabel">Tasa personalizada del supermercado / comercio (Bs)</label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-xs">Bs</span>
+                    <input type="text" id="shopCustomRateInput" inputmode="decimal" placeholder="Ej. 975,00" data-i18n-placeholder="shop.customRatePlaceholder"
+                      class="w-full glass-input rounded-xl pl-8 pr-3 py-2 text-xs font-extrabold text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  </div>
                 </div>
               </div>
 
@@ -2389,7 +2438,7 @@
       <div class="text-center pb-4 mb-4 border-b border-white/5">
         <h3 class="text-xl font-bold tracking-tight text-slate-100 flex items-center justify-center gap-2">
           Valo <span
-            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.10.1</span>
+            class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/25">v1.10.2</span>
         </h3>
         <p class="text-[11px] text-slate-400 mt-2 font-medium" data-i18n="about.subtitle">Acerca de la Aplicación</p>
         <div class="mt-2 text-[10px] text-slate-500 flex flex-col items-center gap-1.5 select-none">
@@ -2418,15 +2467,29 @@
       </h4>
 
       <div class="space-y-5 text-left max-h-[40vh] overflow-y-auto pr-2">
-        <!-- v1.10.1 (Actual) -->
-        <div class="border-l-2 border-sky-400 pl-4 relative">
-          <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-sky-400"></div>
+        <!-- v1.10.2 (Actual) -->
+        <div class="border-l-2 border-teal-400 pl-4 relative">
+          <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-teal-400"></div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-bold text-slate-100 text-sm">v1.10.2</span>
+            <span
+              class="text-[9px] bg-teal-500/15 text-teal-300 px-1.5 py-0.5 rounded-full border border-teal-500/30 font-bold">Actual</span>
+          </div>
+          <p class="text-xs font-semibold text-teal-300/90 mb-2">Beneficiario en Pago Móvil, Tasa Personalizada en Herramientas y Fechas Exactas BCV</p>
+          <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
+            <li><strong>Beneficiario / Titular Opcional en Pago Móvil:</strong> Permite añadir el nombre de la persona o comercio receptor para identificar claramente quién recibe el pago tanto al compartir como al pegar datos en apps bancarias.</li>
+            <li><strong>Tasa Personalizada Transversal en Herramientas:</strong> Integración de la opción <em>✍️ Propia</em> (además de Dólar BCV, Euro BCV, Promedio y USDT) en <em>Lista de Compras</em>, <em>Vuelto Mixto</em> y <em>Comparador de Precios</em>.</li>
+            <li><strong>Día y Fecha Exacta en Avisos de Nueva Tasa BCV:</strong> Los avisos y alertas muestran siempre el día de la semana y fecha real de vigencia (ej. <em>Miércoles 30/12</em> o <em>Lunes 28/12</em>) sin usar la etiqueta genérica «Mañana», junto con calendario oficial de feriados bancarios SUDEBAN.</li>
+          </ul>
+        </div>
+
+        <!-- v1.10.1 -->
+        <div class="border-l-2 border-slate-700 pl-4 relative">
+          <div class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-slate-900 border-2 border-slate-700"></div>
           <div class="flex items-center gap-2 mb-1">
             <span class="font-bold text-slate-100 text-sm">v1.10.1</span>
-            <span
-              class="text-[9px] bg-sky-500/15 text-sky-400 px-1.5 py-0.5 rounded-full border border-sky-500/30 font-bold">Actual</span>
           </div>
-          <p class="text-xs font-semibold text-sky-400/90 mb-2">Detección de Samsung Internet, Lanzador a Chrome y Mejoras Push Android</p>
+          <p class="text-xs font-semibold text-slate-400 mb-2">Detección de Samsung Internet, Lanzador a Chrome y Mejoras Push Android</p>
           <ul class="list-disc list-inside space-y-1 text-xs text-slate-400 leading-relaxed">
             <li><strong>Detección de Samsung Internet y Apertura en Chrome:</strong> Aviso inteligente y botón directo de 1 toque para abrir e instalar Valo en Google Chrome cuando se accede desde Internet de Samsung, evitando sus fallos de compatibilidad con Web Push.</li>
             <li><strong>Solicitud Síncrona de Permiso en Android:</strong> El diálogo de notificaciones ahora se invoca de forma inmediata en el gesto táctil con indicadores de progreso paso a paso.</li>
@@ -2915,7 +2978,15 @@
     let convTasaHistorica = null;
     let convFechaHistoricaTexto = '';
 
-    // Lógica de Tasa Emitida (Día Siguiente / Lunes)
+    const DIAS_SEMANA_BCV = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    function formatearEtiquetaDiaVigencia(dateObj, diaMesOverride = '') {
+      const idx = dateObj.getDay();
+      const nombreDia = DIAS_SEMANA_BCV[idx] || 'Fecha';
+      const diaMes = diaMesOverride || `${String(dateObj.getDate()).padStart(2, '0')}/${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
+      return `${nombreDia} ${diaMes}`;
+    }
+
+    // Lógica de Tasa Emitida (Día Exacto de Vigencia)
     let hayTasaNueva = localStorage.getItem('hayTasaNueva') === 'true';
     let tasaNuevaBCV = parseFloat(localStorage.getItem('tasaNuevaBCV')) || 0;
     let tasaNuevaEUR = parseFloat(localStorage.getItem('tasaNuevaEUR')) || 0;
@@ -2971,9 +3042,11 @@
         const testVal = parseFloat(urlParams.get('test_tasa')) || parseFloat((baseDolar * 1.025).toFixed(2));
         const testValEUR = parseFloat((baseEuro * 1.025).toFixed(2));
 
+        const proximoDiaPrueba = new Date();
+        proximoDiaPrueba.setDate(proximoDiaPrueba.getDate() + 1);
         tasaNuevaBCV = testVal;
         tasaNuevaEUR = testValEUR;
-        tasaNuevaFechaTexto = 'Lunes (Próximo Día Hábil)';
+        tasaNuevaFechaTexto = formatearEtiquetaDiaVigencia(proximoDiaPrueba);
         guardarEstadoTasaNueva();
         renderNuevaTasaBannerUI();
         return;
@@ -2996,14 +3069,8 @@
             tasaNuevaEUR = parseFloat(dataEuro.promedio);
           }
 
-          const diaSemanaRate = fechaRateObj.getDay();
           const diaMesStr = `${String(fechaRateObj.getDate()).padStart(2, '0')}/${String(fechaRateObj.getMonth() + 1).padStart(2, '0')}`;
-
-          if (diaSemanaRate === 1) {
-            tasaNuevaFechaTexto = `Lunes ${diaMesStr}`;
-          } else {
-            tasaNuevaFechaTexto = `Mañana ${diaMesStr}`;
-          }
+          tasaNuevaFechaTexto = formatearEtiquetaDiaVigencia(fechaRateObj, diaMesStr);
           guardarEstadoTasaNueva();
         }
       } catch (e) {
@@ -4148,13 +4215,8 @@
             try {
               const parts = currentFechaStr.split('-');
               const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
-              const diaSemanaRate = dateObj.getDay();
               const diaMesStr = `${parts[2]}/${parts[1]}`;
-              if (diaSemanaRate === 1) {
-                tasaNuevaFechaTexto = `Lunes ${diaMesStr}`;
-              } else {
-                tasaNuevaFechaTexto = `Mañana ${diaMesStr}`;
-              }
+              tasaNuevaFechaTexto = formatearEtiquetaDiaVigencia(dateObj, diaMesStr);
             } catch (e) {
               tasaNuevaFechaTexto = currentFechaStr;
             }
@@ -5691,6 +5753,11 @@
       }
     }
 
+    function sanitizeBeneficiaryName(raw) {
+      // Elimina secuencias numéricas para que ningún parser bancario ("Pegar datos") lo confunda con cédula, teléfono o monto
+      return String(raw || '').replace(/[0-9]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 42);
+    }
+
     function getFormattedPmOutputs(acc, includeAmt) {
       if (!acc) return { readable: '', bankPlain: '' };
       const cleanDoc = `${acc.docType}${String(acc.docNumber).replace(/\D/g, '')}`;
@@ -5698,16 +5765,23 @@
       const cleanPhone = `${acc.phonePrefix}${String(acc.phoneNumber).replace(/\D/g, '')}`;
       const readablePhone = `${acc.phonePrefix}-${String(acc.phoneNumber).replace(/\D/g, '')}`;
       const bankFull = `${acc.bankCode} - ${acc.bankName || getBankNameByCode(acc.bankCode)}`;
+      const cleanBenef = sanitizeBeneficiaryName(acc.beneficiary);
 
       const amtVal = limpiarNumero($('pmCustomAmountBs')?.value || '') || getCurrentCalcBsAmount();
       const amtBankStr = amtVal > 0 ? amtVal.toFixed(2).replace('.', ',') : '';
 
       const readableLines = [
-        `Datos de Pago Móvil`,
+        `Datos de Pago Móvil`
+      ];
+      if (cleanBenef) {
+        readableLines.push(`${t('pm.beneficiaryPrefix') || 'Beneficiario'}: ${cleanBenef}`);
+      }
+      readableLines.push(
         `Banco: ${bankFull}`,
         `Cédula/RIF: ${readableDoc}`,
         `Teléfono: ${readablePhone}`
-      ];
+      );
+
       const plainLines = [
         acc.bankCode,
         cleanDoc,
@@ -5717,6 +5791,10 @@
       if (includeAmt && amtBankStr) {
         readableLines.push(`Monto: ${amtBankStr} Bs`);
         plainLines.push(amtBankStr);
+      }
+
+      if (cleanBenef) {
+        plainLines.push(cleanBenef);
       }
 
       return {
@@ -5787,7 +5865,7 @@
                     ${a.alias ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-slate-300 font-semibold">${a.alias}</span>` : ''}
                   </div>
                   <div class="text-[11px] text-slate-400 font-mono mt-1">
-                    ${a.docType}-${a.docNumber} · ${a.phonePrefix}-${a.phoneNumber}
+                    ${a.docType}-${a.docNumber} · ${a.phonePrefix}-${a.phoneNumber}${a.beneficiary ? ` · 👤 ${a.beneficiary}` : ''}
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
@@ -5817,6 +5895,7 @@
               $('pmDocNumber').value = target.docNumber;
               $('pmPhonePrefix').value = target.phonePrefix;
               $('pmPhoneNumber').value = target.phoneNumber;
+              if ($('pmBeneficiaryInput')) $('pmBeneficiaryInput').value = target.beneficiary || '';
               $('pmAliasInput').value = target.alias || '';
               $('pmAccountForm')?.classList.remove('hidden');
             });
@@ -5855,7 +5934,7 @@
                 return `
                   <button type="button" data-quick-pm="${a.id}" class="w-full p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2 ${isSel ? 'bg-blue-500/20 border-blue-400/50 text-slate-100' : 'glass-input border-white/10 text-slate-300'}">
                     <div class="min-w-0 truncate text-xs font-bold">
-                      <span class="font-mono text-blue-400 mr-1">${a.bankCode}</span> ${bankName} ${a.alias ? `(${a.alias})` : ''}
+                      <span class="font-mono text-blue-400 mr-1">${a.bankCode}</span> ${bankName} ${a.alias ? `(${a.alias})` : ''}${a.beneficiary ? ` · 👤 ${a.beneficiary}` : ''}
                     </div>
                     <span class="text-[10px] font-mono text-slate-400 shrink-0">${a.phonePrefix}-${a.phoneNumber}</span>
                   </button>
@@ -5880,10 +5959,15 @@
       $('pmFormTitle').textContent = 'Nueva cuenta de Pago Móvil';
       $('pmDocNumber').value = '';
       $('pmPhoneNumber').value = '';
+      if ($('pmBeneficiaryInput')) $('pmBeneficiaryInput').value = '';
       $('pmAliasInput').value = '';
       $('pmAccountForm')?.classList.toggle('hidden');
     });
     $('pmCancelFormBtn')?.addEventListener('click', () => $('pmAccountForm')?.classList.add('hidden'));
+    $('pmBeneficiaryInput')?.addEventListener('input', (e) => {
+      const cleaned = e.target.value.replace(/[0-9]+/g, '');
+      if (cleaned !== e.target.value) e.target.value = cleaned;
+    });
 
     $('pmAccountForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -5893,6 +5977,7 @@
       const docNumber = $('pmDocNumber').value.replace(/\D/g, '');
       const phonePrefix = $('pmPhonePrefix').value;
       const phoneNumber = $('pmPhoneNumber').value.replace(/\D/g, '');
+      const beneficiary = sanitizeBeneficiaryName($('pmBeneficiaryInput')?.value || '');
       const alias = $('pmAliasInput').value.trim();
 
       if (docNumber.length < 5) {
@@ -5909,12 +5994,12 @@
       if (editId) {
         const idx = accounts.findIndex(a => a.id === editId);
         if (idx !== -1) {
-          accounts[idx] = { ...accounts[idx], bankCode, bankName, docType, docNumber, phonePrefix, phoneNumber, alias };
+          accounts[idx] = { ...accounts[idx], bankCode, bankName, docType, docNumber, phonePrefix, phoneNumber, beneficiary, alias };
           localStorage.setItem(PM_ACTIVE_ID_KEY, editId);
         }
       } else {
         const newId = 'pm_' + Date.now();
-        accounts.push({ id: newId, bankCode, bankName, docType, docNumber, phonePrefix, phoneNumber, alias });
+        accounts.push({ id: newId, bankCode, bankName, docType, docNumber, phonePrefix, phoneNumber, beneficiary, alias });
         localStorage.setItem(PM_ACTIVE_ID_KEY, newId);
       }
 
@@ -6014,24 +6099,42 @@
     });
 
     // ==========================================
-    // HERRAMIENTA 2: COMPARADOR DE PRECIOS (DIVISAS VS BCV / EURO / BS)
+    // HERRAMIENTA 2: COMPARADOR DE PRECIOS (DIVISAS VS BCV / EURO / PROMEDIO / PROPIA / BS)
     // ==========================================
-    let compModeB = 'USD_BCV'; // 'USD_BCV' | 'EUR_BCV' | 'BS_DIRECTO'
+    let compModeB = 'USD_BCV'; // 'USD_BCV' | 'EUR_BCV' | 'PROMEDIO' | 'PROPIA' | 'BS_DIRECTO'
+    let compCustomRateVal = parseFloat(localStorage.getItem('valo_comp_custom_rate')) || globalTasaPropia || 0;
+    if ($('compCustomRateInput') && compCustomRateVal > 0) {
+      $('compCustomRateInput').value = compCustomRateVal.toFixed(2).replace('.', ',');
+    }
 
     document.querySelectorAll('.comp-mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         compModeB = btn.dataset.compMode;
         document.querySelectorAll('.comp-mode-btn').forEach(b => {
+          const spanCls = b.dataset.compMode === 'BS_DIRECTO' ? 'col-span-2 sm:col-span-1 ' : '';
           if (b.dataset.compMode === compModeB) {
-            b.className = "comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition";
+            b.className = `comp-mode-btn ${spanCls}py-1.5 px-1 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition`;
           } else {
-            b.className = "comp-mode-btn flex-1 py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+            b.className = `comp-mode-btn ${spanCls}py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition`;
           }
         });
+        $('compCustomRateWrap')?.classList.toggle('hidden', compModeB !== 'PROPIA');
+        if (compModeB === 'PROPIA' && $('compCustomRateInput') && !$('compCustomRateInput').value && globalTasaPropia > 0) {
+          $('compCustomRateInput').value = globalTasaPropia.toFixed(2).replace('.', ',');
+        }
         const sym = $('compOfertaBSymbol');
         if (sym) sym.textContent = compModeB === 'EUR_BCV' ? '€' : (compModeB === 'BS_DIRECTO' ? 'Bs' : '$');
         calcularComparadorPrecios();
       });
+    });
+
+    $('compCustomRateInput')?.addEventListener('input', (e) => {
+      const n = limpiarNumero(e.target.value);
+      if (n > 0) {
+        compCustomRateVal = n;
+        localStorage.setItem('valo_comp_custom_rate', String(n));
+      }
+      calcularComparadorPrecios();
     });
 
     function calcularComparadorPrecios() {
@@ -6039,11 +6142,15 @@
       const valB = limpiarNumero($('compOfertaBInput')?.value || '');
       const usdBcv = getActiveBcvUsdRate();
       const eurBcv = getActiveBcvEurRate();
+      const promRate = getTasaPromedio();
+      const customRateB = limpiarNumero($('compCustomRateInput')?.value || '') || compCustomRateVal || usdBcv;
       const usdtRate = globalTasaUsdtP2P > 0 ? globalTasaUsdtP2P : usdBcv;
 
       let bsB = 0;
       if (compModeB === 'USD_BCV') bsB = valB * usdBcv;
       else if (compModeB === 'EUR_BCV') bsB = valB * eurBcv;
+      else if (compModeB === 'PROMEDIO') bsB = valB * promRate;
+      else if (compModeB === 'PROPIA') bsB = valB * customRateB;
       else bsB = valB;
 
       const subInfo = $('compOfertaBSubInfo');
@@ -6066,6 +6173,10 @@
             breakEl.textContent = `${maxLbl} $${(maxBs / usdBcv).toFixed(2).replace('.', ',')} BCV`;
           } else if (compModeB === 'EUR_BCV' && eurBcv > 0) {
             breakEl.textContent = `${maxLbl} €${(maxBs / eurBcv).toFixed(2).replace('.', ',')} BCV`;
+          } else if (compModeB === 'PROMEDIO' && promRate > 0) {
+            breakEl.textContent = `${maxLbl} $${(maxBs / promRate).toFixed(2).replace('.', ',')} Prom.`;
+          } else if (compModeB === 'PROPIA' && customRateB > 0) {
+            breakEl.textContent = `${maxLbl} $${(maxBs / customRateB).toFixed(2).replace('.', ',')} Propia`;
           } else {
             breakEl.textContent = `${maxLbl} ${fmtBs(maxBs, 2)}`;
           }
@@ -6129,12 +6240,21 @@
     // ==========================================
     // HERRAMIENTA 3: CALCULADORA DE VUELTO MIXTO
     // ==========================================
-    let vueltoRateMode = 'DOLAR'; // 'DOLAR' | 'PROMEDIO' | 'USDT'
+    let vueltoRateMode = 'DOLAR'; // 'DOLAR' | 'EURO' | 'PROMEDIO' | 'USDT' | 'PROPIA'
     let vueltoLastEdited = 'USD';
+    let vueltoCustomRateVal = parseFloat(localStorage.getItem('valo_vuelto_custom_rate')) || globalTasaPropia || 0;
+    if ($('vueltoCustomRateInput') && vueltoCustomRateVal > 0) {
+      $('vueltoCustomRateInput').value = vueltoCustomRateVal.toFixed(2).replace('.', ',');
+    }
 
     function getVueltoRate() {
+      if (vueltoRateMode === 'EURO') return getActiveBcvEurRate();
       if (vueltoRateMode === 'PROMEDIO') return getTasaPromedio();
       if (vueltoRateMode === 'USDT') return globalTasaUsdtP2P;
+      if (vueltoRateMode === 'PROPIA') {
+        const typed = limpiarNumero($('vueltoCustomRateInput')?.value || '');
+        return typed > 0 ? typed : (vueltoCustomRateVal || globalTasaPropia || getActiveBcvUsdRate());
+      }
       return getActiveBcvUsdRate();
     }
 
@@ -6142,14 +6262,28 @@
       btn.addEventListener('click', () => {
         vueltoRateMode = btn.dataset.vueltoRate;
         document.querySelectorAll('.vuelto-rate-btn').forEach(b => {
+          const spanCls = b.dataset.vueltoRate === 'PROPIA' ? 'col-span-2 sm:col-span-1 ' : '';
           if (b.dataset.vueltoRate === vueltoRateMode) {
-            b.className = "vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition";
+            b.className = `vuelto-rate-btn ${spanCls}py-2 px-1 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition`;
           } else {
-            b.className = "vuelto-rate-btn flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+            b.className = `vuelto-rate-btn ${spanCls}py-2 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition`;
           }
         });
+        $('vueltoCustomRateWrap')?.classList.toggle('hidden', vueltoRateMode !== 'PROPIA');
+        if (vueltoRateMode === 'PROPIA' && $('vueltoCustomRateInput') && !$('vueltoCustomRateInput').value && globalTasaPropia > 0) {
+          $('vueltoCustomRateInput').value = globalTasaPropia.toFixed(2).replace('.', ',');
+        }
         calcularVueltoMixto(vueltoLastEdited);
       });
+    });
+
+    $('vueltoCustomRateInput')?.addEventListener('input', (e) => {
+      const n = limpiarNumero(e.target.value);
+      if (n > 0) {
+        vueltoCustomRateVal = n;
+        localStorage.setItem('valo_vuelto_custom_rate', String(n));
+      }
+      calcularVueltoMixto(vueltoLastEdited);
     });
 
     function calcularVueltoMixto(source = vueltoLastEdited) {
@@ -6274,9 +6408,9 @@
     function loadShopState() {
       try {
         const raw = localStorage.getItem(SHOP_STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) return { customRate: '', ...JSON.parse(raw) };
       } catch (e) {}
-      return { rateMode: 'DOLAR', budget: '', items: [] };
+      return { rateMode: 'DOLAR', customRate: '', budget: '', items: [] };
     }
 
     let shopState = loadShopState();
@@ -6289,6 +6423,10 @@
       if (shopState.rateMode === 'EURO') return getActiveBcvEurRate();
       if (shopState.rateMode === 'PROMEDIO') return getTasaPromedio();
       if (shopState.rateMode === 'USDT') return globalTasaUsdtP2P;
+      if (shopState.rateMode === 'PROPIA') {
+        const typed = limpiarNumero(shopState.customRate || $('shopCustomRateInput')?.value || '');
+        return typed > 0 ? typed : (globalTasaPropia > 0 ? globalTasaPropia : getActiveBcvUsdRate());
+      }
       return getActiveBcvUsdRate();
     }
 
@@ -6301,12 +6439,23 @@
       const sym = getShopSymbol();
 
       document.querySelectorAll('.shop-rate-btn').forEach(b => {
+        const spanCls = b.dataset.shopRate === 'PROPIA' ? 'col-span-2 sm:col-span-1 ' : '';
         if (b.dataset.shopRate === shopState.rateMode) {
-          b.className = "shop-rate-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition";
+          b.className = `shop-rate-btn ${spanCls}py-1.5 px-1 rounded-lg text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-400/40 transition`;
         } else {
-          b.className = "shop-rate-btn py-1.5 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition";
+          b.className = `shop-rate-btn ${spanCls}py-1.5 px-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-slate-200 border border-transparent transition`;
         }
       });
+
+      $('shopCustomRateWrap')?.classList.toggle('hidden', shopState.rateMode !== 'PROPIA');
+      const shopCustomInp = $('shopCustomRateInput');
+      if (shopCustomInp && document.activeElement !== shopCustomInp) {
+        if (shopState.customRate) {
+          shopCustomInp.value = shopState.customRate;
+        } else if (globalTasaPropia > 0) {
+          shopCustomInp.value = globalTasaPropia.toFixed(2).replace('.', ',');
+        }
+      }
 
       const budgetInp = $('shopBudgetInput');
       if (budgetInp && document.activeElement !== budgetInp) {
@@ -6442,6 +6591,12 @@
 
     $('shopBudgetInput')?.addEventListener('input', (e) => {
       shopState.budget = e.target.value;
+      saveShopState();
+      renderShoppingList();
+    });
+
+    $('shopCustomRateInput')?.addEventListener('input', (e) => {
+      shopState.customRate = e.target.value;
       saveShopState();
       renderShoppingList();
     });

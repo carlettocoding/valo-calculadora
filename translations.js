@@ -27,7 +27,7 @@
   const VALO_I18N = {
     es: {
       meta: {
-        title: 'Valo v1.10.1 - Conversor y Herramientas Cambiarias'
+        title: 'Valo v1.10.2 - Conversor y Herramientas Cambiarias'
       },
       common: {
         close: 'Cerrar',
@@ -226,6 +226,9 @@
         bankLabel: 'Banco afiliado (Código + Nombre)',
         docLabel: 'Cédula / RIF',
         phoneLabel: 'Teléfono afiliado',
+        beneficiaryLabel: 'Beneficiario / Titular opcional (quién recibe)',
+        beneficiaryPlaceholder: 'Ej. Carlos Pérez, Inversiones XYZ...',
+        beneficiaryPrefix: 'Beneficiario',
         aliasLabel: 'Alias opcional (para identificarla rápido)',
         aliasPlaceholder: 'Ej. Personal, Tienda, Principal...',
         saveAccountBtn: '💾 Guardar Cuenta',
@@ -255,7 +258,11 @@
         offerBTitle: '🏛️ Oferta B — Pago en Bolívares (BCV)',
         modeUsd: '💵 Dólar BCV',
         modeEur: '💶 Euro BCV',
+        modeProm: '⚖️ Promedio',
+        modeCustom: '✍️ Propia',
         modeBs: '🇻🇪 Monto Bs',
+        customRateLabel: 'Tasa personalizada Oferta B (Bs por $)',
+        customRatePlaceholder: 'Ej. 980,00',
         offerBPlaceholder: 'Ej. 120',
         equivBs: 'Equivalente en Bs:',
         realCostB: 'Costo real Oferta B (en USDT)',
@@ -280,6 +287,8 @@
         title: 'Calculadora de Vuelto Mixto ($ + Bs)',
         subtitle: 'Ideal cuando pagan con un billete grande en dólares y devuelves parte en efectivo y parte en Pago Móvil.',
         rateLabel: 'Tasa aplicada a la cuenta',
+        customRateLabel: 'Tasa personalizada del vuelto (Bs)',
+        customRatePlaceholder: 'Ej. 960,00',
         totalUsdLabel: 'Total cuenta ($)',
         totalBsLabel: 'Total cuenta (Bs)',
         clientPaysTitle: '🙌 Lo que entrega el cliente',
@@ -303,6 +312,8 @@
         title: 'Lista de Compras y Presupuesto',
         subtitle: 'Se guarda automáticamente en tu teléfono mientras compras.',
         rateLabel: 'Tasa de cálculo de la lista',
+        customRateLabel: 'Tasa personalizada del supermercado / comercio (Bs)',
+        customRatePlaceholder: 'Ej. 975,00',
         budgetLabel: '🎯 Presupuesto máximo opcional (Divisa)',
         noLimit: 'Sin límite',
         budgetPlaceholder: 'Ej. 50,00 (dejar vacío si no aplica)',
@@ -397,7 +408,7 @@
 
     en: {
       meta: {
-        title: 'Valo v1.10.1 - Currency Converter & Financial Tools'
+        title: 'Valo v1.10.2 - Currency Converter & Financial Tools'
       },
       common: {
         close: 'Close',
@@ -596,6 +607,9 @@
         bankLabel: 'Affiliated bank (Code + Name)',
         docLabel: 'ID / RIF',
         phoneLabel: 'Registered phone',
+        beneficiaryLabel: 'Optional beneficiary / holder (recipient name)',
+        beneficiaryPlaceholder: 'e.g. Carlos Pérez, XYZ Store...',
+        beneficiaryPrefix: 'Beneficiary',
         aliasLabel: 'Optional alias (for quick identification)',
         aliasPlaceholder: 'e.g. Personal, Store, Main...',
         saveAccountBtn: '💾 Save Account',
@@ -625,7 +639,11 @@
         offerBTitle: '🏛️ Offer B — Pay in Bolívares (BCV)',
         modeUsd: '💵 BCV Dollar',
         modeEur: '💶 BCV Euro',
+        modeProm: '⚖️ Average',
+        modeCustom: '✍️ Custom',
         modeBs: '🇻🇪 Bs Amount',
+        customRateLabel: 'Custom rate for Offer B (Bs per $)',
+        customRatePlaceholder: 'e.g. 980,00',
         offerBPlaceholder: 'e.g. 120',
         equivBs: 'Equivalent in Bs:',
         realCostB: 'Real cost of Offer B (in USDT)',
@@ -650,6 +668,8 @@
         title: 'Mixed Change Calculator ($ + Bs)',
         subtitle: 'Ideal when paying with a large USD bill and returning part in cash and part via Pago Móvil.',
         rateLabel: 'Rate applied to the bill',
+        customRateLabel: 'Custom rate for change (Bs)',
+        customRatePlaceholder: 'e.g. 960,00',
         totalUsdLabel: 'Bill total ($)',
         totalBsLabel: 'Bill total (Bs)',
         clientPaysTitle: '🙌 Paid by customer',
@@ -673,6 +693,8 @@
         title: 'Shopping List & Budget',
         subtitle: 'Automatically saved on your phone while you shop.',
         rateLabel: 'List calculation rate',
+        customRateLabel: 'Custom store / supermarket rate (Bs)',
+        customRatePlaceholder: 'e.g. 975,00',
         budgetLabel: '🎯 Optional max budget (FX)',
         noLimit: 'No limit',
         budgetPlaceholder: 'e.g. 50,00 (leave empty if none)',
@@ -767,7 +789,7 @@
 
     pt: {
       meta: {
-        title: 'Valo v1.10.1 - Conversor e Ferramentas Cambiais'
+        title: 'Valo v1.10.2 - Conversor e Ferramentas Cambiais'
       },
       common: {
         close: 'Fechar',
@@ -966,6 +988,9 @@
         bankLabel: 'Banco afiliado (Código + Nome)',
         docLabel: 'Cédula / RIF',
         phoneLabel: 'Telefone cadastrado',
+        beneficiaryLabel: 'Beneficiário / Titular opcional (quem recebe)',
+        beneficiaryPlaceholder: 'Ex. Carlos Pérez, Loja XYZ...',
+        beneficiaryPrefix: 'Beneficiário',
         aliasLabel: 'Apelido opcional (identificação rápida)',
         aliasPlaceholder: 'Ex. Pessoal, Loja, Principal...',
         saveAccountBtn: '💾 Salvar Conta',
@@ -995,7 +1020,11 @@
         offerBTitle: '🏛️ Oferta B — Pagamento em Bolívares (BCV)',
         modeUsd: '💵 Dólar BCV',
         modeEur: '💶 Euro BCV',
+        modeProm: '⚖️ Média',
+        modeCustom: '✍️ Própria',
         modeBs: '🇻🇪 Valor Bs',
+        customRateLabel: 'Taxa personalizada Oferta B (Bs por $)',
+        customRatePlaceholder: 'Ex. 980,00',
         offerBPlaceholder: 'Ex. 120',
         equivBs: 'Equivalente em Bs:',
         realCostB: 'Custo real da Oferta B (em USDT)',
@@ -1020,6 +1049,8 @@
         title: 'Calculadora de Troco Misto ($ + Bs)',
         subtitle: 'Ideal quando pagam com nota alta em dólares e você devolve parte em espécie e parte no Pago Móvil.',
         rateLabel: 'Taxa aplicada à conta',
+        customRateLabel: 'Taxa personalizada do troco (Bs)',
+        customRatePlaceholder: 'Ex. 960,00',
         totalUsdLabel: 'Total da conta ($)',
         totalBsLabel: 'Total da conta (Bs)',
         clientPaysTitle: '🙌 Valor entregue pelo cliente',
@@ -1043,6 +1074,8 @@
         title: 'Lista de Compras e Orçamento',
         subtitle: 'Salva automaticamente no seu celular enquanto você faz compras.',
         rateLabel: 'Taxa de cálculo da lista',
+        customRateLabel: 'Taxa personalizada do supermercado / comércio (Bs)',
+        customRatePlaceholder: 'Ex. 975,00',
         budgetLabel: '🎯 Orçamento máximo opcional (Moeda)',
         noLimit: 'Sem limite',
         budgetPlaceholder: 'Ex. 50,00 (deixe vazio se não aplicar)',
